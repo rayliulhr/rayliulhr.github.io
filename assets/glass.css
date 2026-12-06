@@ -475,3 +475,31 @@ img[width][height]{height:auto}
  .researchTop .key{white-space:nowrap}
 }
 .tiles .tile.ai bdi{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+
+/* Let the portrait and the type occupy separate rows, including at text zoom. */
+.tiles .tile.ai{background:#17142a}
+.tiles .tile.ai>img{grid-area:2/1;inset:-12px 0 auto;height:calc(100% + 12px);object-position:50% 28%;mask-image:linear-gradient(transparent,#000 21%)}
+.tiles .tile.ai:after{background:linear-gradient(transparent 75%,#0b0f2470)}
+.tiles .tile.ai>div>span{color:#c5d8ff}
+.medicine,.diseaseStory{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8%;align-items:start;overflow-wrap:anywhere;border-top:1px solid #cdd2dc;padding-block:clamp(40px,5vw,74px)}
+.medicine,#disease.diseaseStory{margin-top:clamp(42px,6vw,88px)}
+.medicine{padding-bottom:clamp(24px,3vw,50px)}
+.medicine h2,.diseaseStory h2{font-size:clamp(1.85rem,3.05vw,3.2rem);line-height:1.13;text-wrap:balance}
+:is(.medicine,.diseaseStory) h2:is(:lang(zh),:lang(ja),:lang(ko),:lang(hi),:lang(ar)){letter-spacing:normal;line-height:1.4}
+:is(.medicine,.diseaseStory) p:not(.eyebrow){font-size:clamp(1.07rem,1.32vw,1.26rem);line-height:1.65;text-wrap:pretty;color:#353946;margin-top:1.2em;max-width:64ch}
+:is(.medicine,.diseaseStory) p:not(.eyebrow):first-child{margin-top:0}
+:is(.medicine,.diseaseStory) p:not(.eyebrow):lang(zh){line-height:1.85}
+.medicine .diseaseLinks{align-self:center}
+.medicine .row:last-child{border-bottom:0}
+.diseaseStory{grid-template-columns:minmax(0,.84fr) minmax(0,1.22fr)}
+#repair{border-bottom:1px solid #cdd2dc}
+.ai-work #health{padding-top:0}
+.ai-work #timing{padding-block:clamp(44px,6vw,90px)}
+.ai-work #oncology .link{margin-top:0}
+.ai-work #oncology .eyebrow{margin-bottom:12px}
+@media(max-width:800px){
+ .medicine,.diseaseStory{grid-template-columns:minmax(0,1fr);gap:20px}
+ .medicine .diseaseLinks{align-self:start}
+ .medicine .row{padding-block:18px}
+}
+@media print{.medicine,.diseaseStory{display:block;padding-block:12pt}.diseaseLinks,.diseaseStory header{margin-bottom:10pt}}
