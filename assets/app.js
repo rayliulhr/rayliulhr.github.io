@@ -71,13 +71,50 @@ if(courts && typeof HTMLDialogElement!=='undefined' && HTMLDialogElement.prototy
    button.onclick=()=>{photo.src=im.src;photo.alt=im.alt;dialog.setAttribute('aria-label',im.alt);dialog.showModal()};
  });
 }
-const narrow=matchMedia('(max-width:1100px)');
-narrow.addEventListener('change',()=>{if(!narrow.matches)setMenu(false)});
+// Fit the translated labels at the current text size, including after rotation
+// and split-view resizing. Measure the real links without duplicating the menu.
+const glass=nav.closest('.glass'),root=document.documentElement;
+const langButton=languages.querySelector('summary'),contact=glass.querySelector('.contact');
+function fitBar(){
+ const wasWide=glass.classList.contains('wideNav');
+ let wide=false;
+ if(matchMedia('(min-width:700px)').matches){
+  glass.classList.add('measuring');
+  // Both outer paddings, two grid gaps and the language/contact gap.
+  const needed=24+20+8+glass.querySelector('.brand').offsetWidth+nav.scrollWidth+langButton.offsetWidth+contact.offsetWidth;
+  wide=needed+4<=glass.clientWidth;
+  glass.classList.remove('measuring');
+ }
+ const focused=document.activeElement;
+ if(wide!==wasWide){
+  glass.classList.toggle('wideNav',wide);
+  if(wide)setMenu(false);
+  if(wide && focused===menu)nav.querySelector('[aria-current]').focus({preventScroll:true});
+  if(!wide && !nav.classList.contains('open') && nav.contains(focused))menu.focus({preventScroll:true});
+ }
+ const height=glass.offsetHeight+'px';
+ if(root.style.getPropertyValue('--bar-height')!==height)root.style.setProperty('--bar-height',height);
+ // Rotation can shorten an open list without moving keyboard focus.
+ const list=focused?.closest('.choices,#nav.open');
+ if(list && focused.matches('a')){
+  const item=focused.getBoundingClientRect(),box=list.getBoundingClientRect();
+  if(item.bottom>box.bottom-6)list.scrollTop+=item.bottom-box.bottom+6;
+  else if(item.top<box.top+6)list.scrollTop+=item.top-box.top-6;
+ }
+}
+fitBar();
+if(window.ResizeObserver){
+ const sizeObserver=new ResizeObserver(()=>requestAnimationFrame(fitBar));
+ for(const item of [glass,langButton,contact])sizeObserver.observe(item);
+}
+window.addEventListener('resize',fitBar,{passive:true});
+document.fonts.ready.then(fitBar);
 nav.addEventListener('keydown',e=>{
- if(e.key==='Tab' && narrow.matches && e.shiftKey && document.activeElement===nav.firstElementChild){
+ if(e.key==='Tab' && !glass.classList.contains('wideNav') && e.shiftKey && document.activeElement===nav.firstElementChild){
   e.preventDefault();setMenu(false);menu.focus();
  }
 });
+
 nav.addEventListener('focusout',e=>{if(e.relatedTarget && !nav.contains(e.relatedTarget) && e.relatedTarget!==menu)setMenu(false)});
 
 const sheet=document.querySelector('.printSheet');
