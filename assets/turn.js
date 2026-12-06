@@ -86,7 +86,7 @@
     const current=()=>mode===key&&!coarse&&!failed;
     v.onloadedmetadata=()=>{if(current())v.currentTime=deg/60};
     v.onseeked=v.onloadeddata=()=>{if(current()&&v.readyState>=2&&!v.seeking)reveal(v)};
-    v.onended=()=>{if(current()){stop();display(360);reveal(null)}};
+    v.loop=true;
     v.onerror=simplified;
     stage.append(v);v.src='assets/turn-'+key+'.mp4';
     return v;
@@ -104,7 +104,7 @@
     if(!playing)return;
     if(coarse){
       display((t-start)*.06);sheet();
-      if(deg===360){stop();return}
+      if(deg===360){start=t;display(0);sheet()}
     }else{
       const v=film();
       if(v.readyState>=2&&!v.seeking){display(v.currentTime*60);reveal(v)}

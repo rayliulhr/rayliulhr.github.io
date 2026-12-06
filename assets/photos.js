@@ -3,8 +3,16 @@
 (() => {
   if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
   const names = /\/(migeon\.webp|forum-(?:wide|dialogue)\.webp|hopstart-team\.webp|lectern\.jpg|faseb-award\.jpg|pitch\.jpg|tsinghua-graduation\.jpg|discovery-panel\.jpg|igem-(?:team|ceremony)\.webp|health-panel\.jpg)$/;
-  const items = [...document.querySelectorAll('main img')].filter(im => names.test(im.src));
-  if (!items.length || !items.some(im => !im.closest('a,button'))) return;
+  const originals = [...document.querySelectorAll('main img')].filter(im => names.test(im.src));
+  if (!originals.length || !originals.some(im => !im.closest('a,button'))) return;
+  const items=[];
+  const register=(src,alt,caption)=>{
+    const url=new URL(src,document.baseURI).href;
+    const found=items.findIndex(item=>item.src===url);
+    return found>=0?found:items.push({src:url,alt,caption})-1;
+  };
+  // Keep each photograph once, including alternate views selected later.
+  document.addEventListener('album:register',e=>register(...e.detail));
   const lang = document.documentElement.lang.toLowerCase();
   const labels = {
     en:['View photo','Previous photo','Next photo','Close','Photos'],
@@ -47,7 +55,7 @@
   caption.dir='auto';
   caption.setAttribute('role','status');
   caption.setAttribute('aria-atomic','true');
-  if(items.length>1){head.append(count);foot.append(back,caption,forward)}
+  if(originals.length>1){head.append(count);foot.append(back,caption,forward)}
   else foot.append(caption);
   head.append(quit);
   box.append(head,stage,foot);
@@ -57,6 +65,7 @@
     if(im.closest('.prizes'))return im.alt+'  '+im.closest('figure').querySelector('figcaption').textContent;
     return im.alt;
   };
+  originals.forEach(im=>register(im.src,im.alt,captionFor(im)));
   let index=0, origin, opening, photo, ticket=0, closing=false, swipe, ignoreMarginUntil=0;
   const animate=(node,frames,duration)=>{
     if(motion.matches || !node.animate)return;
@@ -65,7 +74,7 @@
   };
   function originFrame(){
     const a=origin.getBoundingClientRect(), b=photo.getBoundingClientRect();
-    if(items[index]!==origin || a.top>=innerHeight || a.bottom<=0 || !a.width || !b.width)return {opacity:0,transform:'scale(.975)'};
+    if(items[index].src!==origin.src || a.top>=innerHeight || a.bottom<=0 || !a.width || !b.width)return {opacity:0,transform:'scale(.975)'};
     const dx=a.left+a.width/2-b.left-b.width/2, dy=a.top+a.height/2-b.top-b.height/2;
     return {opacity:.45,transform:'translate('+dx+'px,'+dy+'px) scale('+Math.min(a.width/b.width,a.height/b.height,1)+')'};
   }
@@ -88,7 +97,7 @@
     count.textContent=position;
     const context=create('span','albumSR');
     context.textContent=items.length>1?position+' ':'';
-    caption.replaceChildren(context,captionFor(im));
+    caption.replaceChildren(context,im.caption);
     caption.scrollTop=0;
     animate(photo,[direction && prior ? {opacity:.25,transform:'translateX('+rtl*direction*32+'px)'} : originFrame(),rest],direction?245:340);
   }
@@ -140,7 +149,7 @@
       show(index+step,step);
     });
   }
-  items.forEach((im,n)=>{
+  originals.forEach(im=>{
     if(im.closest('a,button'))return;
     let mount=im.parentElement;
     if(!im.closest('#forum .forumMain,#organizing,#pitch,#health')){
@@ -155,7 +164,7 @@
       if(box.open)return;
       origin=im;opening=button;
       box.showModal();
-      show(n,0);
+      show(register(im.src,im.alt,captionFor(im)),0);
     };
     mount.append(button);
   });

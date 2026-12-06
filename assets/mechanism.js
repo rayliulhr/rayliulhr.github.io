@@ -1,4 +1,4 @@
-// A finite, manually controlled illustration. Positions come from the same
+// A scrollable, repeating illustration. Positions come from the same
 // drawings as the static page. Interpolation and playback speed are artistic.
 (() => {
   const box = document.querySelector('.mechanism');
@@ -36,9 +36,13 @@
   if (!ctx) return;
   canvas.className = 'assemblyFilm';
   canvas.setAttribute('aria-hidden','true');
+  const opening=box.closest('.discovery');
+  if(opening&&!motion.matches&&innerHeight>620&&opening.querySelector('.spread').offsetHeight+96<=innerHeight)
+    opening.classList.add('pinned');
   let loading = false, nearby = false, refresh = null;
   function prepare() {
     if (refresh) { refresh(); return; }
+    if (motion.matches) opening?.classList.remove('pinned');
     if (loading || motion.matches || !nearby) return;
     loading = true;
     Promise.all(panels.slice(0,2).map(async panel => {
@@ -67,7 +71,7 @@
       install(dots,chains);
     }).catch(() => {
       // Local files, offline cache misses and old browsers retain all three originals.
-      box.classList.remove('assemblyReady');
+      box.classList.remove('assemblyReady');opening?.classList.remove('pinned');
     });
   }
   if ('IntersectionObserver' in window) {
@@ -106,6 +110,8 @@
     }
     function paint() {
       const scale = canvas.width/800;
+      const drift = running ? performance.now()/1250 : still;
+      still=drift;
       ctx.setTransform(scale,0,0,canvas.height/380,0,0);
       ctx.clearRect(0,0,800,380);
       ctx.lineCap='round';
@@ -123,8 +129,8 @@
         const turn=u*(1-u)*seed;
         const dx=b.x-a.x,dy=b.y-a.y;
         ctx.save();ctx.globalAlpha=alpha;
-        ctx.translate(a.x+u*dx-.21*turn*dy,a.y+u*dy+.21*turn*dx);
-        ctx.rotate(a.a+2*turn);
+        ctx.translate(a.x+u*dx-.21*turn*dy+3*Math.sin(drift+seed*9),a.y+u*dy+.21*turn*dx+2.6*Math.cos(drift*.8+seed*17));
+        ctx.rotate(a.a+2*turn+.1*Math.sin(drift+seed*13));
         ctx.stroke(line);
         ctx.beginPath();ctx.ellipse(0,0,4.3,3.2,0,0,2*Math.PI);ctx.fill();
         ctx.restore();
@@ -155,54 +161,83 @@
       syncing=true;
       try { steps[i].click(); } finally { syncing=false; }
     }
-    function stop() {
-      cancelAnimationFrame(frame);frame=0;
-      button(t>=2?2:0);
+
+    const story=box.closest('.discovery'), scene=story?.querySelector('.scene');
+    let manual=false,inView=false,running=false,still=0,offset=0,previous=0,lastScroll=0;
+    // The dark interval separates the end of one explanation from the next.
+    // Never play the biology backwards to manufacture a seamless loop.
+    function show(x,alpha=1){
+      t=Math.max(0,Math.min(2,x));mark(phase(t));
+      canvas.style.opacity=String(alpha);paint();
     }
-    function seek(x) {
-      t=x;mark(phase(x));paint();
+    const position=x=>x<=0?0:x>=2?10:x*4+1.25;
+    function freeze(){
+      cancelAnimationFrame(frame);frame=0;running=false;previous=0;button(0);
     }
-    function move(dest,full) {
-      stop();
-      const origin=t,distance=dest-origin;
-      const duration=Math.abs(distance)*(full?3400:1050);
-      if (duration<12) { t=dest;paint();stop();return; }
-      let start;
-      button(1);
-      function tick(now) {
-        if (start==null) start=now;
-        const fraction=Math.min(1,(now-start)/duration);
-        const pos=fraction===1?dest:origin+distance*fraction;
-        if (full) seek(pos);else {t=pos;paint();}
-        if (fraction<1) frame=requestAnimationFrame(tick);
-        else stop();
-      }
-      frame=requestAnimationFrame(tick);
+    function tick(now){
+      if(!running)return;
+      if(previous && now-previous<30){frame=requestAnimationFrame(tick);return}
+      const dt=previous?Math.min(80,now-previous):0;
+      previous=now;
+      if(now-lastScroll>1050)offset=(offset+dt/1000)%13;
+      const x=offset<12?Math.min(2,Math.max(0,(offset-1.25)/4)):0;
+      const alpha=offset<11.45?1:offset<12?1-smooth((offset-11.45)/.55):smooth((offset-12)/.65);
+      show(x,alpha);frame=requestAnimationFrame(tick);
     }
+    function update(){
+      if(!active||manual||!inView||document.hidden){freeze();return}
+      if(!running){running=true;button(1);frame=requestAnimationFrame(tick)}
+    }
+    function hold(){
+      manual=true;freeze();canvas.style.opacity='1';
+    }
+    function jump(x){hold();show(x);offset=position(t)}
     tabs.addEventListener('click',e=>{
+      if(syncing){e.stopPropagation();return}
       const target=e.target.closest('[data-step]');
-      if (target && active && !syncing) move(steps.indexOf(target),false);
+      if(!target||!active||syncing)return;
+      hold();
+      const origin=t,dest=steps.indexOf(target),start=performance.now();
+      const tween=now=>{
+        const f=Math.min(1,(now-start)/680);
+        t=origin+(dest-origin)*smooth(f);paint();
+        frame=f<1?requestAnimationFrame(tween):0;
+      };
+      frame=requestAnimationFrame(tween);
     });
     play.addEventListener('click',()=>{
-      if (frame) { stop();mark(phase(t));return; }
-      if (t>=2) seek(0);
-      move(2,true);
+      if(running){hold();return}
+      freeze();manual=false;offset=position(t);lastScroll=0;update();
     });
-    scrub.addEventListener('pointerdown',stop);
-    scrub.addEventListener('input',()=>{stop();seek(scrub.valueAsNumber/100);stop();});
+    scrub.addEventListener('pointerdown',hold);
+    scrub.addEventListener('input',()=>jump(scrub.valueAsNumber/100));
     scrub.addEventListener('keydown',e=>{
-      if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) return;
+      if(['Home','End'].includes(e.key)){e.preventDefault();jump(e.key==='Home'?0:2);return}
+      if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
       e.preventDefault();
       const forward=e.key==='ArrowUp'||e.key===(rtl?'ArrowLeft':'ArrowRight');
-      stop();seek(Math.max(0,Math.min(2,forward?Math.floor(t+.001)+1:Math.ceil(t-.001)-1)));stop();
+      jump(forward?Math.floor(t+.001)+1:Math.ceil(t-.001)-1);
     });
-    // Keep playback still when no one is looking. Resume only at the reader's request.
-    const pause=()=>{if(frame){stop();mark(phase(t));}};
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
-    window.addEventListener('pagehide',pause);
-    if ('IntersectionObserver' in window) new IntersectionObserver(entries=>{
-      if (!entries[0].isIntersecting) pause();
-    }).observe(box);
+    const syncScroll=()=>{
+      if(!story||!active||manual||!inView||!story.classList.contains('pinned'))return;
+      const r=story.getBoundingClientRect(),top=parseFloat(getComputedStyle(scene).top);
+      const span=r.height-scene.offsetHeight;
+      if(!Number.isFinite(top)||span<1||r.top>top+4||r.bottom<scene.offsetHeight+top-4)return;
+      const progress=Math.max(0,Math.min(1,(top-r.top)/span));
+      lastScroll=performance.now();offset=1.25+8*progress;
+      show(progress*2);
+    };
+    if(story){
+      const pin=()=>story.classList.toggle('pinned',active&&scene.firstElementChild.offsetHeight+96<=innerHeight&&innerHeight>620);
+      new ResizeObserver(pin).observe(scene.firstElementChild);
+      addEventListener('resize',pin,{passive:true});
+      addEventListener('scroll',syncScroll,{passive:true});
+    }
+    document.addEventListener('visibilitychange',update);
+    window.addEventListener('pagehide',freeze);window.addEventListener('pageshow',update);
+    if(window.IntersectionObserver)new IntersectionObserver(([e])=>{
+      inView=e.isIntersecting;update();if(inView)syncScroll();
+    }).observe(box);else inView=true;
     tabs.after(canvas,transport);
     // Reserve the longest caption so scrubbing never moves the following controls.
     const captions=panels[0].parentElement;
@@ -213,11 +248,12 @@
     captions.before(reserve);
     new ResizeObserver(fit).observe(canvas);
     refresh=()=>{
-      stop();
+      freeze();
       if (motion.matches && transport.contains(document.activeElement)) steps[selected()].focus();
       active=!motion.matches;
       box.classList.toggle('assemblyReady',active);
-      if (active) { t=selected();button(t===2?2:0);fit(); }
+      if (active) {t=selected();offset=position(t);canvas.style.opacity='1';fit();update()}
+      else story?.classList.remove('pinned');
     };
     refresh();
   }

@@ -1,0 +1,107 @@
+/* Anchor destinations receive focus for navigation. Mark their heading instead
+   of outlining a whole page. Interactive elements retain their keyboard rings. */
+:is(main,section,article,div)[tabindex="-1"]:focus{outline:0}
+:is(main,section,article,div)[tabindex="-1"]:focus-visible:not(:target) :is(h1,h2):first-child{outline-offset:4px}
+.skip:focus-visible{outline-color:#fff}
+.alumna{display:block;width:fit-content;margin-top:.3em;font-size:.92em;font-weight:500;color:#205571;text-decoration:underline;text-decoration-color:#7494a560;text-underline-offset:.22em}
+.hero .alumna{color:#e2e4ec;text-decoration-color:#ffffff40}
+.alumna:hover{text-decoration-color:currentColor}
+.aboutTop .alumna{margin-top:1em;font-size:1.03rem}
+.discovery{background:#10101e;color:#faf9ff;scroll-margin-top:90px}
+.scene{background:radial-gradient(ellipse at 70% 45%,#252241 0,transparent 59%),linear-gradient(160deg,#131420,#0c0b17)}
+.spread{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.35fr);gap:4%;align-items:center;padding-block:clamp(42px,6vw,94px)}
+.spread header{min-width:0}
+.spread header .eyebrow{color:#92e8db;letter-spacing:.12em}
+.spread h2{font-size:clamp(2.15rem,4.5vw,5rem);line-height:1.04;letter-spacing:-.045em;text-wrap:balance;margin:15px 0 26px;color:#faf9ff;overflow-wrap:anywhere}
+.spread h2:is(:lang(zh),:lang(ja),:lang(ko),:lang(ar),:lang(hi)){letter-spacing:0;line-height:1.22}
+.spread .link{color:#a9ede3;line-height:1.4}
+.spread .link svg{flex:none}
+.spread .mechanism,.spread .mechanism.assemblyReady{padding:0;background:none;margin:0;min-width:0;box-shadow:none}
+.spread .mechanism small{font-size:.81rem;line-height:1.45;color:#bcb8ce}
+.spread .stageControls{font-size:.93rem}
+.spread .stageControls button{padding-inline:12px;overflow-wrap:anywhere}
+.spread .assemblyTransport{max-width:460px}
+.spread .stage p,.spread .assemblyReserve p{margin-bottom:12px;line-height:1.45}
+.scienceArt{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:6%;align-items:center;margin-block:clamp(42px,7vw,96px)}
+.scienceArt figure{margin:0;min-width:0}
+.scienceArt img{width:100%;height:auto;display:block;border-radius:20px}
+.scienceArt figcaption{font-size:.95rem;color:#465562;line-height:1.55;margin-top:12px}
+.scienceArt :is(h2,h3){font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.04em;margin:10px 0 18px;overflow-wrap:anywhere}
+.scienceArt p:not(.eyebrow){font-size:clamp(1.05rem,1.45vw,1.23rem);line-height:1.62}
+.scienceArt .actions{margin-top:20px}
+.chapterChoices{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-block:15px}
+.chapterChoices button{font-size:.93rem;line-height:1.28;font-weight:550;min-height:44px;padding:9px 15px;border-radius:26px;color:#274357;background:#e9edf1;max-width:100%;overflow-wrap:anywhere}
+.chapterChoices button[aria-pressed=true]{background:#142a3c;color:white}
+.chapterChoices button:hover{box-shadow:inset 0 0 0 1px #506376}
+.decisionStack{display:grid;grid-template-columns:minmax(0,1fr)}
+.decisionStack p{grid-area:1/1;margin:0!important;visibility:hidden}
+.decisionStack p.chosen{visibility:visible}
+.panelViews{min-width:0}
+#organizing .panelViews .frame{width:100%;aspect-ratio:1.45}
+#organizing .panelViews img{width:100%;height:100%;object-fit:cover;object-position:center}
+.panelViews .chapterChoices,.awardAlbum .chapterChoices{justify-content:center}
+.prizes .awardAlbum{width:100%;min-width:0}
+.prizes .awardAlbum img{aspect-ratio:1.26;object-fit:contain;background:#121620}
+.prizes .awardAlbum figcaption{text-align:center}
+@media(max-width:900px){
+ .spread{grid-template-columns:1fr;gap:26px;padding-block:36px;text-align:center}
+ .spread .mechanism{width:min(100%,620px);justify-self:center}
+ .spread .actions{justify-content:center;margin-top:8px}
+ .spread h2{font-size:clamp(1.98rem,6.6vw,3.5rem);margin:10px auto 12px;max-width:20ch}
+ .spread .stageControls button{padding-inline:7px}
+}
+@media(max-width:720px){
+ .scienceArt{display:flex;flex-direction:column-reverse;gap:22px;align-items:stretch}
+ .spread{padding-block:26px;gap:19px}
+ .spread .stage p,.spread .assemblyReserve p{font-size:1.01rem}
+ .spread .assemblyTransport{margin-bottom:13px}
+ .spread .stageControls{width:100%}
+ .spread .stageControls button{padding-inline:4px}
+ .hero .alumna{margin-inline:auto}
+ .chapterChoices button{padding-inline:12px}
+}
+@media(max-height:510px) and (orientation:landscape){.hero .alumna{margin-inline:0}}
+@media screen and (prefers-reduced-motion:no-preference){
+ .discovery.pinned:after{content:"";display:block;height:68svh}.discovery.pinned{background:linear-gradient(#141421,#0c0b17)}
+ .discovery.pinned{scroll-margin-top:0}.discovery.pinned .scene{position:sticky;top:0;min-height:100svh;display:grid;align-items:center;padding-top:74px;box-sizing:border-box}
+ .discovery .spread header{translate:0 calc(24px - min(24px, var(--pass,.5)*62px))}
+ .heroPhoto img{scale:calc(1 + max(0,var(--pass,.5) - .5)*.095);transform-origin:50% 42%}
+ :is(.scienceArt,.whale) figure img,.wideArt img{clip-path:inset(0 max(0px,calc((.38 - var(--pass,.5))*11%)) round 18px)}
+ .forumMain figure img{scale:calc(1.06 - var(--pass,.5)*.06)}
+ .forumMain figure{overflow:hidden;border-radius:20px}
+ :is(.publicPaths,.conversations .duo)>a:nth-child(2){translate:0 max(0px,calc((.35 - var(--pass,.5))*64px))}
+ .honorHome{translate:0 max(0px,calc((.35 - var(--pass,.5))*42px))}
+ .tile.code.scan .microCover svg{animation:fieldLoop 7.5s ease-in-out infinite}
+ .tile.code.scan .microCover:after{animation:beamLoop 7.5s ease-in-out infinite}
+ .tile.code.scan:not(.scanning) .microCover svg,.tile.code.scan:not(.scanning) .microCover:after{animation-play-state:paused}
+ @keyframes fieldLoop{0%,9%{clip-path:inset(0 100% 0 0);opacity:1}49%,80%{clip-path:inset(0);opacity:1}94%,100%{clip-path:inset(0);opacity:0}}
+ @keyframes beamLoop{0%,9%{transform:translateX(-100%);opacity:0}14%,44%{opacity:1}49%,100%{transform:translateX(0);opacity:0}}
+ @view-transition{navigation:auto}
+ ::view-transition-group(root){animation-duration:.24s}
+}
+@media print{
+ .chapterChoices,.pauseTiles,.pauseTiles:not([hidden]){display:none}
+ .decisionStack{display:block}.decisionStack p{visibility:visible;margin-bottom:1em!important}
+ .discovery,.scene,.spread h2,.spread .link{background:white;color:#111}
+ .spread{display:block}.spread .mechanism{color:#111}
+}
+
+.aboutTop .alumna,.hero .alumna{display:flex;align-items:center;min-height:44px;margin-top:0}
+.hero .summary{margin-top:5px}
+.tiles{position:relative}
+.tileSwitch:not([hidden]){position:absolute;z-index:2;display:grid;place-items:center;width:44px;height:44px;color:#fff;background:#111724cf;border-radius:50%;border:1px solid #ffffff45}
+.tileSwitch:before{content:"";width:5px;height:13px;border-inline:3px solid;box-sizing:content-box}
+.tileSwitch[data-stopped=true]:before{width:0;height:0;border:7px solid transparent;border-left:12px solid white;margin-left:8px}
+.tileSwitch:focus-visible{outline-color:#ffcc74;outline-offset:1px}
+.tiles .tile.code .source{max-width:calc(100% - 134px)}
+.channelPlate svg{width:100%;height:auto;display:block;border-radius:16px}
+.channelPlate[data-layer=a] .poolB,.channelPlate[data-layer=b] .poolA{opacity:0}
+.channelPlate+.chapterChoices{justify-content:center;margin:9px 0 3px}
+#repeats img{aspect-ratio:840/480}
+#repair img{object-fit:contain;height:auto;aspect-ratio:auto;transform:none}
+@media screen and (prefers-reduced-motion:no-preference){
+ .channelPlate :is(.poolA,.poolB){transition:opacity .34s}
+ .spread .captions .stage:not([hidden]) p{animation:arrive .34s var(--ease)}
+}
+@media print{.tileSwitch:not([hidden]){display:none}.channelPlate :is(.poolA,.poolB){opacity:1!important}}
+.scienceArt figcaption a{color:#175885;text-decoration:underline;text-underline-offset:.18em}

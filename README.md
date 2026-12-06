@@ -10,11 +10,11 @@ The site runs on GitHub Pages. To preview a local copy, run `python3 -m http.ser
 
 The [clinical timeline](https://hongruiliu.org/ai.html#day10) compares an AI draft with a revision of the same fictional cases. The [business example](https://hongruiliu.org/about.html#investing) uses invented amounts to illustrate the difference between transaction volume and company revenue. The two new panel photos come from my conference archive. Please check permissions before reusing event photography.
 
-The research page explains the question behind [our FUS and PAR preprint](https://doi.org/10.1101/2025.07.03.659157). The large molecular artwork was generated with AI. The three stages illustrate a possible course of events. Colors, sizes, positions and timing are schematic.
+The research page explains the question behind [our FUS and PAR preprint](https://doi.org/10.1101/2025.07.03.659157). The three stages illustrate a possible course of events. Colors, sizes, positions and timing are schematic.
 
 The [interactive microscopy example](https://hongruiliu.org/code.html#microscopy) uses a separate public micrograph of CBM-ADF3-CBM spider silk protein droplets by Tunn et al., [Zenodo 8337749](https://doi.org/10.5281/zenodo.8337749), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The web version uses a JPEG, a scale bar and outlines computed for 18 settings with the same Otsu threshold method. The home page uses a cropped preview. See the [analysis version and measurements](https://github.com/rayliulhr/condensate-image-quant/tree/a59316bb6519641362cb80bdbd81207802ed575c/results/real_data). Changing the settings shows how sensitive the measurements are to analysis choices.
 
-The career notes include a printable worksheet. The AI timing example uses fictional subtitles and runs in the browser. The chromatography example uses simulated signals. The microphone illustration was generated with AI. The portraits, event and tennis photographs and podcast cover are personal or event materials. Please ask before reusing them.
+The six career stories have a takeaway index and a printable edition. The AI timing example uses fictional subtitles and runs in the browser. The chromatography example uses simulated signals. The microphone illustration was generated with AI. The portraits, event and tennis photographs and podcast cover are personal or event materials. Please ask before reusing them.
 
 ## Protein structures and registry results
 
@@ -25,12 +25,14 @@ The [ALS reporting comparison](https://hongruiliu.org/code.html#als-trials) uses
 
 ## Images and stories
 
-The ribbon and surface views show the same experimental FUS and RNA coordinates, model 1 of 18 from [PDB 6SNJ](https://www.rcsb.org/structure/6SNJ), rendered with PyMOL. The bowhead whale and condensate illustrations use AI. Hongrui Liu's AI-assisted day 10 graphic uses fictional cases. It is separate from the day 84 oncology analysis.
+The ribbon and surface views show the same experimental FUS and RNA coordinates, model 1 of 18 from [PDB 6SNJ](https://www.rcsb.org/structure/6SNJ), rendered with PyMOL. The bowhead whale is a natural history illustration made with generative AI. The FUS drawing uses schematic symbols. The CoPIC diagrams compare two distributions of the same protein populations, with separate views of A and B. The C9orf72 plate shows the connectivity of poly(Gly-Ala), one [example of a dipeptide repeat](https://pubmed.ncbi.nlm.nih.gov/26769963/). The bracket marks the repeating unit. Hongrui Liu's AI-assisted day 10 graphic uses fictional cases. It is separate from the day 84 oncology analysis.
 
 The event photographs come from personal and event archives. The career stories paraphrase conversations and omit identifying details.
 
 ## Motion and controls
 
-The [FUS and RNA viewer](https://hongruiliu.org/ai.html#function) changes the viewing angle around a single deposited NMR model, [6SNJ](https://www.rcsb.org/structure/6SNJ), model 1. PyMOL renders the ribbon and surface at matching angles. Drag, use the slider, or play one turn. The images show a change of viewpoint only. The short silent home preview uses the same surface. A lower bandwidth set offers 12 views. The [assembly illustration](https://hongruiliu.org/research.html#mechanism) interpolates the original explanatory drawings. Its positions and timing are schematic. The microscopy reveal uses the existing measured contours.
+The [FUS and RNA viewer](https://hongruiliu.org/ai.html#function) changes the viewing angle around a single deposited NMR model, [6SNJ](https://www.rcsb.org/structure/6SNJ), model 1. PyMOL renders the ribbon and surface at matching angles. Drag, use the slider, or let the view rotate. The images show a change of viewpoint only. The short silent home preview uses the same surface. A lower bandwidth set offers 12 views. The [assembly illustration](https://hongruiliu.org/research.html#mechanism) interpolates the original explanatory drawings. Its positions and timing are schematic. The microscopy reveal uses the existing measured contours.
 
 Event photos open in a gallery. Use the arrows, swipe, or press Escape to close. The site respects the device setting for reduced motion. The static illustrations and text remain available without playback.
+
+On the home page, scrolling advances a schematic of FUS assembly. Pause to study a stage. The sequence restarts after a fade. The timing is illustrative. Offscreen sequences pause, and the reduced motion setting keeps the static controls available.

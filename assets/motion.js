@@ -1,44 +1,66 @@
 (() => {
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  const once=(node,run)=>{
-    if(!node || !('IntersectionObserver' in window))return;
-    const observer=new IntersectionObserver(([e])=>{
-      if(e.intersectionRatio<.38)return;
-      observer.disconnect();
-      if(!reduce.matches)run(node);
-    },{threshold:.38});
-    observer.observe(node);
-  };
-  once(document.querySelector('.tile.code'),async card=>{
-    try{await card.querySelector('img').decode()}catch{return}
-    card.classList.add('scan');
-    card.addEventListener('animationend',e=>{if(e.animationName==='scanField')card.classList.remove('scan')});
-  });
-  // A short, silent change of viewpoint. No looping or background playback.
-  once(document.querySelector('.tile.ai'),card=>{
-    if(navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType)||document.hidden)return;
-    const v=document.createElement('video');
-    if(!v.canPlayType('video/mp4'))return;
-    v.className='previewFilm';v.muted=true;v.defaultMuted=true;v.playsInline=true;
-    v.disablePictureInPicture=true;v.setAttribute('aria-hidden','true');
-    let finished=false;
-    const offscreen=new IntersectionObserver(([e])=>{if(!e.isIntersecting)finish()});
-    function finish(){
-      if(finished)return;
-      finished=true;offscreen.disconnect();
-      document.removeEventListener('visibilitychange',finish);
-      reduce.removeEventListener('change',finish);
-      window.removeEventListener('pagehide',finish);
-      card.classList.remove('showFilm');v.pause();v.removeAttribute('src');v.load();v.remove();
+  const toggle=document.querySelector('.pauseTiles');
+  if(toggle && window.IntersectionObserver){
+    const ai=document.querySelector('.tile.ai'), field=document.querySelector('.tile.code');
+    const tiles=ai.parentElement;
+    const toggles=[field,ai].map(card=>{
+      const b=toggle.cloneNode(false);
+      card.after(b);b.className='tileSwitch';b.type='button';
+      b.onclick=()=>toggle.click();
+      return b;
+    });
+    function position(){
+      [field,ai].forEach((card,i)=>{
+        const b=toggles[i],arrow=card.querySelector('i');
+        // Keep both touch targets aligned as card padding changes across breakpoints.
+        const rtl=getComputedStyle(card).direction==='rtl';
+        b.style.top=(card.offsetTop+arrow.offsetTop+(arrow.offsetHeight-44)/2)+'px';
+        b.style.left=(card.offsetLeft+arrow.offsetLeft+(rtl?arrow.offsetWidth+8:-52))+'px';
+      });
     }
-    v.onplaying=()=>{if(!finished)card.classList.add('showFilm')};
-    v.onended=v.onerror=finish;
-    document.addEventListener('visibilitychange',finish);
-    reduce.addEventListener('change',finish);
-    window.addEventListener('pagehide',finish);
-    offscreen.observe(card);card.append(v);v.src='assets/fus-preview.mp4';v.play().catch(finish);
-  });
-
+    if(window.ResizeObserver){const sizes=new ResizeObserver(position);[tiles,field,ai].forEach(el=>sizes.observe(el))}
+    addEventListener('resize',position);position();
+    const visible=new Set();
+    let stopped=false,video,failed=false;
+    const update=()=>{
+      const run=!stopped&&!reduce.matches&&!document.hidden;
+      toggle.hidden=true;
+      for(const b of toggles){
+        b.hidden=reduce.matches;
+        b.title=stopped?toggle.dataset.resume:toggle.dataset.pause;
+        b.setAttribute('aria-label',b.title);b.dataset.stopped=String(stopped);
+      }
+      toggle.textContent=stopped?toggle.dataset.resume:toggle.dataset.pause;
+      field.classList.toggle('scan',!reduce.matches);
+      field.classList.toggle('scanning',run&&visible.has(field));
+      const play=run&&visible.has(ai)&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType);
+      if(play&&!video&&!failed){
+        const v=document.createElement('video');
+        if(!v.canPlayType('video/mp4'))return;
+        video=v;v.className='previewFilm';v.muted=true;v.defaultMuted=true;v.loop=true;
+        v.playsInline=true;v.disablePictureInPicture=true;v.setAttribute('aria-hidden','true');
+        v.onplaying=()=>ai.classList.add('showFilm');
+        v.onerror=()=>{failed=true;ai.classList.remove('showFilm');v.remove();video=null};
+        ai.append(v);v.src='assets/fus-preview.mp4';
+      }
+      if(video){
+        if(play)video.play().catch(()=>{if(video?.paused&&!stopped)ai.classList.remove('showFilm')});
+        else video.pause();
+        if(reduce.matches)ai.classList.remove('showFilm');
+      }
+    };
+    const watch=new IntersectionObserver(es=>{
+      for(const e of es)e.isIntersecting?visible.add(e.target):visible.delete(e.target);
+      update();
+    });
+    watch.observe(ai);watch.observe(field);
+    toggle.onclick=()=>{stopped=!stopped;update()};
+    reduce.addEventListener('change',update);
+    document.addEventListener('visibilitychange',update);
+    window.addEventListener('pagehide',()=>video?.pause());
+    window.addEventListener('pageshow',update);update();
+  }
   const forecast=document.querySelector('.forecast');
   if(forecast){
     const bar=document.createElement('div');
