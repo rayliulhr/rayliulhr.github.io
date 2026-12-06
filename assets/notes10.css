@@ -125,14 +125,6 @@
  .notebook #mirror{--ink:#205b63;--wash:#c9eee9}
  .notebook #return{--ink:#604887;--wash:#e7dafa}
  .notebook .leaf{scroll-margin-block-start:7rem}
- html[data-theme=dark] .notebook .leaf[id]{--ink:#c0dfed;--wash:#314858}
- html[data-theme=dark] .notebook :is(#weekends,#sequence){--ink:#ffc3ad;--wash:#623d39}
- html[data-theme=dark] .notebook :is(#beginner,#investing){--ink:#f6cf8e;--wash:#594735}
- html[data-theme=dark] .notebook :is(#mirror,#support,#skills){--ink:#b7e6d6;--wash:#2d514e}
- html[data-theme=dark] .notebook :is(#return,#analysis){--ink:#dbcbff;--wash:#493d61}
- html[data-theme=dark] .notebook .essay.leaf[id]>.reflection{color:var(--ink)}
- html[data-theme=dark] .notebook .lessonIndex li{border-color:#43505b}
- html[data-theme=dark] .notebook .lessonIndex li a{color:#d0e9fa}
 }
 @media screen and (prefers-reduced-motion:no-preference){
  /* A slow drift of the pigment keeps the drawing alive without moving the type. */

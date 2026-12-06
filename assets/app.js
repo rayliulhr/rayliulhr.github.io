@@ -81,8 +81,8 @@ function fitBar(){
  if(matchMedia('(min-width:700px)').matches){
   glass.classList.add('measuring');
   // Both outer paddings, two grid gaps and the language/contact gap.
-  const looks=glass.querySelector('.looks').offsetWidth;
-  const needed=24+20+8+(looks?looks+8:0)+glass.querySelector('.brand').offsetWidth+nav.scrollWidth+langButton.offsetWidth+contact.offsetWidth;
+
+  const needed=24+20+8+glass.querySelector('.brand').offsetWidth+nav.scrollWidth+langButton.offsetWidth+contact.offsetWidth;
   wide=needed+4<=glass.clientWidth;
   glass.classList.remove('measuring');
  }

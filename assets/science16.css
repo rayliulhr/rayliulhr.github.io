@@ -1,5 +1,4 @@
 .scienceArt figure.s16plate{background:#fafbf8;color:#203041;color-scheme:light;border-radius:22px;border:1px solid #d3dcd8;min-width:0;width:100%;box-sizing:border-box;padding:clamp(10px,2vw,22px);margin:0;overflow:hidden}
-html[data-theme=dark] .scienceArt figure.s16plate{background:#f2f5f2;color:#203041;border-color:#5c696d}
 .s16plate .s16select,.s16plate .s16channels,.s16plate .s16play{display:none}
 .s16plate.s16ready .s16select,.s16plate.s16ready .s16channels{display:flex;gap:3px;flex-wrap:wrap;align-items:stretch}
 .s16plate.s16ready .s16play{display:grid;place-items:center;min-width:44px;font:700 16px/1 system-ui}

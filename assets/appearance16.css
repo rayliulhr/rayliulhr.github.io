@@ -1,22 +1,3 @@
-/* The reader chooses a paper colour. Photographs, data and molecular colours
-   retain their original values in both modes. Print uses the light palette. */
-.looks[hidden],#lookOptions[hidden]{display:none}
-.looks{flex:none}
-.lookTrigger{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
-.looks svg{width:22px;height:22px;flex:none}
-.lookTrigger:is(:hover,[aria-expanded=true]){background:#8e9ca630}
-#lookOptions{position:absolute;inset-block-start:calc(100% + 8px);inset-inline-end:0;display:grid;gap:2px;
- padding:7px;width:min(100%,16rem);max-height:var(--menu-room,60dvh);overflow:auto;overscroll-behavior:contain;
- border-radius:22px;background:#fbfcfe;color:#17212a;border:1px solid #20313f26;box-shadow:0 12px 38px #10192126}
-#lookOptions button{display:flex;align-items:center;min-height:46px;gap:12px;line-height:1.33;text-align:start;
- border-radius:15px;padding:8px 13px;overflow-wrap:anywhere}
-#lookOptions button:hover,#lookOptions button[aria-pressed=true]{background:#8ba4bc28}
-#lookOptions button[aria-pressed=true]:after{content:"";width:6px;height:12px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-inline-start:auto;flex:none}
-#lookOptions button:focus-visible{outline-offset:-2px}
-@media(prefers-reduced-motion:no-preference){
- #lookOptions:not([hidden]){animation:showLook .17s ease-out}
- @keyframes showLook{from{opacity:0;transform:translateY(-4px)}}
-}
 @container bar (width < 21rem){
  .glass .languages summary span{display:none}
  .glass .right{gap:2px}
@@ -24,66 +5,6 @@
  .glass .contact:before{content:"";width:22px;height:22px;background:currentColor;
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Crect x='2' y='4' width='20' height='16' rx='3'/%3E%3Cpath d='m3 6 9 7 9-7'/%3E%3C/svg%3E") center/contain no-repeat}
 }
-@media screen {
- html[data-theme=light] :is(.bar .glass,.bar .glass .choices,.bar .glass #nav.open){
- background:linear-gradient(135deg,#ffffff50,transparent),#f9fafbea;color:#161b23;
- border-color:#40495c21;box-shadow:0 4px 23px #080f2415,inset 0 1px 0 #fff9}
- html[data-theme=light] .glass :is(#nav a,.choices a,summary,.toggle){color:#222936}
- html[data-theme=light] .glass :is(#nav a,.choices a):is(:hover,[aria-current]),
- html[data-theme=light] .glass .toggle[aria-expanded=true]{background:#1b365713;color:#122438;box-shadow:none}
- html[data-theme=light] .glass .contact{color:white;background:#191e26}
- html[data-theme=dark]{
-  color-scheme:dark;--paper:#101216;--ink:#f2f4f8;--grey:#b6c0cc;--blue:#92cfff;
-  --panel:#1b2028;--line:#37404b;--soft:#d2d9e1;--tint:#243341;
-  background:var(--paper);color:var(--ink);
- }
- html[data-theme=dark] :is(.glass,.glass .choices,.glass #nav.open,#lookOptions){
-  background:#171a21f5;color:var(--ink);border-color:#ffffff30;box-shadow:0 6px 26px #0005,inset 0 1px 0 #ffffff0b}
- html[data-theme=dark] .glass .brand img{outline:1px solid #ffffff42;border-radius:25%}
- html[data-theme=dark] .skip{color:#101216}
- html[data-theme=dark] :is(.white,.skills,.lab,.registryData,.atlas [data-complex]){background:var(--panel)}
- html[data-theme=dark] :is(.study .context,.atlasIntro,.atlasNotes p,.registry p:not(.eyebrow),.medicine p:not(.eyebrow),.diseaseStory p:not(.eyebrow),.forumMain p:not(.eyebrow)){color:var(--soft)}
- html[data-theme=dark] :is(.tiles .cardSource,.note,.ruler,.row small,.atlas p.fine,.registry p.fine,.settings small,.stats small,.scienceArt figcaption,.panelStory figcaption,.prizes figcaption,.education figcaption,.whale figcaption,.venturePair figcaption,.sciencePair figcaption,figcaption){color:var(--grey)}
- html[data-theme=dark] :is(.cardSource bdi,.profiles .row svg,.scienceArt figcaption a,.publicPath svg){color:var(--blue)}
- html[data-theme=dark] .eyebrow{color:#9ccbf2}
- html[data-theme=dark] :is(.enterprise,.honors,.whale,.sciencePair,.shapeStory,.aiQuestion,.honorHome,.venturePair) .eyebrow{color:#a3cee8}
- html[data-theme=dark] .spread .eyebrow{color:#92e8db}
- html[data-theme=dark] .tiles .cardSource bdi{text-decoration-color:#50769a}
- html[data-theme=dark] .tiles .cardSource:hover bdi{text-decoration-color:currentColor}
- html[data-theme=dark] :is(.filters button,.chapterChoices button,.proteinPicker button,.versions label,.settings select,.jumpLink){background:var(--tint);color:#e0ecf9}
- html[data-theme=dark] :is(.filters,.chapterChoices,.proteinPicker) button[aria-pressed=true],html[data-theme=dark] .versions input:checked+label{background:#d3e9fc;color:#132633}
- html[data-theme=dark] .jumpLink:hover{background:#324960}
- html[data-theme=dark] :is(.essay,.year,.row,.honorList,.education,.pair,.profiles,.footnav,.publicPath,.skills,.atlas,.atlasNotes,.registry,.teachingNotes details,.clipSet>.actions,.intro){border-color:var(--line)}
- html[data-theme=dark] #mentoring.teachingNotes details{border-color:var(--line)}
- html[data-theme=dark] .publicWork{background:#221e1b}
- html[data-theme=dark] :is(.publicPath small,.forumMain .eyebrow){color:#f3bf88}
- html[data-theme=dark] .publicPath:is(:hover,:focus-visible){background:#36302b;color:#fff}
- html[data-theme=dark] .duo .noteFeature{background:linear-gradient(150deg,#292a43,#212133);color:#f5f3ff}
- html[data-theme=dark] .duo .noteFeature p{color:#d2d2ea}
- html[data-theme=dark] body.notes main{background:radial-gradient(ellipse at 96% 20%,#192531,transparent 60%),var(--paper)}
- html[data-theme=dark] .notebook .leaf{--ink:#f0f5fa;--wash:#314858;background:#1d222a;color:#f1f4f7;border-color:#36404c;box-shadow:0 8px 24px #0002}
- html[data-theme=dark] .notebook .essay.leaf>.account{color:var(--soft)}
- html[data-theme=dark] .notebook .essay.leaf>.reflection{border-color:#495564;color:#bcdfef}
- html[data-theme=dark] :is(.notebook .printSheet,.notebook .lessonIndex summary){background:#243341;color:#e1eaf3}
- html[data-theme=dark] .lessonIndex li a{color:var(--blue)}
- html[data-theme=dark] .atlas figcaption{color:#fff}
- html[data-theme=dark] .moleculePlate figcaption{color:#d0e6ee}
- html[data-theme=dark] .forecast{background:#14383b;color:#efffff}
- html[data-theme=dark] :is(.enterprise .forecast p,.fundScale){color:#c4e6e6}
- html[data-theme=dark] .fundBar{background:#46606a}
- html[data-theme=dark] .fundBar i{background:#7ce2cf}
- html[data-theme=dark] .hl-peaks{color-scheme:light;--blue:#0058aa;--grey:#435876;--ink:#10253e}
- html[data-theme=dark] .hl-peaks figcaption{color:#475b72}
- html[data-theme=dark] :is(.plate15,.ai-console,.mechanism,.moleculePlate){color-scheme:light}
- html[data-theme=dark] .atlasTabs img[src$="repeats.svg"]{background:#f1f6f7;border-radius:18px}
- html[data-theme=dark] footer{background:#080a0d}
-}
-@media(prefers-reduced-transparency:reduce){
- html[data-theme=light] .bar .glass{background:#fafbfc}
- html[data-theme=dark] .bar .glass{background:#171a21}
-}
-@media print{.looks{display:none}}
-
 .repair16{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:anywhere;gap:42px;margin-top:15px;padding:17px 13px 14px;border-radius:17px;background:#edf4f4;color:#244154;text-align:center;font-size:clamp(.86rem,1.1vw,1rem);line-height:1.4}
 .repair16 svg{display:block;width:100%;height:auto;margin-bottom:5px}
 .repair16>div:first-child .half0{transform:translateX(-16px)}
@@ -93,7 +14,6 @@
 .repair16 button.stopped:before{width:0;height:0;border:8px solid transparent;border-left:12px solid;border-right:0}
 .repair16 button:hover{background:#798f9e22}
 @media screen{
- html[data-theme=dark] .repair16{color:#dbeaf1;background:#17232c}
  .repair16.moving>div:nth-child(2) svg>g{animation:repairFade 6s infinite}
  .repair16.moving>div:nth-child(2) :is(.half0,.half1){--dx:-16px;animation:repairJoin 6s ease-in-out infinite}
  .repair16.moving>div:nth-child(2) .half1{--dx:16px}
@@ -104,36 +24,21 @@
 @keyframes repairJoin{0%,18%{transform:translateX(var(--dx))}52%,100%{transform:none}}
 @keyframes repairSeal{0%,48%{opacity:0}57%,100%{opacity:1}}
 @media print{.repair16 button:not([hidden]){display:none}}
-@media screen{
- html[data-theme=dark] .scienceArt .s16plate figcaption{color:#425863}
- html[data-theme=dark] .aboutTop .alumna{color:#a6d8ed;text-decoration-color:#598497}
- html[data-theme=dark] .hl-peaks .eyebrow{color:#005ab6}
- html[data-theme=dark] :is(.stripe svg,.measure){background:#c3cfdb}
-}
 @media screen and (prefers-reduced-motion:no-preference){
  .stripe>div:last-child,.stripe svg{position:relative;isolation:isolate}
  .stripe.lit16 :is(svg,.measure){animation:trace16 .75s ease-out}
  @keyframes trace16{from{filter:brightness(1.35)}}
 }
-/* Daylight frames the original portrait like a printed photograph. */
+
 @media screen{
- html[data-theme=light] .hero{background:linear-gradient(155deg,#fff,#eef2f5);color:#12171f}
- html[data-theme=light] .hero .byname{color:#536376}
- html[data-theme=light] .hero .role{color:#18212e}
- html[data-theme=light] .hero .summary{color:#35414e}
- html[data-theme=light] .hero :is(.alumna,.shortcuts .link,.shortcuts .link svg){color:#235577;text-decoration-color:#99b4c9}
- html[data-theme=light] .hero .shortcuts .pill{color:white;background:#16202e}
- html[data-theme=light] .hero .shortcuts .pill:hover{background:#254564}
- html[data-theme=light] .hero :is(.heroPhoto,.heroPhoto img){mask-image:none;-webkit-mask-image:none}
- html[data-theme=light] .hero .heroPhoto{overflow:hidden;border-radius:clamp(22px,2.2vw,34px)}
-}
-@media screen and (min-width:700px),screen and (min-width:540px) and (max-height:520px){
- html[data-theme=light] .hero .heroPhoto{
-  top:calc(var(--bar-top) + var(--bar-height) + 24px);bottom:36px;margin:auto 0;
-  left:auto;right:calc((100% - var(--width))/2);transform:none;width:calc(var(--width)*.406);
-  height:auto;max-height:min(47vw,553px)}
-}
-@media screen and (max-width:539px),screen and (max-width:699px) and (min-height:521px){
- html[data-theme=light] .hero .heroPhoto{width:min(88%,455px);height:min(79vw,388px);bottom:26px}
- html[data-theme=light] .hero .copy{padding-bottom:calc(min(79vw,388px) + 52px)}
+ #repair.whale{background:#101e2a;color:#f6fbff;border-radius:26px;padding:clamp(17px,3vw,44px);--ink:#f6fbff;--grey:#c4d2df;--blue:#89ddff}
+ #repair.whale :is(p,figcaption){color:#d3e1ec}
+ #repair.whale :is(.eyebrow,a){color:#91e4e0}
+ #repair .repair16{background:#182e40;color:#e8f6ff;padding-inline:5px}
+ #repair .repair16 button{color:inherit}
+ #repair .repair16 svg{overflow:visible}
+ .repair16.moving .bound{animation:protect 6s ease-in-out infinite}
+ @keyframes protect{0%,100%{opacity:0;transform:translateY(-9px)}16%,41%{opacity:1;transform:none}64%,96%{opacity:.92;transform:translateY(-6px)}}
+ .notebook .archive17{margin:3rem auto 1.5rem;font-size:clamp(22px,3vw,36px)}
+ .notebook .essay .account{white-space:pre-line}
 }
