@@ -79,43 +79,12 @@
       if (entries.some(e=>e.isIntersecting)) { nearby = true; lazy.disconnect(); prepare(); }
     }, {rootMargin:'440px'});
     lazy.observe(box);
+    const card=document.querySelector('.tile.research');if(card)lazy.observe(card);
   } else { nearby = true; prepare(); }
   motion.addEventListener?.('change',prepare);
 
-  function install(dots,chains) {
-    const transport = document.createElement('div');
-    transport.className = 'assemblyTransport';
-    transport.innerHTML = '<button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path/></svg><span></span></button><div class="assemblyRail"><input type="range" min="0" max="200" step="1" value="0"></div>';
-    const play = transport.querySelector('button');
-    const scrub = transport.querySelector('input');
-    scrub.setAttribute('aria-label',tabs.getAttribute('aria-label'));
-    const icons = [
-      'M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z',
-      'M5 4H10V20H5ZM14 4H19V20H14Z',
-      'M12 3A9 9 0 1 1 3 13H6A6 6 0 1 0 8 7.5L11 11H2V2L6 5.5Q8 3 12 3Z'
-    ];
-    let t = selected(), frame = 0, mode = -1, syncing = false, active = false;
-    const smooth = x => { x=Math.max(0,Math.min(1,x));return x*x*(3-2*x); };
-    const phase = x => x<.22 ? 0 : x<1.62 ? 1 : 2;
-    const label = play.querySelector('span');
-    for (const word of words) {
-      const el=document.createElement('span');el.textContent=word;label.append(el);
-    }
-    function button(m) {
-      if (mode===m) return;
-      mode=m;
-      play.querySelector('path').setAttribute('d',icons[m]);
-      [...label.children].forEach((el,i)=>{el.style.visibility=i===m?'visible':'hidden';});
-      play.setAttribute('aria-label',words[m]);
-    }
-    function paint() {
-      const scale = canvas.width/800;
-      const drift = running ? performance.now()/1250 : still;
-      still=drift;
-      ctx.setTransform(scale,0,0,canvas.height/380,0,0);
-      ctx.clearRect(0,0,800,380);
-      ctx.lineCap='round';
-      const par=smooth((t-.035)/.37)*(1-smooth((t-1.17)/.78));
+  // The large story and the small card use the same protein positions and paths.
+  function drawAssembly(ctx,dots,chains,t,drift,smooth,par){
       const gathering=smooth((t-.12)/.88);
       // A soft field of light behind the drawing has no membrane or hard edge.
       const light=ctx.createRadialGradient(400,190,0,400,190,203);
@@ -145,6 +114,75 @@
         }
         ctx.restore();
       }
+  }
+  function preview(dots,chains,smooth){
+    const card=document.querySelector('.tile.research');
+    if(!card)return;
+    const film=document.createElement('canvas');
+    film.className='fusLoop';film.setAttribute('aria-hidden','true');
+    film.width=800;film.height=560;
+    const c=film.getContext('2d');if(!c)return;
+    let frame=0,clock=3.8,last=0;
+    function render(now){
+      if(!last||now-last>=42){
+        if(last)clock=(clock+Math.min(100,now-last)/1000)%10;
+        last=now;
+        const t=Math.min(2,Math.max(0,(clock-.55)/3.35));
+        const par=smooth((t-.035)/.37)*(1-smooth((t-1.17)/.78));
+        c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,800,560);
+        c.save();c.translate(-35,38);c.scale(1.09,1.09);c.lineCap='round';
+        drawAssembly(c,dots,chains,t,clock,smooth,par);c.restore();
+        const opacity=Math.min(1,(10-clock)*2.5,clock*2.5);
+        film.style.opacity=String(opacity);
+        card.style.setProperty('--poster',String(1-opacity));
+      }
+      frame=requestAnimationFrame(render);
+    }
+    function sync(){
+      const play=card.hasAttribute('data-playing')&&!document.hidden&&!motion.matches;
+      if(!play){cancelAnimationFrame(frame);last=frame=0}
+      else if(!frame)render(performance.now());
+    }
+    card.append(film);card.classList.add('hasLoop');
+    new MutationObserver(sync).observe(card,{attributes:true,attributeFilter:['data-playing']});
+    motion.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);render(performance.now());sync();
+  }
+  function install(dots,chains) {
+    const transport = document.createElement('div');
+    transport.className = 'assemblyTransport';
+    transport.innerHTML = '<button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path/></svg><span></span></button><div class="assemblyRail"><input type="range" min="0" max="200" step="1" value="0"></div>';
+    const play = transport.querySelector('button');
+    const scrub = transport.querySelector('input');
+    scrub.setAttribute('aria-label',tabs.getAttribute('aria-label'));
+    const icons = [
+      'M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z',
+      'M5 4H10V20H5ZM14 4H19V20H14Z',
+      'M12 3A9 9 0 1 1 3 13H6A6 6 0 1 0 8 7.5L11 11H2V2L6 5.5Q8 3 12 3Z'
+    ];
+    let t = selected(), frame = 0, mode = -1, syncing = false, active = false;
+    const smooth = x => { x=Math.max(0,Math.min(1,x));return x*x*(3-2*x); };
+    preview(dots,chains,smooth);
+    const phase = x => x<.22 ? 0 : x<1.62 ? 1 : 2;
+    const label = play.querySelector('span');
+    for (const word of words) {
+      const el=document.createElement('span');el.textContent=word;label.append(el);
+    }
+    function button(m) {
+      if (mode===m) return;
+      mode=m;
+      play.querySelector('path').setAttribute('d',icons[m]);
+      [...label.children].forEach((el,i)=>{el.style.visibility=i===m?'visible':'hidden';});
+      play.setAttribute('aria-label',words[m]);
+    }
+    function paint() {
+      const scale = canvas.width/800;
+      const drift = running ? performance.now()/1250 : still;
+      still=drift;
+      ctx.setTransform(scale,0,0,canvas.height/380,0,0);
+      ctx.clearRect(0,0,800,380);
+      ctx.lineCap='round';
+      const par=smooth((t-.035)/.37)*(1-smooth((t-1.17)/.78));
+      drawAssembly(ctx,dots,chains,t,drift,smooth,par);
       const tick=Math.round(t*100), label=steps[phase(t)].textContent;
       scrub.value=String(tick);
       if (scrub.getAttribute('aria-valuetext')!==label) scrub.setAttribute('aria-valuetext',label);

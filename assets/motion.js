@@ -3,15 +3,16 @@
   const toggle=document.querySelector('.pauseTiles');
   if(toggle && window.IntersectionObserver){
     const ai=document.querySelector('.tile.ai'), field=document.querySelector('.tile.code');
-    const tiles=ai.parentElement;
-    const toggles=[field,ai].map(card=>{
+    const tiles=ai.closest('.tiles'),fus=tiles.querySelector('.tile.research');
+    const cards=[fus,field,ai];
+    const toggles=cards.map(card=>{
       const b=toggle.cloneNode(false);
       card.after(b);b.className='tileSwitch';b.type='button';
       b.onclick=()=>toggle.click();
       return b;
     });
     function position(){
-      [field,ai].forEach((card,i)=>{
+      cards.forEach((card,i)=>{
         const b=toggles[i],arrow=card.querySelector('i');
         // Keep both touch targets aligned as card padding changes across breakpoints.
         const rtl=getComputedStyle(card).direction==='rtl';
@@ -19,7 +20,7 @@
         b.style.left=(card.offsetLeft+arrow.offsetLeft+(rtl?arrow.offsetWidth+8:-52))+'px';
       });
     }
-    if(window.ResizeObserver){const sizes=new ResizeObserver(position);[tiles,field,ai].forEach(el=>sizes.observe(el))}
+    if(window.ResizeObserver){const sizes=new ResizeObserver(position);[tiles,...cards].forEach(el=>sizes.observe(el))}
     addEventListener('resize',position);position();
     const visible=new Set();
     let stopped=false,video,failed=false;
@@ -32,6 +33,7 @@
         b.setAttribute('aria-label',b.title);b.dataset.stopped=String(stopped);
       }
       toggle.textContent=stopped?toggle.dataset.resume:toggle.dataset.pause;
+      fus.toggleAttribute('data-playing',run&&visible.has(fus));
       field.classList.toggle('scan',!reduce.matches);
       field.classList.toggle('scanning',run&&visible.has(field));
       const play=run&&visible.has(ai)&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType);
@@ -54,7 +56,7 @@
       for(const e of es)e.isIntersecting?visible.add(e.target):visible.delete(e.target);
       update();
     });
-    watch.observe(ai);watch.observe(field);
+    cards.forEach(card=>watch.observe(card));
     toggle.onclick=()=>{stopped=!stopped;update()};
     reduce.addEventListener('change',update);
     document.addEventListener('visibilitychange',update);

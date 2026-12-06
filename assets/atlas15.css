@@ -1,0 +1,40 @@
+.tiles .workItem{display:grid;grid-template-rows:1fr auto;min-width:0;row-gap:10px}
+@supports(grid-template-rows:subgrid){@media(min-width:700px){.tiles .workItem{grid-row:span 2;grid-template-rows:subgrid}}}
+.tiles .cardSource{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:2px;padding:2px 10px 6px;min-height:48px;line-height:1.42;font-size:.96rem;overflow-wrap:anywhere;color:#435466}
+.cardSource bdi{font-weight:550;color:#17547a;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#9cbbcb;text-underline-offset:.22em}
+.cardSource:hover bdi{text-decoration-color:currentColor}
+.tiles .tile.research .fusLoop{display:none;position:absolute;grid-area:2/1;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;mask-image:linear-gradient(transparent,#000 12%)}
+@media screen and (prefers-reduced-motion:no-preference){
+.tiles .tile.research.hasLoop .fusLoop{display:block}
+.tiles .tile.research.hasLoop>img{opacity:var(--poster,0)}
+}
+.duo>a.podFeature{display:block;padding:0;background:#14181e;overflow:hidden}
+.duo>a.podFeature:before{display:none}
+.podStill{display:block;position:relative;aspect-ratio:16/9;overflow:hidden}
+.duo .podStill img{display:block;position:static;width:100%;height:100%;object-fit:contain;z-index:auto}
+.podStill:after{content:"";position:absolute;inset:0;margin:auto;width:58px;height:58px;background:#121820bc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 58'%3E%3Cpath fill='white' d='M23 18L41 29L23 40Z'/%3E%3C/svg%3E") center/contain;border:1px solid #ffffff99;border-radius:50%;transition:background-color .2s}
+.podFeature:hover .podStill:after{background-color:#111}
+.duo .podFeature div{padding:clamp(20px,3vw,38px);padding-bottom:64px}
+.duo a.podFeature :is(h3,p){max-width:none}
+.scienceArt .atlasTabs,.scienceArt .atlas15{min-width:0;width:100%}
+.atlasTabs .chapterChoices{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.atlasTabs .chapterChoices button{min-height:44px}
+.atlasTabs figure+figure{margin-top:1rem}
+.atlasTabs .chapterChoices~figure{margin:0}
+.atlasTabs figure[hidden],.plate15 button[hidden]{display:none}
+.plate15{border-radius:18px;background:#f1f6f7;padding:4% 3% 8px;color:#1d4050}
+.plate15 svg{display:block;width:100%;height:auto}
+.labels15{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;text-align:center;font-size:clamp(.85rem,1.4vw,1.04rem);line-height:1.32;overflow-wrap:anywhere;padding:4px 0 10px}
+.motion15{display:grid;place-items:center;margin-inline-start:auto;width:44px;height:44px;border:1px solid #b5cdd2;border-radius:50%;color:#183d4c;background:white}
+.motion15:before{content:"";box-sizing:content-box;width:5px;height:13px;border-inline:3px solid}
+.motion15.stopped:before{width:0;height:0;border:7px solid transparent;border-left:12px solid;margin-left:9px}
+@keyframes pulse15{to{stroke-dashoffset:-109}}
+@keyframes recover15{0%,12%{opacity:.05}65%,90%{opacity:1}100%{opacity:.05}}
+@media screen and (prefers-reduced-motion:no-preference){
+.animated15 .signal15{animation:pulse15 3.8s linear infinite paused}
+.animated15 .return15{animation:recover15 6s ease-in-out infinite paused}
+.playing15 :is(.signal15,.return15){animation-play-state:running}
+}
+@media print{.atlasTabs .chapterChoices,.plate15 .motion15{display:none}.atlasTabs figure[hidden]{display:block}}
+@media(max-width:699px){.tiles .workItem{row-gap:6px}.tiles .cardSource{padding-inline:5px}}
+

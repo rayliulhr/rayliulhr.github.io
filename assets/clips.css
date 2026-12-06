@@ -1,0 +1,16 @@
+.clipSet{padding:clamp(48px,7vw,94px) 0 0;scroll-margin-block-start:100px}
+.clipSet h2{max-width:25ch;text-wrap:balance}
+.clipGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:32px}
+.clipCard video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#101216;border-radius:17px}
+.clipCard video::cue{color:white;background:rgba(0,0,0,.81);font-family:system-ui,sans-serif;font-size:clamp(14px,1.35vw,20px)}
+.clipCard video:fullscreen::cue{font-size:clamp(16px,3.6vh,44px)}
+.clipCard small{display:block;margin:18px 0 6px;color:var(--grey);font-size:15px;text-align:match-parent}
+.clipCard h3{font-size:clamp(22px,2vw,29px);line-height:1.22;letter-spacing:-.024em;text-wrap:balance}
+.clipCard details{margin-top:8px}
+.clipCard summary{display:list-item;list-style:disclosure-closed inside;padding:11px 0;line-height:1.5;cursor:pointer;color:var(--grey)}
+.clipCard details[open] summary{list-style-type:disclosure-open}
+.clipCard details p{line-height:1.65;margin:0 0 14px}
+.clipCard .link{min-height:44px}
+.clipSet>.actions{margin-top:25px;padding-top:22px;border-top:1px solid #8a909544}
+@media(max-width:760px){.clipGrid{grid-template-columns:minmax(0,1fr);gap:35px}.clipCard video{border-radius:12px}}
+@media print{.clipCard video{display:none}.clipSet,.clipCard{break-inside:avoid}.clipCard summary{display:none}}

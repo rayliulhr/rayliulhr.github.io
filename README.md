@@ -27,6 +27,12 @@ The [ALS reporting comparison](https://hongruiliu.org/code.html#als-trials) uses
 
 The ribbon and surface views show the same experimental FUS and RNA coordinates, model 1 of 18 from [PDB 6SNJ](https://www.rcsb.org/structure/6SNJ), rendered with PyMOL. The bowhead whale is a natural history illustration made with generative AI. The FUS drawing uses schematic symbols. The CoPIC diagrams compare two distributions of the same protein populations, with separate views of A and B. The C9orf72 plate shows the connectivity of poly(Gly-Ala), one [example of a dipeptide repeat](https://pubmed.ncbi.nlm.nih.gov/26769963/). The bracket marks the repeating unit. Hongrui Liu's AI-assisted day 10 graphic uses fictional cases. It is separate from the day 84 oncology analysis.
 
+The first home card links to the FUS and PAR preprint with Hongrui Liu as first author. The second credits Tunn et al. for the microscopy image. The third links to the structural coordinates.
+
+The original anatomy drawing follows the disease descriptions in [GeneReviews](https://www.ncbi.nlm.nih.gov/books/NBK268647/). The fluorescence recovery animation illustrates exchange in p62 bodies, discussed in [our interferon study](https://doi.org/10.1038/s44318-025-00421-4). Dot counts and timing are schematic.
+
+The [two interview excerpts](https://hongruiliu.org/stories.html#episode) use the original recordings of [Lauren Blake's episode](https://www.youtube.com/watch?v=nlEPrfO-VME). Both include captions and transcripts. The mentoring stories paraphrase feedback in Hongrui's own words.
+
 The event photographs come from personal and event archives. The career stories paraphrase conversations and omit identifying details.
 
 ## Motion and controls
