@@ -3,7 +3,15 @@ function setMenu(open){
   menu.setAttribute('aria-expanded',String(open));
   nav.classList.toggle('open',open);
 }
-menu.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+menu.addEventListener('click',event=>{
+  const opening=!nav.classList.contains('open');
+  setMenu(opening);
+  if(opening && event.detail===0)nav.querySelector('a').focus();
+});
+const language=document.querySelector('.lang');
+const alternatePage=language.getAttribute("href");
+function matchSection(){language.setAttribute("href",alternatePage+location.hash)}
+matchSection();window.addEventListener('hashchange',matchSection);
 document.addEventListener('click',e=>{if(!menu.contains(e.target))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus()}});
 document.addEventListener('focusin',e=>{if(!e.target.closest('.glass'))setMenu(false)});

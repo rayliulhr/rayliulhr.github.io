@@ -147,3 +147,8 @@ h2{letter-spacing:-.032em}
 .skills a{margin-top:22px}
 .hero .pill{background:#006edc}
 @media(max-width:780px){.hero h1{font-size:clamp(3rem,14vw,4.8rem)}}
+#tennis .frame img{aspect-ratio:5172/4140}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+}
