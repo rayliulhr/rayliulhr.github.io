@@ -8,6 +8,8 @@ The site runs on GitHub Pages. To preview a local copy, run `python3 -m http.ser
 
 ## Images and data
 
+The [clinical timeline](https://hongruiliu.org/ai.html#day10) compares an AI draft with a revision of the same fictional cases. The [business example](https://hongruiliu.org/about.html#investing) uses invented amounts to illustrate the difference between transaction volume and company revenue. The two new panel photos come from my conference archive. Please check permissions before reusing event photography.
+
 The research page explains the question behind [our FUS and PAR preprint](https://doi.org/10.1101/2025.07.03.659157). The large molecular artwork was generated with AI. The three stages illustrate a possible course of events. Colors, sizes, positions and timing are schematic.
 
 The [interactive microscopy example](https://hongruiliu.org/code.html#microscopy) uses a separate public micrograph of CBM-ADF3-CBM spider silk protein droplets by Tunn et al., [Zenodo 8337749](https://doi.org/10.5281/zenodo.8337749), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The web version uses a JPEG, a scale bar and outlines computed for 18 settings with the same Otsu threshold method. The home page uses a cropped preview. See the [analysis version and measurements](https://github.com/rayliulhr/condensate-image-quant/tree/a59316bb6519641362cb80bdbd81207802ed575c/results/real_data). Changing the settings shows how sensitive the measurements are to analysis choices.
