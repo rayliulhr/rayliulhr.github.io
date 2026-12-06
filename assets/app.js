@@ -136,3 +136,28 @@ if(stages && window.ResizeObserver){
  new ResizeObserver(place).observe(stages);
  document.fonts.ready.then(place);
 }
+
+const atlas=document.querySelector('#structures');
+if(atlas){
+ const picker=atlas.querySelector('.proteinPicker');
+ const panels=Array.from(atlas.querySelectorAll('[data-complex]'));
+ const buttons=Array.from(picker.querySelectorAll('[data-protein]'));
+ function show(id){
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.protein===id)));
+   panels.forEach(p=>p.hidden=p.dataset.complex!==id);
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.protein)));
+ panels.forEach(p=>{
+   const button=p.querySelector('[data-turn]'),image=p.querySelector('img');
+   let angle=0;
+   button.hidden=false;
+   button.addEventListener('click',()=>{
+     angle=(angle+1)%4;
+     image.src='assets/'+p.dataset.complex+'-'+angle+'.webp';
+     button.querySelector('bdi').textContent=(angle*90)+'°';
+   });
+ });
+ show(buttons[0].dataset.protein);
+ picker.hidden=false;
+}
+

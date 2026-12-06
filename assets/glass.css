@@ -503,3 +503,83 @@ img[width][height]{height:auto}
  .medicine .row{padding-block:18px}
 }
 @media print{.medicine,.diseaseStory{display:block;padding-block:12pt}.diseaseLinks,.diseaseStory header{margin-bottom:10pt}}
+
+/* Experimental structures and registry data */
+:is(.moleculeFeature,.atlas,.registry){overflow-wrap:anywhere}
+:is(.moleculeFeature,.atlas,.registry) h2{font-size:clamp(2rem,4vw,3.75rem);line-height:1.1;text-wrap:balance}
+:is(.moleculeFeature,.atlas,.registry) h2:is(:lang(zh),:lang(ko),:lang(ja),:lang(hi),:lang(ar)){line-height:1.36;letter-spacing:normal}
+.moleculeFeature{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;padding:clamp(28px,4vw,64px);border-radius:32px;background:radial-gradient(ellipse at 74% 50%,#203857,#0b1628 48%,#080e17);color:white}
+.moleculeFeature .eyebrow,.moleculeFeature .link{color:#9ecfff}
+.moleculeFeature img{height:clamp(260px,26vw,390px);object-fit:contain}
+.atlas,.registry{padding-block:clamp(42px,6vw,86px)}
+.atlasIntro,.atlasNotes p,.registry p:not(.eyebrow){max-width:68ch;font-size:clamp(1.05rem,1.3vw,1.25rem);line-height:1.65;margin-top:1em;color:#373c46;text-wrap:pretty}
+.atlas h3,.registry h3{font-size:clamp(1.23rem,2.1vw,1.7rem);line-height:1.28;letter-spacing:normal}
+.atlas [hidden]{display:none}
+.proteinPicker{display:flex;flex-wrap:wrap;gap:5px;margin-top:1.6rem}
+.proteinPicker button,[data-turn]{border-radius:24px;font-weight:600;font-size:1rem;padding:10px 19px;min-height:46px;background:#e4e9f1;color:#162336;touch-action:manipulation}
+.proteinPicker button[aria-pressed=true]{background:#163f68;color:white}
+.atlas [data-complex]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;background:white;border-radius:26px;overflow:hidden;margin-top:1.2rem;box-shadow:0 5px 26px #0d1a300a}
+.atlas [data-complex][hidden]{display:none}
+.atlas figure{background:radial-gradient(ellipse at 50% 45%,#233a58,#0b1628 70%);padding:clamp(16px,2vw,30px);height:100%;display:flex;flex-direction:column}
+.modelImage{display:grid;place-items:center;flex:1}
+.modelImage img{object-fit:contain;height:clamp(310px,30vw,435px);max-width:100%;width:100%}
+.atlas figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:15px 0 0;color:white;font-size:1rem}
+.mLegend{display:flex;gap:14px;flex-wrap:wrap}
+.mLegend span:before{content:"";display:inline-block;width:.72em;height:.72em;margin-inline-end:.38em;border-radius:50%;background:#74baff}
+.mLegend span+span:before{background:#ffbb3f}
+[data-turn]{color:#fff;border:1px solid #8096b2;background:#20314a;padding:9px 15px}
+[data-turn] bdi{display:inline-block;margin-inline-start:5px;min-width:4ch;font-variant-numeric:tabular-nums;color:#cee3ff}
+.tracks{padding:clamp(24px,3vw,46px)}
+.tracks .link{min-height:44px;display:inline-flex;align-items:center}
+.stripe{margin-top:1.12rem;font-size:1rem;line-height:1.4}
+.stripe>div:first-child,.ruler{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-variant-numeric:tabular-nums}
+.stripe bdi{font-weight:600;white-space:nowrap}
+.stripe svg,.measure{display:block;width:100%;height:13px;margin-top:8px;background:#e7ecf3}
+.ruler{font-size:.88rem;color:#515a69;margin-top:7px}
+.atlasNotes,.registry{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start}
+.atlasNotes{margin-top:2rem}
+.atlasNotes p:first-child{margin:0}
+.atlasNotes aside{border-inline-start:3px solid #2e74b5;padding-inline-start:clamp(18px,2vw,32px)}
+.atlas p.fine,.registry p.fine{font-size:.97rem;line-height:1.55;color:#505a67;margin-top:1.15rem}
+.fine a{text-decoration:underline}
+.registry{border-block:1px solid #ccd2dc;align-items:center}
+.registry h2{font-size:clamp(1.9rem,3.3vw,3.2rem)}
+.registryData{background:white;padding:clamp(20px,3vw,42px);border-radius:24px}
+.measure{height:18px;border-radius:4px;overflow:hidden}
+.measure span{display:block;height:100%;background:#1862a2}
+@media(max-width:1000px){
+ .atlas [data-complex]{grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr)}
+ .atlas figcaption{justify-content:center;gap:14px}
+ .atlasNotes,.registry{gap:4%}
+}
+@media(max-width:790px){
+ .atlas [data-complex],.atlasNotes,.registry{grid-template-columns:minmax(0,1fr);gap:24px}
+ .atlas [data-complex]{gap:0}
+ .modelImage img{height:clamp(225px,68vw,365px)}
+ .atlas figcaption{justify-content:space-around}
+ .tracks{padding:clamp(19px,5vw,36px)}
+ .moleculeFeature{padding:26px}
+}
+@media(max-width:620px){
+ .moleculeFeature{grid-template-columns:minmax(0,1fr);gap:18px;background:radial-gradient(ellipse at 50% 78%,#203857,#0b1628 53%,#080e17)}
+ .moleculeFeature img{height:clamp(195px,58vw,290px)}
+ .proteinPicker button{padding:9px clamp(10px,3vw,16px);font-size:.95rem}
+ .atlas figcaption{font-size:.94rem}
+ .atlasNotes{margin-top:24px}
+}
+@media print{
+ .atlas [data-complex][hidden],.atlas [data-complex]{display:block;break-inside:avoid}
+ .atlas .proteinPicker,.atlas [data-turn]{display:none}
+ .modelImage img,.moleculeFeature img{height:5cm}
+ .atlas figure,.moleculeFeature,.measure,.stripe svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+
+.atlasCredit{margin-top:26px;border-top:1px solid #d1d6df;padding-top:12px}
+.atlasCredit p.fine{margin-top:6px;max-width:none}
+.atlasNotes aside .actions{margin-top:12px}
+@media(min-width:741px) and (max-width:790px){
+ .atlas [data-complex]{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}
+ .tracks{padding:22px}
+ .modelImage img{height:300px}
+}
