@@ -391,3 +391,87 @@ img[width][height]{height:auto}
  html[dir=rtl] .tile i{left:12px;right:auto}
  .tile.code .source{max-width:calc(100% - 78px)}
 }
+
+/* Put each work's title before its provenance in lists and reading order. */
+.row strong{margin:0;line-height:1.32;text-wrap:pretty}
+.row small{margin-top:.43rem;line-height:1.48;color:#555963}
+.row>span{min-width:0}
+.row svg{flex:none;color:var(--blue)}
+.row strong:lang(zh){line-height:1.45;letter-spacing:0}
+@media screen{
+ .hero .role{font-size:clamp(1rem,1.38vw,1.32rem);line-height:1.45;text-wrap:balance}
+ .hero .summary{line-height:1.55;max-width:26em;text-wrap:pretty}
+ .hero .summary:lang(zh){line-height:1.75;letter-spacing:.012em}
+ .hero .actions.shortcuts{gap:8px 24px;margin-top:26px}
+ .hero .shortcuts .pill{color:#12141a;background:#fff;min-height:44px;line-height:1.32;font-weight:620}
+ .hero .shortcuts .pill:hover{background:#d8eaff}
+ .hero .shortcuts .link{color:#f3f7ff}
+ .hero .shortcuts svg{width:1em;flex:none}
+ .hero .shortcuts .link svg{color:#b5dafe}
+ .tiles .tile h3{max-width:17ch;line-height:1.19;text-wrap:balance;overflow-wrap:anywhere}
+ .tiles .tile h3:lang(zh){max-width:13em;line-height:1.42;letter-spacing:.004em}
+ .tiles .tile h3:is(:lang(hi),:lang(ar)){line-height:1.48;letter-spacing:normal}
+ .tile.research>div>span{color:#d1c5ff}
+ .tile.code>div>span{color:#9ce8d9}
+ .tile.ai>div>span{color:#ffbdd9}
+ .duo .podFeature:before{background:linear-gradient(96deg,#150911f7 1%,#150911c9 47%,#1509111c 95%),linear-gradient(transparent 40%,#120813b8)}
+ .duo>a p{font-size:clamp(1.05rem,1.4vw,1.28rem);line-height:1.55;font-weight:430;letter-spacing:normal;max-width:31ch;margin-top:1.35rem;padding-bottom:52px}
+ .duo>a p:lang(zh){line-height:1.76}
+ .duo .podFeature p{color:#fff;text-align:start}
+ .duo .noteFeature p{color:#383951}
+ .researchTop{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,5vw,78px);align-items:center;padding-bottom:clamp(40px,6vw,90px)}
+ .study{min-width:0;overflow-wrap:anywhere}
+ .researchTop .study h1{font-size:clamp(2.25rem,4.1vw,4.12rem);line-height:1.08;letter-spacing:-.045em;max-width:18ch}
+ .researchTop .study h1:is(:lang(zh),:lang(ja),:lang(ko),:lang(hi),:lang(ar)){line-height:1.27;letter-spacing:normal;max-width:none}
+ .study .context,.study .outcome{font-size:clamp(1.05rem,1.26vw,1.22rem);line-height:1.57;max-width:65ch;text-wrap:pretty}
+ .study .context{color:#4a4c55;margin-top:1.38rem}
+ .study .outcome{margin-top:.92em}
+ .study :is(.context,.outcome):lang(zh){line-height:1.8}
+ .study .actions{margin-top:1.45rem;row-gap:8px}
+ .study .pill{min-height:44px}
+ .study svg{flex:none}
+ .researchTop .wideArt{margin:0;min-width:0}
+ .researchTop .wideArt img{aspect-ratio:1.06;object-position:70% center;animation:none}
+ .researchTop figcaption{text-align:center;overflow-wrap:anywhere}
+ .mechanism+.actions{justify-content:center;margin-top:15px}
+}
+@media (min-width:700px) and (max-width:1000px){
+ .hero .actions.shortcuts{margin-top:18px;column-gap:17px}
+ .hero .summary{font-size:1.04rem}
+ .tiles .tile h3{font-size:clamp(1.2rem,2.55vw,1.55rem)}
+}
+@media (max-width:940px){
+ .researchTop{grid-template-columns:1fr;gap:30px}
+ .researchTop .study h1{font-size:clamp(2.14rem,6vw,3.6rem)}
+ .researchTop .study h1:lang(zh){font-size:clamp(1.86rem,5.4vw,3.3rem)}
+ .researchTop .wideArt img{aspect-ratio:2.05}
+}
+@media(max-width:699px){
+ .hero .actions.shortcuts{margin-top:18px;column-gap:16px}
+ .hero .role{margin-top:16px}
+ .hero .summary{max-width:25em}
+ .tiles .tile h3{font-size:clamp(1.48rem,6.4vw,1.9rem)}
+ .researchTop .wideArt img{aspect-ratio:1.62}
+ .study .context{margin-top:1rem}
+ .row{gap:15px;padding-block:20px}
+}
+@media(max-height:500px) and (min-width:500px) and (max-width:940px){
+ .hero .summary,.hero .summary:lang(zh){font-size:1rem;line-height:1.43}
+ .hero .actions.shortcuts{margin-top:13px}
+}
+
+
+@media screen{
+ .researchTop{padding-bottom:clamp(36px,4.2vw,68px)}
+ .study .context,.study .outcome{overflow-wrap:anywhere}
+ .study .actions a,.hero .shortcuts a{min-width:0}
+ .hero .shortcuts .link{min-height:44px}
+ .hero .role:lang(zh){letter-spacing:.01em}
+ .duo .podFeature p{max-width:23ch}
+ .duo .podFeature p:lang(zh){max-width:15em}
+ .duo>a{overflow-wrap:anywhere}
+ .tiles .tile>div>span{overflow-wrap:anywhere}
+ .researchTop .wideArt figcaption{line-height:1.7}
+ .researchTop .key{white-space:nowrap}
+}
+.tiles .tile.ai bdi{display:inline-block;max-width:100%;overflow-wrap:anywhere}

@@ -71,8 +71,6 @@ h3{font-size:clamp(1.42rem,2vw,2rem);letter-spacing:-.03em;line-height:1.15}
 #forum .frame img{object-position:right center}
 #episode .frame img{aspect-ratio:1}
 #tennis .frame img{aspect-ratio:auto}
-#fus{padding-bottom:20px}
-#fus img{aspect-ratio:1;object-position:67% center}
 .rev .frame{order:1}
 .note{font-size:.96rem;color:#595b62;margin:12px 0 20px}
 .essay{max-width:790px;margin:auto;padding:80px 0}
