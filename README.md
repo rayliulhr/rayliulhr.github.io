@@ -1,6 +1,6 @@
 # Hongrui Liu | 刘泓睿
 
-[Website](https://hongruiliu.org/) · [中文](https://hongruiliu.org/index-zh.html) · [GitHub profile](https://github.com/rayliulhr)
+[Website](https://hongruiliu.org/) &emsp; [中文](https://hongruiliu.org/index-zh.html) &emsp; [GitHub profile](https://github.com/rayliulhr)
 
 My website brings together my research, scientific software, [AI projects](https://hongruiliu.org/ai.html), interviews and [career notes](https://hongruiliu.org/notes.html). Use the globe in the navigation bar to switch among 16 language versions. Project names and paper links retain their original English labels.
 
@@ -20,3 +20,9 @@ The [structure viewer](https://hongruiliu.org/research.html#structures) shows th
 
 The [ALS reporting comparison](https://hongruiliu.org/code.html#als-trials) uses a December 2026 extract from ClinicalTrials.gov, U.S. National Library of Medicine. The [registry analysis](https://github.com/rayliulhr/als-trial-evidence) includes the query, eligibility rules, uncertainty checks and code. Both projects are independent, AI-assisted analyses of public data.
 
+
+## Images and stories
+
+The ribbon and surface views show the same experimental FUS and RNA coordinates, model 1 of 18 from [PDB 6SNJ](https://www.rcsb.org/structure/6SNJ), rendered with PyMOL. The bowhead whale and condensate illustrations use AI. Hongrui Liu's AI-assisted day 10 graphic uses fictional cases. It is separate from the day 84 oncology analysis.
+
+The event photographs come from personal and event archives. The career stories paraphrase conversations and omit identifying details.

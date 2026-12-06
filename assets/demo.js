@@ -71,7 +71,7 @@
     }
     slider.addEventListener('input', draw);
     draw();
-    if ('ResizeObserver' in window) new ResizeObserver(draw).observe(chart);
+    if ('ResizeObserver' in window) new ResizeObserver(() => requestAnimationFrame(draw)).observe(chart);
     else window.addEventListener('resize', draw);
   }
   const init = () => document.querySelectorAll('.hl-peaks').forEach(setup);

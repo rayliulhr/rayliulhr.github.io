@@ -1,0 +1,103 @@
+/* A single home for each story. */
+:where(main) :is(h2,h3,p){overflow-wrap:anywhere}
+:is(.shapeStory,.aiQuestion,.sciencePair,.honors,.enterprise,.whale,.venturePair,.honorHome) h3{font-size:clamp(1.35rem,2vw,1.9rem);line-height:1.22;letter-spacing:-.02em;text-wrap:pretty}
+:is(.shapeStory,.aiQuestion,.sciencePair,.honors,.enterprise,.whale,.venturePair) p:not(.eyebrow){line-height:1.65;margin-top:14px}
+:is(.shapeStory,.aiQuestion,.sciencePair,.honors,.enterprise,.whale,.venturePair) .eyebrow{margin:0 0 14px;color:#32566f}
+:is(.shapeStory,.aiQuestion,.sciencePair,.honors,.enterprise,.whale,.venturePair) :is(h2,h3):is(:lang(zh),:lang(ja),:lang(ko),:lang(ar),:lang(hi)){letter-spacing:normal;line-height:1.4}
+:is(.shapeStory,.aiQuestion,.sciencePair,.honors,.enterprise,.whale,.venturePair) figcaption{font-size:.92rem;line-height:1.5;color:#465968;margin-top:10px}
+.tiles .tile.ai{background:linear-gradient(155deg,#0a1e32,#103b50)}
+.tiles .tile.ai>img{inset:0;height:100%;object-fit:contain;object-position:50% 50%;mask-image:none;padding:6px 8% 12px}
+.tiles .tile.ai:after{display:none}
+.tiles .tile.ai>div>span{color:#9ce3ee}
+.honorHome{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:24px;align-items:center;margin:30px 0 46px;padding:18px 0;border-block:1px solid #cdd6de}
+.honorHome img{width:104px;height:104px;object-fit:cover;border-radius:16px}
+.honorHome .eyebrow{margin:0 0 7px;color:#4f6373}
+.honorHome .link{margin:0}
+#forum .forumMain{display:grid;grid-template-columns:1.15fr 1fr;align-items:center}
+#forum .forumMain figure{position:static;height:auto;min-height:0;aspect-ratio:auto;margin:20px;margin-inline-end:0;border-radius:17px;background:transparent}
+#forum .forumMain img{display:block;position:static;width:100%;height:auto;object-fit:contain}
+#forum .forumMain>div{padding:clamp(26px,3vw,50px)}
+#forum .forumMain h2{font-size:clamp(1.65rem,2.95vw,2.8rem)}
+#forum .publicPaths{grid-template-columns:repeat(2,minmax(0,1fr))}
+.aboutTop figure img,#organizing .frame img,#pitch .frame img{object-fit:contain;height:auto;aspect-ratio:auto;position:static;width:100%}
+.aboutTop figure:has(img[src*="migeon"]){max-width:420px;justify-self:center}
+.aboutTop figure:has(img[src*="migeon"]) img{border-radius:22px}
+#organizing .frame,#pitch .frame{height:auto;aspect-ratio:auto;min-height:0;align-self:center}
+#organizing .frame img,#pitch .frame img{display:block}
+.honors,.enterprise{margin:clamp(40px,6vw,90px) 0}
+.honorList,.sciencePair,.aiQuestion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 6%}
+.honorList{margin-top:28px}
+.honorList article,.sciencePair article,.aiQuestion>div{border-top:1px solid #b8c7ce;padding-top:25px}
+.honorList article:first-child{border-color:#976731}
+.honorList .actions,.whale .actions,.shapeStory .actions,.aiQuestion .actions,.sciencePair .actions{margin-top:16px}
+.aiQuestion,.sciencePair{margin-block:42px 64px}
+.whale,.shapeStory,.venturePair{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:6%;align-items:center;margin-block:36px 76px}
+.whale img,.venturePair img,.jamboree img{display:block;width:100%;height:auto;border-radius:21px}
+.venturePair article+article{margin-top:36px}
+.enterprise{padding-block:48px 0;border-top:1px solid #c6cfd9}
+.enterprise #pitch{margin-block:28px 36px;padding-block:0}
+.panelLink{text-align:center;margin-bottom:32px}
+#igem .jamboree{display:grid;grid-template-columns:1fr 1.29fr;gap:18px;align-items:center;margin:28px 0}
+.shapeStory{grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);margin-top:0}
+.shapeStory h2,.whale h2{font-size:clamp(2rem,3.8vw,3.7rem);line-height:1.11;text-wrap:balance}
+.moleculePlate{padding:clamp(18px,3vw,34px);border-radius:26px;color:#fafefe;background:radial-gradient(ellipse at center,#20475c,#091e32 75%);min-width:0}
+.moleculePlate fieldset{border:0;padding:0;margin:0;min-width:0;text-align:center}
+.moleculePlate legend{margin:0 auto 14px;font-size:1rem;line-height:1.55;color:#e0eff8}
+.moleculePlate input{position:absolute;width:1px;height:1px;opacity:0}
+.moleculePlate label{display:inline-flex;justify-content:center;align-items:center;padding:9px 19px;margin:3px 2px;min-height:46px;max-width:100%;border-radius:28px;border:1px solid #87a6bc;cursor:pointer;color:white;overflow-wrap:anywhere;font:inherit}
+.moleculePlate input:checked+label{background:white;color:#0e2635;border-color:white;font-weight:650}
+.moleculePlate input:focus-visible+label{outline:3px solid #ffbf56;outline-offset:2px}
+.twoViews{margin:18px auto 0;width:min(100%,420px)}
+.twoViews img{width:100%;height:auto;display:block}
+.twoViews .surface,#surface:checked~.twoViews .ribbon{display:none}
+#surface:checked~.twoViews .surface{display:block}
+.moleculePlate figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#d0e6ee;direction:ltr}
+.moleculePlate figcaption .link{color:#c6edff;margin:0}
+#health{padding-block:40px}
+.aiQuestion>div:last-child h3{font-size:1.2rem;line-height:1.5;font-weight:550}
+@media(max-width:960px){
+ #forum .forumMain{grid-template-columns:1fr 1fr}
+ .shapeStory,.venturePair,.whale{gap:4%}
+ .honorHome{gap:17px}
+ .moleculePlate label{padding-inline:12px}
+}
+@media(max-width:740px){
+ #forum .forumMain,.shapeStory,.venturePair,.whale,.aiQuestion,.sciencePair,.honorList,#igem .jamboree,#forum .publicPaths{display:flex;flex-direction:column;align-items:stretch;gap:26px}
+ #forum .forumMain,#forum .publicPaths{gap:0}
+ #forum .forumMain figure{margin:0;border-radius:0}
+ #forum .forumMain>div{padding:24px 21px}
+ #forum .publicPath+.publicPath{border-inline-start:0;border-top:1px solid #e5ded3}
+ .honorHome{grid-template-columns:82px minmax(0,1fr);gap:6px 16px;margin:22px 0 32px}
+ .honorHome img{width:82px;height:96px;grid-row:1 / 3}
+ .honorHome h3{font-size:1.13rem}
+ .honorHome .link{grid-column:2;justify-self:start}
+ .honorHome .eyebrow{font-size:.8rem}
+ .whale,.shapeStory,.venturePair,.aiQuestion,.sciencePair{margin-bottom:46px}
+ .moleculePlate{border-radius:19px}
+ #igem .jamboree{gap:14px}
+ .aboutTop figure:has(img[src*="migeon"]){margin-inline:auto}
+}
+@media print{.moleculePlate{background:white;color:black}.moleculePlate :is(legend,figcaption,.link,label){color:black!important}}
+
+/* Keep the full photo in its own space when WebKit reflows the columns on rotation. */
+#forum .forumMain figure,#organizing .frame,#pitch .frame{position:relative;align-self:center;min-width:0}
+#forum .forumMain figure::before,#organizing .frame::before,#pitch .frame::before{content:"";display:block}
+#forum .forumMain figure::before{padding-top:66.25%}
+#organizing .frame::before{padding-top:78.375%}
+#pitch .frame::before{padding-top:133.246753%}
+#forum .forumMain figure img,#organizing .frame img,#pitch .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+@media(max-width:740px){#forum .forumMain figure{width:100%}}
+@media(min-width:741px){
+ #forum .forumMain{display:flex}
+ #forum .forumMain figure{flex:0 0 calc(53.49% - 20px);min-width:0}
+ #forum .forumMain>div{flex:1;min-width:0}
+}
+@media(min-width:741px) and (max-width:960px){
+ #forum .forumMain figure{flex-basis:calc(50% - 20px)}
+}
+#pitch,#organizing{display:flex}
+#pitch>div,#organizing>div{flex:1 1 0;min-width:0}
+@media(max-width:699px){
+ #pitch,#organizing{display:block}
+ #pitch .frame,#organizing .frame{width:min(100%,410px);margin:0 auto 29px}
+}
