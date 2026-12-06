@@ -6,7 +6,7 @@ function setMenu(open){
 menu.addEventListener('click',event=>{
   const opening=!nav.classList.contains('open');
   setMenu(opening);
-  if(opening && event.detail===0)nav.querySelector('a').focus();
+  if(opening)nav.querySelector('a').focus();
 });
 document.addEventListener('click',e=>{if(!menu.contains(e.target))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus()}});
@@ -25,8 +25,12 @@ if(filters){
 if('IntersectionObserver' in window){
  const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
   if(isIntersecting){target.classList.add('visible');observer.unobserve(target)}
- }),{threshold:.12});
- document.querySelectorAll('.enter').forEach(el=>observer.observe(el));
+ }),{threshold:0.035});
+ document.querySelectorAll('.enter,.tile,.essay,.education,.duo,.skills,.ai-editor,.ai-science,.year').forEach(el=>{
+   if(el.getBoundingClientRect().top>=innerHeight || el.matches('.tile')){
+     el.classList.add('reveal'); observer.observe(el);
+   }
+ });
 }
 const languages=document.querySelector('.languages');
 function matchSection(){document.querySelectorAll('.choices a').forEach(a=>a.hash=location.hash)}
@@ -50,4 +54,48 @@ if(lab){
   el('count').textContent=n;el('diam').textContent=fmt(d);el('weighted').textContent=fmt(w)+' µm';
  }
  lab.addEventListener('change',measure);measure();
+}
+
+// Only enhance photographs when a native, keyboard-accessible dialog is available.
+const courts=document.querySelector('.courts');
+if(courts && typeof HTMLDialogElement!=='undefined' && HTMLDialogElement.prototype.showModal){
+ const dialog=document.createElement('dialog'),photo=new Image(),closePhoto=document.createElement('button');
+ photo.src=courts.querySelector('img').src;photo.alt='';dialog.className='lightbox';closePhoto.className='zoomClose';closePhoto.textContent='×';
+ closePhoto.setAttribute('aria-label',courts.dataset.close);
+ dialog.append(photo,closePhoto);document.body.append(dialog);
+ closePhoto.onclick=()=>dialog.close();
+ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+ courts.querySelectorAll('img').forEach(im=>{
+   const button=document.createElement('button');button.className='photoButton';
+   button.setAttribute('aria-haspopup','dialog');im.replaceWith(button);button.append(im);
+   button.onclick=()=>{photo.src=im.src;photo.alt=im.alt;dialog.setAttribute('aria-label',im.alt);dialog.showModal()};
+ });
+}
+const narrow=matchMedia('(max-width:1100px)');
+narrow.addEventListener('change',()=>{if(!narrow.matches)setMenu(false)});
+nav.addEventListener('keydown',e=>{
+ if(e.key==='Tab' && narrow.matches && e.shiftKey && document.activeElement===nav.firstElementChild){
+  e.preventDefault();setMenu(false);menu.focus();
+ }
+});
+nav.addEventListener('focusout',e=>{if(e.relatedTarget && !nav.contains(e.relatedTarget) && e.relatedTarget!==menu)setMenu(false)});
+
+const sheet=document.querySelector('.printSheet');
+if(sheet && typeof window.print==='function'){
+ sheet.hidden=false;
+ sheet.addEventListener('click',()=>window.print());
+}
+// Move the selection under the active label without moving its hit area.
+const stages=document.querySelector('.stageControls');
+if(stages && window.ResizeObserver){
+ function place(){
+  const active=stages.querySelector('[aria-pressed="true"]');
+  if(!active || !active.offsetWidth)return;
+  for(const [key,value] of Object.entries({x:active.offsetLeft,y:active.offsetTop,w:active.offsetWidth,h:active.offsetHeight}))
+   stages.style.setProperty('--'+key,value+'px');
+  stages.classList.add('sliding');
+ }
+ stages.addEventListener('click',place);
+ new ResizeObserver(place).observe(stages);
+ document.fonts.ready.then(place);
 }
