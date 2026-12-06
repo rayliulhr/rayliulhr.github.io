@@ -1,0 +1,48 @@
+.hl-peaks {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1080px;
+  margin: 2rem auto;
+  padding: clamp(18px, 4.4vw, 52px);
+  border: 1px solid rgba(128, 164, 207, .28);
+  border-radius: clamp(22px, 3vw, 36px);
+  background: radial-gradient(ellipse at 90% 20%, #f2edff94, transparent 52%), linear-gradient(145deg, #f8fcfff7, #e8f4ffed);
+  box-shadow: inset 0 1px 0 #fff, 0 16px 48px #163f7010;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  color: #10253e;
+  color-scheme: light;
+  font: 400 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.hl-peaks *, .hl-peaks *::before, .hl-peaks *::after { box-sizing: border-box; }
+.hl-peaks .hl-peaks__intro { position: static; display: block; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.hl-peaks p { margin: 0; max-width: 65ch; font: inherit; color: #334963; }
+.hl-peaks .hl-peaks__label { color: #005ab6; font-size: .86em; font-weight: 620; }
+.hl-peaks h2 { margin: 9px 0 15px; max-width: 28ch; font-size: clamp(1.65rem, 3.5vw, 2.8rem); line-height: 1.12; font-weight: 660; letter-spacing: -.035em; color: inherit; text-wrap: balance; }
+.hl-peaks:lang(zh) h2 { line-height: 1.27; letter-spacing: -.015em; }
+.hl-peaks .hl-peaks__figure { display: block; margin: 30px 0 24px; padding: 0; background: transparent; border: 0; }
+.hl-peaks .hl-peaks__key { display: flex; flex-wrap: wrap; gap: 7px 20px; margin: 0 0 14px; padding: 0; list-style: none; }
+.hl-peaks .hl-peaks__key li { display: flex; align-items: center; gap: 7px; margin: 0; padding: 0; font-size: 14px; font-weight: 540; }
+.hl-peaks .hl-peaks__key i { width: 22px; height: 0; border-top: 3px solid #112d4c; }
+.hl-peaks .hl-peaks__key li:nth-child(2) i { border-top: 3px dashed #0068ca; }
+.hl-peaks .hl-peaks__key li:nth-child(3) i { border-top: 3px dotted #803bb7; }
+.hl-peaks .hl-peaks__key li:nth-child(4) i { height: 11px; border: 1px solid #9c9dd5; border-radius: 3px; background: #c8ccf7; }
+.hl-peaks__chart { width: 100%; min-width: 0; height: clamp(235px, 30vw, 330px); }
+.hl-peaks .hl-peaks__chart svg { display: block; width: 100%; height: 100%; overflow: visible; color: #435876; font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.hl-peaks figcaption { display: block; margin: 10px 0 0; color: #475b72; font-size: 14px; line-height: 1.5; text-align: left; }
+.hl-peaks__control label { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; font-size: 16px; font-weight: 550; }
+.hl-peaks__value { color: #0458af; font-variant-numeric: tabular-nums; }
+.hl-peaks .hl-peaks__control input { display: block; margin: 0; padding: 0; width: 100%; min-width: 0; height: 44px; cursor: pointer; accent-color: #0068ca; }
+.hl-peaks :is(input, summary):focus-visible { outline: 3px solid #0068ca; outline-offset: 3px; border-radius: 6px; }
+.hl-peaks__ends { display: flex; justify-content: space-between; margin-top: -4px; font-size: 13px; color: #475b72; }
+.hl-peaks__result { display: flex; align-items: center; flex-wrap: wrap; gap: 12px clamp(16px, 4vw, 46px); margin: 24px 0 16px; padding: clamp(16px, 2.6vw, 26px); border: 1px solid #fff; border-radius: 20px; background: #ffffffb8; }
+.hl-peaks__result strong { display: block; font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.1; letter-spacing: -.04em; font-weight: 650; color: #005dbd; font-variant-numeric: tabular-nums; }
+.hl-peaks__result span { font-size: 14px; color: #475b72; }
+.hl-peaks__result p { flex: 1 1 270px; max-width: none; font-size: 16px; }
+.hl-peaks details { display: block; margin: 0; padding: 0; background: none; border: 0; }
+.hl-peaks summary { display: list-item; padding: 11px 0; min-height: 44px; font-size: 15px; font-weight: 550; color: #005ab6; cursor: pointer; }
+.hl-peaks details p { font-size: 15px; margin: 4px 0 12px; max-width: 78ch; }
+
+.hl-peaks:lang(zh) .hl-peaks__intro p { max-width: 45em; text-wrap: pretty; }
