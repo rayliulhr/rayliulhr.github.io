@@ -1,0 +1,74 @@
+/* The three original diagrams are always the fallback. */
+.assemblyFilm,.assemblyTransport,.assemblyReserve{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+ .mechanism.assemblyReady{
+   display:grid;grid-template-columns:minmax(0,1fr);
+   background:radial-gradient(ellipse at 50% 44%,#282348 0,#18162e 48%,#101021 90%);
+ }
+ .assemblyReady .stageControls{justify-self:center}
+ .assemblyReady .stage img{display:none}
+ .assemblyReady .stage:not([hidden]){animation:none}
+ .assemblyReady .assemblyFilm{
+   display:block;width:min(100%,800px);height:auto;aspect-ratio:800/380;
+   margin:clamp(15px,2vw,28px) auto 6px
+ }
+ .assemblyReady .assemblyTransport{
+   display:flex;align-items:center;gap:clamp(12px,2vw,24px);
+   width:min(100%,500px);margin:8px auto 22px
+ }
+ .assemblyTransport button{
+   display:flex;align-items:center;justify-content:center;gap:.48em;
+   min-block-size:44px;min-inline-size:7.5em;max-inline-size:60%;
+   padding:.5em .8em;font-size:.94rem;font-weight:600;line-height:1.26;
+   border-radius:24px;border:1px solid #ffffff48;background:#ffffff0e;
+   transition:background-color .18s ease,transform .18s ease
+ }
+ .assemblyTransport button>span{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+ .assemblyTransport button span span{grid-area:1/1;align-self:center;overflow-wrap:anywhere}
+ .assemblyTransport button svg{width:1em;height:1em;fill:currentColor}
+ .assemblyTransport button:active{transform:scale(.97)}
+ .assemblyTransport :focus-visible{outline-color:#76ece1;outline-offset:3px}
+ .assemblyRail{flex:1;min-width:0}
+ .assemblyRail input{
+   --dir:to right;--elapsed:0%;--track:linear-gradient(var(--dir),#bba2ff 0%,#6aeee1 var(--elapsed),#65647e var(--elapsed));
+   display:block;appearance:none;background:transparent;padding:0;border:0;
+   margin:0;width:100%;height:44px;cursor:ew-resize;touch-action:pan-y;
+   border-radius:6px;accent-color:#6aeee1
+ }
+ [dir=rtl] .assemblyRail input{--dir:to left}
+ .assemblyRail input::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:var(--track)}
+ .assemblyRail input::-moz-range-track{height:5px;border-radius:5px;background:var(--track)}
+ .assemblyRail input::-webkit-slider-thumb{
+   appearance:none;height:20px;width:20px;margin-top:-7.5px;border:2px solid #fff;
+   border-radius:50%;background:#f4fffd;box-shadow:0 0 0 5px #7df2e31f,0 1px 5px #0008
+ }
+ .assemblyRail input::-moz-range-thumb{
+   height:16px;width:16px;border:2px solid #fff;border-radius:50%;
+   background:#f4fffd;box-shadow:0 0 0 5px #7df2e31f,0 1px 5px #0008
+ }
+ .assemblyReady .assemblyReserve,.assemblyReady .assemblyReserve+[aria-live]{
+   grid-area:4/1;align-self:start
+ }
+ .assemblyReady .assemblyReserve{
+   display:grid;grid-template-columns:minmax(0,1fr);visibility:hidden;
+   pointer-events:none;user-select:none
+ }
+ .assemblyReserve p{grid-area:1/1;font-size:1.18rem;max-width:620px;margin:0 auto 22px}
+ .assemblyReady>.key{justify-self:center}
+}
+@media screen and (hover:hover){
+ .assemblyTransport button:hover{background:#ffffff24}
+}
+@media screen and (max-width:699px){
+ .assemblyReserve p{font-size:1.08rem}
+}
+@media (forced-colors:active){
+ .assemblyRail input{appearance:auto;forced-color-adjust:auto}
+ .assemblyTransport button{border-color:ButtonText}
+}
+@media print{
+ .mechanism .stageControls,.mechanism>.assemblyFilm,.mechanism>.assemblyTransport,.mechanism>.assemblyReserve{display:none!important}
+ .mechanism .stage[hidden],.mechanism .stage img{display:block!important}
+ .mechanism .stage{break-inside:avoid}
+ .mechanism,.mechanism small{color:#111;background:white}
+}

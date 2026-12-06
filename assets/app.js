@@ -149,13 +149,38 @@ if(atlas){
  buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.protein)));
  panels.forEach(p=>{
    const button=p.querySelector('[data-turn]'),image=p.querySelector('img');
-   let angle=0;
+   let target=0,shown=0,serial=0,origin=null;
+   const frame=image.parentElement,rtl=document.documentElement.dir==='rtl';
+   async function turn(delta){
+     target=(target+delta+4)%4;
+     const id=++serial,next=target,preload=new Image();
+     preload.src='assets/'+p.dataset.complex+'-'+next+'.webp';
+     try{await preload.decode()}catch{if(id===serial)target=shown;return}
+     if(id!==serial||shown===next)return;
+     frame.querySelector('.lastAngle')?.remove();
+     if(!matchMedia('(prefers-reduced-motion: reduce)').matches && image.animate){
+       const old=image.cloneNode(false);
+       old.className='lastAngle';old.alt='';old.setAttribute('aria-hidden','true');
+       frame.append(old);
+       old.animate([{opacity:1},{opacity:0}],{duration:195,easing:'ease-out'}).onfinish=()=>old.remove();
+     }
+     image.src=preload.src;shown=next;
+     button.querySelector('bdi').textContent=(next*90)+'°';
+   }
    button.hidden=false;
-   button.addEventListener('click',()=>{
-     angle=(angle+1)%4;
-     image.src='assets/'+p.dataset.complex+'-'+angle+'.webp';
-     button.querySelector('bdi').textContent=(angle*90)+'°';
+   button.addEventListener('click',()=>turn(1));
+   button.addEventListener('keydown',e=>{
+     if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+     e.preventDefault();turn((e.key==='ArrowRight')!==rtl?1:-1);
    });
+   frame.addEventListener('dragstart',e=>e.preventDefault());
+   frame.onpointerdown=e=>{if(e.isPrimary&&e.button===0){origin=[e.clientX,e.clientY];frame.setPointerCapture(e.pointerId)}};
+   frame.onlostpointercapture=()=>{origin=null};
+   frame.onpointerup=e=>{
+     if(!origin||!e.isPrimary)return;
+     const dx=e.clientX-origin[0],dy=e.clientY-origin[1];origin=null;
+     if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy))turn((dx<0)!==rtl?1:-1);
+   };
  });
  show(buttons[0].dataset.protein);
  picker.hidden=false;

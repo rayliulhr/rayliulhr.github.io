@@ -28,3 +28,9 @@ The [ALS reporting comparison](https://hongruiliu.org/code.html#als-trials) uses
 The ribbon and surface views show the same experimental FUS and RNA coordinates, model 1 of 18 from [PDB 6SNJ](https://www.rcsb.org/structure/6SNJ), rendered with PyMOL. The bowhead whale and condensate illustrations use AI. Hongrui Liu's AI-assisted day 10 graphic uses fictional cases. It is separate from the day 84 oncology analysis.
 
 The event photographs come from personal and event archives. The career stories paraphrase conversations and omit identifying details.
+
+## Motion and controls
+
+The [FUS and RNA viewer](https://hongruiliu.org/ai.html#function) changes the viewing angle around a single deposited NMR model, [6SNJ](https://www.rcsb.org/structure/6SNJ), model 1. PyMOL renders the ribbon and surface at matching angles. Drag, use the slider, or play one turn. The images show a change of viewpoint only. The short silent home preview uses the same surface. A lower bandwidth set offers 12 views. The [assembly illustration](https://hongruiliu.org/research.html#mechanism) interpolates the original explanatory drawings. Its positions and timing are schematic. The microscopy reveal uses the existing measured contours.
+
+Event photos open in a gallery. Use the arrows, swipe, or press Escape to close. The site respects the device setting for reduced motion. The static illustrations and text remain available without playback.
