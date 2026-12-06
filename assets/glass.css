@@ -583,3 +583,44 @@ img[width][height]{height:auto}
  .tracks{padding:22px}
  .modelImage img{height:300px}
 }
+
+/* A direct path from the portrait to the people behind the work. */
+.workHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 22px}
+.workHead .link{margin:0}
+.publicWork{margin-top:clamp(20px,3vw,44px);background:#fffcf7;border-radius:28px;overflow:hidden;box-shadow:0 4px 24px #301d0809;overflow-wrap:anywhere}
+.forumMain{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center}
+.forumMain figure{height:100%;position:relative;overflow:hidden;background:#e8dcc4;min-height:320px}
+#forum .forumMain img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47% 58%}
+.forumMain>div{padding:clamp(28px,3.8vw,55px)}
+.forumMain .eyebrow,.publicPath small{color:#824818}
+.forumMain h2{font-size:clamp(2rem,3.3vw,3.35rem);line-height:1.14;text-wrap:balance}
+.forumMain h2:is(:lang(zh),:lang(ja),:lang(ko),:lang(hi),:lang(ar)),.publicPath strong:is(:lang(zh),:lang(ja),:lang(ko),:lang(hi),:lang(ar)){letter-spacing:normal;line-height:1.42}
+.forumMain p:not(.eyebrow){font-size:clamp(1.06rem,1.3vw,1.22rem);color:#393531;margin-top:1em;line-height:1.6;text-wrap:pretty}
+.forumMain p:not(.eyebrow):lang(zh){line-height:1.8}
+.forumMain .actions{margin-top:12px}
+.publicPaths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #e5ded3}
+.publicPath{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 14px;align-content:start;padding:clamp(19px,2.3vw,36px)}
+.publicPath+.publicPath{border-inline-start:1px solid #e5ded3}
+.publicPath small{grid-column:1/-1;font-size:.96rem;line-height:1.45}
+.publicPath strong{font-weight:620;line-height:1.28;font-size:clamp(1.1rem,1.5vw,1.42rem);text-wrap:pretty}
+.publicPath svg{color:#1764a0;width:1.35rem;height:1.35rem;align-self:center}
+.publicPath:hover,.publicPath:focus-visible{background:#f7efe4;color:#054c8a}
+.publicPath:focus-visible{outline-offset:-5px}
+html[dir=rtl] .publicPath svg{transform:scaleX(-1)}
+@media(min-width:701px) and (max-width:960px){
+ .forumMain{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+ .forumMain figure{margin:20px 0 20px 20px;height:auto;min-height:0;aspect-ratio:4/5;border-radius:18px;overflow:hidden;margin-inline:20px 0}
+ .publicPath{gap:8px}
+}
+@media(max-width:700px){
+ .forumMain{display:block}
+ .publicPaths{grid-template-columns:minmax(0,1fr)}
+ .forumMain figure{min-height:0;height:auto;aspect-ratio:1.32}
+ #forum .forumMain img{object-position:50% 72%}
+ .forumMain>div{padding:24px 22px 18px}
+ .publicPath{padding:18px 22px;gap:4px 16px}
+ .publicPath+.publicPath{border-inline-start:0;border-top:1px solid #e5ded3}
+ .publicPath small{grid-column:1}
+ .publicPath svg{grid-column:2;grid-row:1/3}
+}
+
