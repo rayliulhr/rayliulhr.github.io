@@ -17,11 +17,6 @@
     });
     return list;
   }
-  const channels=$('.channelPlate');
-  if(channels){
-    const buttons=choices(['A','B','A + B'],2,i=>{channels.dataset.layer=['a','b','both'][i]});
-    buttons.dir='ltr';channels.after(buttons);
-  }
   const venture=$('.enterprise'), pitch=$('#pitch');
   if(venture&&pitch){
     const paragraphs=[...pitch.querySelectorAll('p:not(.eyebrow)')];

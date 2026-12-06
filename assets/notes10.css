@@ -57,7 +57,7 @@
  .leafTitle svg{stroke:CanvasText}
  .leafTitle svg .wash{fill:none}
 }
-/* A compact sheet of six takeaways. */
+/* A compact sheet of takeaways. */
 @media print{
  .notebook :is(.lessonIndex,.account,.leafTitle svg){display:none!important}
  .notes .notebook .intro{padding:0 0 4mm}
@@ -88,7 +88,6 @@
  .lessonIndex summary svg{transition:transform .26s ease}
  .lessonIndex[open] ol{animation:openNotes .3s ease-out}
  .leaf.inked .leafTitle svg :is(path:not(.wash),circle){animation:drawNote 1.1s ease-in-out;stroke-dasharray:1 1}
- .leaf.inked .leafTitle svg .wash{animation:washNote 1s ease-out}
  @keyframes openNotes{from{opacity:.5;transform:translateY(-3px)}}
  @keyframes drawNote{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
  @keyframes washNote{from{opacity:.24}to{opacity:1}}
@@ -120,3 +119,31 @@
  #mentoring.teachingNotes details[open] p{animation:openNotes .3s ease-out}
 }
 @media print{.spokenNote{display:none!important}}
+@media screen {
+ .notebook #weekends{--ink:#844431;--wash:#f6d7c7}
+ .notebook #beginner{--ink:#785112;--wash:#ffe2a6}
+ .notebook #mirror{--ink:#205b63;--wash:#c9eee9}
+ .notebook #return{--ink:#604887;--wash:#e7dafa}
+ .notebook .leaf{scroll-margin-block-start:7rem}
+ html[data-theme=dark] .notebook .leaf[id]{--ink:#c0dfed;--wash:#314858}
+ html[data-theme=dark] .notebook :is(#weekends,#sequence){--ink:#ffc3ad;--wash:#623d39}
+ html[data-theme=dark] .notebook :is(#beginner,#investing){--ink:#f6cf8e;--wash:#594735}
+ html[data-theme=dark] .notebook :is(#mirror,#support,#skills){--ink:#b7e6d6;--wash:#2d514e}
+ html[data-theme=dark] .notebook :is(#return,#analysis){--ink:#dbcbff;--wash:#493d61}
+ html[data-theme=dark] .notebook .essay.leaf[id]>.reflection{color:var(--ink)}
+ html[data-theme=dark] .notebook .lessonIndex li{border-color:#43505b}
+ html[data-theme=dark] .notebook .lessonIndex li a{color:#d0e9fa}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ /* A slow drift of the pigment keeps the drawing alive without moving the type. */
+ .notebook .leaf.inked .wash{transform-origin:center;transform-box:fill-box;animation:washNote 1s ease-out,driftInk 9s ease-in-out infinite alternate}
+ .notebook .leaf.inked:nth-child(even) .wash{animation-direction:normal,alternate-reverse;animation-duration:1s,12s}
+ @keyframes driftInk{from{transform:translate(-1px,1px) rotate(-2deg)}to{transform:translate(2px,-2px) rotate(3deg)}}
+}
+@media print{
+ .notes .notebook .intro :is(.eyebrow,.lead){display:none!important}
+ .notes .notebook .leaves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10mm;align-items:start}
+ .notes .notebook .essay{break-inside:avoid;border-top:.3pt solid #bbb;padding:3mm 0}
+ .notes .notebook .essay h2{font-size:12pt}
+ .notes .notebook .essay>p.reflection{font-size:10.5pt}
+}

@@ -14,7 +14,7 @@ The research page explains the question behind [our FUS and PAR preprint](https:
 
 The [interactive microscopy example](https://hongruiliu.org/code.html#microscopy) uses a separate public micrograph of CBM-ADF3-CBM spider silk protein droplets by Tunn et al., [Zenodo 8337749](https://doi.org/10.5281/zenodo.8337749), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The web version uses a JPEG, a scale bar and outlines computed for 18 settings with the same Otsu threshold method. The home page uses a cropped preview. See the [analysis version and measurements](https://github.com/rayliulhr/condensate-image-quant/tree/a59316bb6519641362cb80bdbd81207802ed575c/results/real_data). Changing the settings shows how sensitive the measurements are to analysis choices.
 
-The six career stories have a takeaway index and a printable edition. The AI timing example uses fictional subtitles and runs in the browser. The chromatography example uses simulated signals. The microphone illustration was generated with AI. The portraits, event and tennis photographs and podcast cover are personal or event materials. Please ask before reusing them.
+The ten career stories have a takeaway index and a printable edition. The AI timing example uses fictional subtitles and runs in the browser. The chromatography example uses simulated signals. The microphone illustration was generated with AI. The portraits, event and tennis photographs and podcast cover are personal or event materials. Please ask before reusing them.
 
 ## Protein structures and registry results
 
@@ -25,11 +25,11 @@ The [ALS reporting comparison](https://hongruiliu.org/code.html#als-trials) uses
 
 ## Images and stories
 
-The ribbon and surface views show the same experimental FUS and RNA coordinates, model 1 of 18 from [PDB 6SNJ](https://www.rcsb.org/structure/6SNJ), rendered with PyMOL. The bowhead whale is a natural history illustration made with generative AI. The FUS drawing uses schematic symbols. The CoPIC diagrams compare two distributions of the same protein populations, with separate views of A and B. The C9orf72 plate shows the connectivity of poly(Gly-Ala), one [example of a dipeptide repeat](https://pubmed.ncbi.nlm.nih.gov/26769963/). The bracket marks the repeating unit. Hongrui Liu's AI-assisted day 10 graphic uses fictional cases. It is separate from the day 84 oncology analysis.
+The ribbon and surface views show the same experimental FUS and RNA coordinates, model 1 of 18 from [PDB 6SNJ](https://www.rcsb.org/structure/6SNJ), rendered with PyMOL. The bowhead whale is a natural history illustration made with generative AI. The FUS drawing uses schematic symbols. The [CoPIC diagrams](https://doi.org/10.1016/j.celrep.2021.109482) show recruitment, a screen of protein pairs and the published MDM2 and p53 inhibitor example. Screening compound libraries is a prospective use. Switch between A, B and both channels. The DNA diagram shows one possible accurate repair beside the [bowhead whale study](https://doi.org/10.1038/s41586-025-09694-5). The C9orf72 plate shows the connectivity of poly(Gly-Ala), one [example of a dipeptide repeat](https://pubmed.ncbi.nlm.nih.gov/26769963/). The bracket marks the repeating unit. Hongrui Liu's AI-assisted day 10 graphic uses fictional cases. It is separate from the day 84 oncology analysis.
 
 The first home card links to the FUS and PAR preprint with Hongrui Liu as first author. The second credits Tunn et al. for the microscopy image. The third links to the structural coordinates.
 
-The original anatomy drawing follows the disease descriptions in [GeneReviews](https://www.ncbi.nlm.nih.gov/books/NBK268647/). The fluorescence recovery animation illustrates exchange in p62 bodies, discussed in [our interferon study](https://doi.org/10.1038/s44318-025-00421-4). Dot counts and timing are schematic.
+The original anatomy drawing follows the disease descriptions in [GeneReviews](https://www.ncbi.nlm.nih.gov/books/NBK268647/). The PARP14 sequence shows interferon signaling, the contents of p62 bodies and fluorescence recovery, discussed in [our interferon study](https://doi.org/10.1038/s44318-025-00421-4). Dot counts and timing are schematic.
 
 The [two interview excerpts](https://hongruiliu.org/stories.html#episode) use the original recordings of [Lauren Blake's episode](https://www.youtube.com/watch?v=nlEPrfO-VME). Both include captions and transcripts. The mentoring stories paraphrase feedback in Hongrui's own words.
 
@@ -38,6 +38,8 @@ The event photographs come from personal and event archives. The career stories 
 ## Motion and controls
 
 The [FUS and RNA viewer](https://hongruiliu.org/ai.html#function) changes the viewing angle around a single deposited NMR model, [6SNJ](https://www.rcsb.org/structure/6SNJ), model 1. PyMOL renders the ribbon and surface at matching angles. Drag, use the slider, or let the view rotate. The images show a change of viewpoint only. The short silent home preview uses the same surface. A lower bandwidth set offers 12 views. The [assembly illustration](https://hongruiliu.org/research.html#mechanism) interpolates the original explanatory drawings. Its positions and timing are schematic. The microscopy reveal uses the existing measured contours.
+
+The appearance menu next to the language selector offers light, dark and device settings. The browser remembers the choice across pages and languages. Printed pages use light backgrounds.
 
 Event photos open in a gallery. Use the arrows, swipe, or press Escape to close. The site respects the device setting for reduced motion. The static illustrations and text remain available without playback.
 

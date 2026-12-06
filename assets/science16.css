@@ -1,0 +1,37 @@
+.scienceArt figure.s16plate{background:#fafbf8;color:#203041;color-scheme:light;border-radius:22px;border:1px solid #d3dcd8;min-width:0;width:100%;box-sizing:border-box;padding:clamp(10px,2vw,22px);margin:0;overflow:hidden}
+html[data-theme=dark] .scienceArt figure.s16plate{background:#f2f5f2;color:#203041;border-color:#5c696d}
+.s16plate .s16select,.s16plate .s16channels,.s16plate .s16play{display:none}
+.s16plate.s16ready .s16select,.s16plate.s16ready .s16channels{display:flex;gap:3px;flex-wrap:wrap;align-items:stretch}
+.s16plate.s16ready .s16play{display:grid;place-items:center;min-width:44px;font:700 16px/1 system-ui}
+.s16plate.s16ready button{appearance:none;cursor:pointer;font:600 clamp(.85rem,1vw,.98rem)/1.3 system-ui,sans-serif;min-height:44px;min-width:44px;border:1px solid #b6c3c5;letter-spacing:0;background:transparent;color:#213744;border-radius:15px;padding:5px 9px;margin:0}
+.s16plate.s16ready .s16select button{flex:1 1 auto}
+.s16plate.s16ready button[aria-pressed=true]{background:#183943;color:#fff;border-color:#183943}
+.s16plate.s16ready button:focus-visible{outline:3px solid #a44000;outline-offset:-4px}
+.s16plate .s16stack{display:grid}
+.s16plate.s16ready .s16scene{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .36s ease}
+.s16plate.s16ready .s16scene.s16current{visibility:visible;opacity:1}
+.s16plate .s16scene svg{display:block;width:100%;max-width:680px;height:auto;aspect-ratio:600/345;margin:14px auto;direction:ltr}
+.s16plate .s16scene svg text{font-family:system-ui,sans-serif;font-weight:550;letter-spacing:0}
+.scienceArt .s16plate .s16scene p,.scienceArt .s16plate figcaption{font:400 1rem/1.48 system-ui,sans-serif;color:#203041;margin:0;text-align:start;letter-spacing:0}
+.scienceArt .s16plate figcaption{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between;border-top:1px solid #c9d3d1;padding-top:10px;margin-top:14px;font-size:.86rem;color:#425863}
+.s16plate[data-layer=a] use[href="#s16b"],.s16plate[data-layer=b] use[href="#s16a"]{opacity:0}
+.s16plate .s16bleach{opacity:var(--opacity)}
+.s16plate .s16flow{opacity:0}
+@keyframes s16move{0%,12%{transform:translate(var(--dx),var(--dy))}65%,100%{transform:none}}
+@keyframes s16flow{0%,18%{opacity:0;transform:none}31%,74%{opacity:1}90%,100%{transform:translate(148px,24px);opacity:0}}
+@keyframes s16bind{0%{transform:translateY(-11px)}30%,100%{transform:none}}
+@keyframes s16bleach{0%,15%{opacity:0}17%{opacity:1}76%,100%{opacity:var(--opacity)}}
+@keyframes s16trace{0%,12%{stroke-dashoffset:1}80%,100%{stroke-dashoffset:0}}
+.s16ready .s16current .s16move{animation:s16move 7s ease-in-out var(--wait,0s) infinite both}
+.s16ready .s16current .s16bind{animation:s16bind 7s ease infinite both}
+.s16ready .s16current .s16flow{animation:s16flow 7s ease infinite both}
+.s16ready .s16current .s16bleach{animation:s16bleach 7s ease-out infinite both}
+.s16ready .s16current .s16trace{stroke-dasharray:1;animation:s16trace 7s linear infinite both}
+.s16plate.s16idle .s16scene *{animation-play-state:paused!important}
+.s16plate.s16still .s16scene *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.s16plate .s16scene{transition:none!important}}
+@media print{.s16plate.s16ready .s16scene{grid-area:auto;visibility:visible;opacity:1;break-inside:avoid}.s16plate.s16ready .s16select,.s16plate.s16ready button{display:none}.s16plate .s16scene *{animation:none!important}.s16plate .s16scene use{opacity:1!important}}
+@keyframes s16match{0%{stroke-dashoffset:1}36%,100%{stroke-dashoffset:0}}
+.s16ready .s16current .s16match{stroke-dasharray:1;animation:s16match 7s ease infinite both}
+@keyframes s16halo{0%,100%{transform:scale(.85);opacity:.3}50%{transform:scale(1.6);opacity:1}}
+.s16ready .s16current .s16halo{transform-origin:360px 106px;animation:s16halo 3.5s ease-in-out infinite}
