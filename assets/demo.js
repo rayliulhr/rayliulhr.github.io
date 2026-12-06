@@ -7,23 +7,12 @@
   const gaussian = (time, center) => Math.exp(-0.5 * ((time - center) / sigma) ** 2);
 
   function setup(root) {
-    const zh = root.lang.startsWith('zh');
+    const [signal,timeLabel,...messages]=JSON.parse(root.dataset.labels);
     const slider = root.querySelector('input');
     const value = root.querySelector('.hl-peaks__value');
     const chart = root.querySelector('.hl-peaks__chart');
     const percent = root.querySelector('.hl-peaks__result strong');
     const takeaway = root.querySelector('.hl-peaks__result p');
-    const messages = zh ? [
-      '两个峰完全重合。检测器只显示一个更高的峰。仅凭峰的数量，无法判断有多少个组分。',
-      '两个组分的中心不同，但叠加曲线只有一个峰顶。仅仅数峰，会漏掉其中一个组分。',
-      '叠加曲线已经出现两个峰顶，但两个组分的信号仍有重叠。每个峰顶的高度都包含另一个组分的贡献。',
-      '两个峰分得更开了，重叠区域很小。检测器记录的两个峰顶高度都接近各组分单独出现时的峰高。'
-    ] : [
-      'The peaks coincide. The detector shows one taller peak. Counting peaks alone cannot tell you how many components are present.',
-      'The components have different centers, yet the detector shows a single maximum. Counting peaks would miss one component.',
-      'Two maxima are visible, but the signals still overlap. The height at either maximum includes some signal from the other peak.',
-      'The peaks are far enough apart that little area is shared. Each maximum is close to the height of the corresponding component on its own.'
-    ];
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
@@ -52,16 +41,15 @@
         shared.push(point(time, lower));
       }
       const overlap = Math.min(1, sharedArea / (sigma * Math.sqrt(2 * Math.PI)));
-      const amount = overlap < .001 ? (zh ? '小于 0.1%' : '<0.1%') : (100 * overlap).toFixed(1) + '%';
+      const amount = overlap < .001 ? '<0.1%' : (100 * overlap).toFixed(1) + '%';
       const description = messages[distance === 0 ? 0 : distance <= 2 * sigma ? 1 : overlap >= .05 ? 2 : 3];
-      const units = zh ? ' 分钟' : ' min';
+      const units = ' min';
       value.textContent = distance.toFixed(2) + units;
       slider.setAttribute('aria-valuetext', value.textContent);
       if (percent.textContent !== amount) percent.textContent = amount;
       if (takeaway.textContent !== description) takeaway.textContent = description;
-      chart.setAttribute('aria-label', zh
-        ? '峰 A 和峰 B 的中心分别在 ' + centerA.toFixed(3) + ' 和 ' + centerB.toFixed(3) + ' 分钟。重叠比例为 ' + amount + '。' + description
-        : 'Peaks A and B are centered at ' + centerA.toFixed(3) + ' and ' + centerB.toFixed(3) + ' minutes. Overlap is ' + amount + '. ' + description);
+      chart.setAttribute('aria-label', 'A '+centerA.toFixed(3)+' min, B '+centerB.toFixed(3)+' min. '+amount+'. '+description);
+      const safe=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;');
       const axis = [];
       for (let n = 0; n <= 2; n += .5) {
         axis.push('<path d="M' + left + ' ' + y(n) + 'H' + right + '" stroke="' + (n ? '#cbdbea' : '#8498b0') + '"/>');
@@ -73,8 +61,8 @@
       const line = points => 'M' + points.join('L');
       svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
       svg.innerHTML = '<g fill="currentColor">' + axis.join('') +
-        '<text x="0" y="14">' + (zh ? '信号强度' : 'Signal') + '</text>' +
-        '<text x="' + ((left + right) / 2) + '" y="' + (height - 4) + '" text-anchor="middle">' + (zh ? '保留时间（分钟）' : 'Retention time (min)') + '</text></g>' +
+        '<text x="0" y="14">' + safe(signal) + '</text>' +
+        '<text x="' + ((left + right) / 2) + '" y="' + (height - 4) + '" text-anchor="middle">' + safe(timeLabel) + '</text></g>' +
         '<path fill="#c8ccf7" d="' + line(shared) + 'L' + right + ',' + bottom + 'H' + left + 'Z"/>' +
         '<g fill="none" stroke-linejoin="round" stroke-linecap="round">' +
         '<path stroke="#112d4c" stroke-width="3.6" d="' + line(sum) + '"/>' +

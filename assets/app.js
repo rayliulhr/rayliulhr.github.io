@@ -8,10 +8,6 @@ menu.addEventListener('click',event=>{
   setMenu(opening);
   if(opening && event.detail===0)nav.querySelector('a').focus();
 });
-const language=document.querySelector('.lang');
-const alternatePage=language.getAttribute("href");
-function matchSection(){language.setAttribute("href",alternatePage+location.hash)}
-matchSection();window.addEventListener('hashchange',matchSection);
 document.addEventListener('click',e=>{if(!menu.contains(e.target))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus()}});
 document.addEventListener('focusin',e=>{if(!e.target.closest('.glass'))setMenu(false)});
@@ -31,4 +27,27 @@ if('IntersectionObserver' in window){
   if(isIntersecting){target.classList.add('visible');observer.unobserve(target)}
  }),{threshold:.12});
  document.querySelectorAll('.enter').forEach(el=>observer.observe(el));
+}
+const languages=document.querySelector('.languages');
+function matchSection(){document.querySelectorAll('.choices a').forEach(a=>a.hash=location.hash)}
+matchSection();window.addEventListener('hashchange',matchSection);
+languages.addEventListener('toggle',()=>{if(languages.open)setMenu(false)});
+document.addEventListener('click',e=>{if(!languages.contains(e.target))languages.open=false});
+document.addEventListener('focusin',e=>{if(!languages.contains(e.target))languages.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&languages.open){languages.open=false;languages.querySelector('summary').focus()}});
+document.querySelectorAll('[data-step]').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ document.querySelectorAll('.stage').forEach((panel,i)=>panel.hidden=i!==Number(button.dataset.step));
+}));
+const lab=document.querySelector('.lab');
+if(lab){
+ const el=id=>document.getElementById(id);
+ function measure(){
+  const key=[el('filter').value,el('size').value,el('round').value].join('-');
+  const [n,d,w,path]=window.measurements[key];
+  const fmt=v=>v.toLocaleString(document.documentElement.lang,{minimumFractionDigits:2,maximumFractionDigits:2});
+  el('outlines').setAttribute('d',el('show').checked?path:'');
+  el('count').textContent=n;el('diam').textContent=fmt(d);el('weighted').textContent=fmt(w)+' µm';
+ }
+ lab.addEventListener('change',measure);measure();
 }
