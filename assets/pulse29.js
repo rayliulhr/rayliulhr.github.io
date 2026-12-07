@@ -100,18 +100,19 @@
  const names=({zh:['丝带模型','原子模型'],ja:['構造','原子'],ko:['구조','원자'],fr:['Ruban','Atomes'],es:['Cinta','Átomos'],de:['Band','Atome'],it:['Nastro','Atomi'],pt:['Fita','Átomos'],ru:['Лента','Атомы'],ar:['شريط','ذرات'],hi:['रिबन','परमाणु'],id:['Pita','Atom'],vi:['Dải','Nguyên tử'],tr:['Şerit','Atomlar']})[lang]||['Ribbon','Atoms']
  if(document.documentElement.lang==='zh-Hant')names.splice(0,2,'絲帶模型','原子模型')
  const row=document.createElement('div');row.className='represent43'
- const title=document.createElement('span');title.textContent='RRM / ZnF';row.append(title)
+ row.setAttribute('role','group')
  const choices=names.map((name,i)=>{
    const button=document.createElement('button');button.type='button';button.textContent=name
    button.onclick=()=>{
      packed=!!i
-     if(lens!==2&&lens!==3)tabs[2].click()
      updateView();draw()
    }
    row.append(button);return button
  })
- $('.pFocus')?.after(row)
  function updateView(){
+   if(lens!==2&&lens!==3){row.remove();return}
+   row.setAttribute('aria-label',lens===2?'RRM':'ZnF')
+   if(!row.isConnected)$('.pFocus')?.after(row)
    choices.forEach((b,i)=>{b.disabled=i===1&&!atoms;b.setAttribute('aria-pressed',String((lens===2||lens===3)&&i===Number(packed)))})
  }
  updateView()
