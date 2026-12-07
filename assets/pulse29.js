@@ -140,12 +140,16 @@
    steps.forEach((b,j)=>{let v=String(i===j);if(b.getAttribute('aria-pressed')!==v)b.setAttribute('aria-pressed',v)});
    draw()
  }
+ let dwell=0;
  function tick(now){
    frame=0;if(!running||!visible||document.hidden)return;
    if(last&&now-last<33){frame=requestAnimationFrame(tick);return}
    let dt=last?Math.min(80,now-last)/1000:0;last=now;
    time=Math.min(1,time+dt/12);clock+=dt;yaw+=dt*.029;sync();
-   if(time===1)run(false);else frame=requestAnimationFrame(tick)
+   // Hold the final state long enough to read it, then begin a new demonstration.
+   dwell=time===1?dwell+dt:0;
+   if(dwell>=2){time=0;dwell=0}
+   frame=requestAnimationFrame(tick)
  }
  function run(v){running=v;cancelAnimationFrame(frame);last=0;
    play.textContent=v?'Ⅱ':time===1?'↻':'▶';play.setAttribute('aria-label',v?play.dataset.stop:play.dataset.start);play.title=play.getAttribute('aria-label');
@@ -155,7 +159,7 @@
  function mode(v){pulse=v;steps.forEach((b,i)=>b.textContent=v?labels[i]:(i+1)+' / 3');modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===(v?0:1))));$('.pWave').style.opacity=v?'1':'0'}
  modes.forEach((b,i)=>b.onclick=()=>{mode(i===0);time=1;run(false);sync()});
  steps.forEach((b,i)=>b.onclick=()=>{time=[0,.46,1][i];run(false);sync()});
- play.onclick=()=>{if(time>=1)time=0;run(!running);sync()};
+ play.onclick=()=>{if(!running&&time>=1)time=0;run(!running);sync()};
  slider.oninput=()=>{time=+slider.value/1000;run(false);sync()};
  $('.pReset').onclick=()=>{yaw=pitch=0;run(false);draw()};
  const tabs=all('[data-lens]');

@@ -22,10 +22,25 @@ body img.org-faseb{height:52px;background:#113656}
 .row.ill32>svg{width:17px}
 }
 @media(prefers-reduced-motion:no-preference){
-.ill32:is(.seen32,:hover,:focus-visible) .plate32:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 36%,#fff2,transparent 64%);animation:gleam32 1.55s both;pointer-events:none}
-.ill32:is(.seen32,:hover,:focus-visible) .float32{animation:float32 2s ease-in-out}
+.ill32.seen32 .plate32:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 36%,#fff2,transparent 64%);animation:gleam32 10s infinite both;animation-delay:-1s;pointer-events:none}
+.ill32.seen32 .float32{animation:float32 6s ease-in-out infinite}
 .row.ill32 .plate32 :is(svg,img){transition:scale .5s}
 .row.ill32:is(:hover,:focus-visible) .plate32 :is(svg,img){scale:1.055}
-@keyframes gleam32{from{transform:translateX(-105%)}to{transform:translateX(105%)}}
+@keyframes gleam32{from{transform:translateX(-105%)}22%,100%{transform:translateX(105%)}}
 @keyframes float32{45%{transform:translate(3px,-6px)}}
+}
+
+.toggle33{font:inherit;font-size:.86rem;color:inherit;background:transparent;border:1px solid currentColor;border-radius:2rem;padding:.38rem .8rem;cursor:pointer;margin-inline-start:.65rem}
+.toggle33:focus-visible{outline:3px solid #378bc6;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .coin31.seen32:after,.paper31.seen32:after{animation:gold33 9s ease infinite}
+ @keyframes gold33{0%{transform:translateX(-80%)}24%,100%{transform:translateX(80%)}}
+ .vp29 .vpCard.seen32 .vpFlow{animation:report33 4s ease-in-out infinite}
+ @keyframes report33{0%{stroke-dashoffset:84;opacity:0}12%,40%{opacity:1}55%,100%{stroke-dashoffset:0;opacity:0}}
+ .still33 .ill32.seen32 .float32,.still33 .ill32.seen32 .plate32:after,.vp29 .vpCard.still33 .vpFlow{animation:none}
+ #list [data-group]:nth-child(3n) .plate32:after{animation-delay:-4s}
+ #list [data-group]:nth-child(3n+1) .plate32:after{animation-delay:-7s}
+}
+@media(prefers-reduced-motion:reduce){
+ .artNote32 .toggle33,.vpCard .toggle33{display:none}
 }
