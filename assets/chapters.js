@@ -56,8 +56,8 @@
   if(awards){
     const im=$('.prizes figure img'),fig=im.closest('figure');
     const caption=fig.querySelector('figcaption');
-    const descriptions=['Johns Hopkins Medicine　2026',caption.textContent,$('.education figcaption').textContent,'Tsinghua iGEM　2019'];
-    photoOptions(im,['Migeon','FASEB','Tsinghua','iGEM'],['migeon.webp','faseb-award.jpg','tsinghua-graduation.jpg','igem-ceremony.webp'],
+    const descriptions=['Johns Hopkins Medicine　2026',caption.textContent,awards.dataset.city+' · '+awards.dataset.thesis+' · 2020','Tsinghua iGEM　2019'];
+    photoOptions(im,['Migeon','FASEB',awards.dataset.thesis,'iGEM'],['migeon.webp','faseb-award.jpg','tsinghua-graduation.jpg','igem-ceremony.webp'],
       [$('.aboutTop img').alt,im.alt,$('.education img').alt,'Tsinghua iGEM 2019'],1,caption,{node:caption,text:descriptions});
     fig.classList.add('awardAlbum');
     const frame=$('#organizing .frame'),labels=awards.dataset.views.split('|');
