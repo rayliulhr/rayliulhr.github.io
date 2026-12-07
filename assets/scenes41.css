@@ -1,0 +1,12 @@
+body img.org32.igem41{height:54px;background:#102e3b;padding:7px 13px}
+body img.org32.medicine41{height:65px}
+.tiles .tile.research.hasLoop>img{opacity:0}
+.tiles .tile.research .fusLoop{position:absolute;grid-area:2/1;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;mask-image:linear-gradient(transparent,#000 10%);z-index:-1}
+.neuron41{position:relative;display:none;isolation:isolate;overflow:hidden;margin:24px 0 10px;border-radius:24px;background:#08182b;box-shadow:0 16px 34px -15px #051e3966}
+.neuron41.ready{display:block}
+.neuron41 canvas{display:block;width:100%;height:auto}
+.neuron41 button{position:absolute;bottom:10px;inset-inline-end:10px;padding:7px 15px;color:white;font:500 .84rem/1.4 system-ui;border-radius:24px;border:1px solid #fff6;background:#0a2135cf;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 #fff3}
+.neuron41 button:focus-visible{outline-offset:-3px}
+#biography .neuron41{max-width:720px}
+@media print{.neuron41 button{display:none}}
+body img.org32.medicine41{height:82px;padding:0}
