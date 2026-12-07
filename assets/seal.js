@@ -2,29 +2,37 @@
   const stamp = document.querySelector('.signature .stamp')
   if (!stamp) return
   const stone = stamp.querySelector('.stone')
+  const impression = stamp.querySelector('.impression')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   let timer
   let observer
 
   async function press() {
     observer?.disconnect()
-    try {
-      await stone.decode()
-    } catch {
-      return
-    }
     clearTimeout(timer)
     stamp.classList.remove('pressing')
+    try {
+      await Promise.all([stone.decode(), impression.decode()])
+    } catch {
+      stamp.classList.remove('waiting')
+      return
+    }
+    stamp.classList.remove('waiting')
     void stamp.offsetWidth
     stamp.classList.add('pressing')
-    timer = setTimeout(() => stamp.classList.remove('pressing'), reduced.matches ? 900 : 2300)
+    if (reduced.matches) {
+      timer = setTimeout(() => stamp.classList.remove('pressing'), 1100)
+    }
   }
 
   stamp.addEventListener('click', press)
+  stone.addEventListener('animationend', () => stamp.classList.remove('pressing'))
+  reduced.addEventListener('change', () => stamp.classList.remove('waiting', 'pressing'))
   if (!reduced.matches && 'IntersectionObserver' in window) {
+    stamp.classList.add('waiting')
     observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.intersectionRatio >= 0.8)) press()
-    }, { threshold: 0.8 })
+      if (entries.some(entry => entry.intersectionRatio >= 0.65)) press()
+    }, { threshold: 0.65 })
     observer.observe(stamp)
   }
 })()
