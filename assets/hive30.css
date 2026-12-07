@@ -1,0 +1,28 @@
+.hive{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:clamp(26px,4.6vw,72px);align-items:center;padding-block:clamp(45px,7vw,98px);border-top:1px solid #8796a755;scroll-margin-top:25px}
+.hive h2{font-size:clamp(1.85rem,3.5vw,3.15rem);line-height:1.14;letter-spacing:-.025em;text-wrap:balance;margin:0}
+.hive h2:is(:lang(zh),:lang(ko),:lang(ja),:lang(ar),:lang(hi)){line-height:1.35;letter-spacing:normal}
+.hive p{font-size:clamp(1rem,1.28vw,1.17rem);line-height:1.62;margin:1em 0}
+.hive .hk{font-size:1rem;letter-spacing:.09em;font-weight:650;margin:0 0 .8rem}
+.hcase{isolation:isolate;position:relative;overflow:hidden;margin:0;padding:clamp(16px,3vw,36px);border-radius:32px;color:#132d42;background:radial-gradient(ellipse at 10% 23%,#a4dbd9,transparent 58%),radial-gradient(ellipse at 96% 45%,#b9c2ef,transparent 55%),linear-gradient(135deg,#cee1f2,#f5fafb 76%);box-shadow:inset 0 0 0 1px #7899b143}
+.hcase:before,.hcase:after{content:"";position:absolute;width:68%;height:40%;top:9%;left:-12%;transform:rotate(-32deg);border:1px solid #ffffffc2;border-radius:26px;background:linear-gradient(135deg,#fff8,#448f9a3a);z-index:-1;transition:transform .65s}
+.hcase:after{top:20%;left:66%;transform:rotate(29deg);background:linear-gradient(50deg,#aaabdf8c,#fff7)}
+.hcase[data-step="1"]:before,.hcase[data-step="2"]:after{transform:rotate(-8deg) translateY(10%)}
+.hcase figcaption{font-size:.87rem;color:inherit;font-weight:620;margin:0 0 14px;text-align:center}
+.hglass{border:1px solid #ffffffde;border-radius:23px;background:#ffffff85;backdrop-filter:blur(18px) saturate(120%);-webkit-backdrop-filter:blur(18px) saturate(120%);box-shadow:0 13px 32px #16334f16,inset 0 1px 3px #fff;padding:5% 3%}
+.hglass svg{height:auto;aspect-ratio:400/214;stroke:none;stroke-width:1;fill:none;width:100%;max-width:410px;display:block;margin:auto}
+.hkey{display:flex;justify-content:center;gap:7%;margin-top:10px;font-size:.92rem;font-weight:550;text-align:center}
+.hkey span:before{display:inline-block;content:"";background:#162a45;width:3px;height:.95em;margin-inline-end:.45em;vertical-align:-.08em}
+.hkey span+span:before{background:#087e7a;width:.72em;height:.72em;border-radius:50%;vertical-align:0}
+.hbuttons:not([hidden]){display:flex;border-radius:22px;background:#31466713;padding:4px;margin-top:22px}
+.hbuttons button{flex:1;min-width:0;min-height:44px;border-radius:19px;padding:5px 3px;color:inherit;background:transparent;border:none;font:inherit;font-size:.95rem;line-height:1.24;cursor:pointer;overflow-wrap:anywhere}
+.hbuttons button[aria-pressed=true]{background:#fff;box-shadow:0 1px 5px #20344a1f;font-weight:620}
+.hbuttons button:focus-visible{outline:3px solid #195d8d}
+#hread{display:grid}
+#hread p{margin:16px 2px 0;color:inherit;font-size:1rem;line-height:1.5}
+.hcase[data-step] #hread p{grid-area:1/1}
+.hcase .hbar,.hcase .hgap{transition:stroke-dasharray .72s cubic-bezier(.2,.7,.3,1)}
+.hcase[data-step="0"] .hbar{stroke-dasharray:0 100}
+.hcase:is([data-step="0"],[data-step="1"]) .hgap{stroke-dasharray:0 30 0 100}
+@media(max-width:810px){.hive{grid-template-columns:1fr}.hcase{width:min(100%,550px);justify-self:center}}
+@media(prefers-reduced-motion:reduce){.hcase .hbar,.hcase .hgap,.hcase:before,.hcase:after{transition:none}}
+@media print{.hbuttons:not([hidden]){display:none}#hread{display:block}#hread p{visibility:visible!important}.hcase{break-inside:avoid}}

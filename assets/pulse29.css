@@ -10,3 +10,27 @@
 .pBar{display:flex;align-items:center;gap:14px;margin:0 7px 4px}.pBar button{border:1px solid #a2cadd66;width:42px;flex:none;font-size:17px}.pTrack{position:relative;flex:1;height:42px}.pTrack svg,.pTrack input{position:absolute;inset:0;width:100%;height:100%;margin:0}.pulse29 .pTrack input{appearance:none;background:transparent;padding:0;cursor:pointer;border:0}.pTrack input::-webkit-slider-thumb{appearance:none;width:13px;height:37px;border-radius:8px;background:white;box-shadow:0 0 8px #80efdf}.pTrack input::-moz-range-thumb{width:13px;height:37px;border-radius:8px;background:white}
 .pulse29 #pResult{font-size:1rem;line-height:1.4;margin:13px 0 0;min-height:2.8em;text-align:center;color:#fff}.researchTop .pulse29 figcaption{border-top:1px solid #ffffff25;margin-top:12px;padding-top:14px;text-align:start;color:#dce4fa;font-size:.96rem;line-height:1.55}.pulse29 small{display:block;margin-top:7px;color:#b4bfd7;font-size:.82rem}
 @media(max-width:600px){.vpDoor>a{padding:17px}.vpDoor b{display:none}.pulse29 button{font-size:.8rem;padding:6px}.pLegend{top:6px;font-size:.67rem}.pSpace canvas{aspect-ratio:1.2}}
+/* Model, experimental fragments and connectivity diagram share a single stage. */
+.discovery .pulse29{margin:0;min-width:0;padding:clamp(12px,2vw,24px);border-radius:28px;background:radial-gradient(ellipse at 50% 32%,#232344,#0a1124 68%);box-shadow:inset 0 1px 1px #c3dbff44;color:#f4f7ff}
+.pulse29 .pFocus{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+.pulse29 .pFocus button{font-size:.81rem;min-height:38px;flex:1 0 auto}
+.pulse29 .pFocus button[aria-pressed=true]{background:#e8f0fc;color:#10182e;font-weight:650}
+.pulse29 .pSpace canvas{aspect-ratio:1.49;outline-offset:-3px}
+.pulse29 .pLegend{top:8px;left:2px;gap:2px;font:600 .68rem/1.55 system-ui;color:#f6f7ff}
+.pulse29 .pLegend span:before{background:#69d6ff}.pulse29 .pLegend span:nth-child(2):before{background:#ff7c81}.pulse29 .pLegend span:nth-child(3):before{background:#b89bff}.pulse29 .pLegend span:nth-child(4):before{background:#5ae2bf}.pulse29 .pLegend span:nth-child(5):before{background:#ffc14f}
+.pulse29 .pReset{position:absolute;right:0;top:6px;border:1px solid #b8ccf03d;background:#0d1b3166;backdrop-filter:blur(14px);width:38px;min-height:38px;padding:0;font:22px/1 system-ui}
+.pulse29 figcaption strong{display:block;color:#b0c9ff;font-size:.76rem;letter-spacing:.055em;margin-bottom:5px}
+.discovery .pulse29 figcaption{font-size:.88rem;line-height:1.5;color:#e5ebfa;text-align:start;margin-top:10px}
+.pulse29 .pSources{font-size:.88rem;margin-top:10px;border-top:1px solid #bbcaff25;padding-top:8px}
+.pulse29 .pSources summary{color:#d7eaff;cursor:pointer;padding:7px 0}.pulse29 .pSources summary:focus-visible{outline:2px solid #60e3d4}
+.pulse29 :is(.pSources,.pDetail) p{font-size:.92rem;line-height:1.55;color:#dce4fa;margin:4px 0 10px}
+.pulse29 :is(.pSources,.pDetail) a{color:#a1e5ff;text-decoration:underline;text-underline-offset:3px}
+.pulse29 .pDetail{text-align:center}.pulse29 .pDetail [data-info="4"]{text-align:start}
+.pulse29 .pChem{width:100%;height:auto;display:block}.pulse29 .pChem text{fill:#fff4cf;stroke:none;font:600 17px system-ui}
+.pulse29 .pCompact,.pulse29 .pTrack{min-width:0}.pulse29 .pTrack input::-webkit-slider-thumb{box-shadow:0 0 8px #ffce7f66}
+@media(max-width:600px){.pulse29 .pSpace canvas{aspect-ratio:1.12}.pulse29 .pFocus button{padding:6px 8px}.pulse29 .pLegend{font-size:.61rem}}
+@media print{.pulse29 :is(.pChoice,.pFocus,.pReset,.pBar){display:none}.pulse29{print-color-adjust:exact}}
+.pulse29 .pMap{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;margin:0 0 10px;font:600 clamp(.63rem,1vw,.73rem)/1.45 system-ui}
+.pulse29 .pMap span{color:#101425;background:#ff9299;border-radius:5px;padding:3px 4px}
+.pulse29 .pMap span:first-of-type{background:#69d6ff;padding-inline:11px}.pulse29 .pMap span:nth-of-type(3){background:#b89bff}.pulse29 .pMap span:nth-of-type(5){background:#5ae2bf}.pulse29 .pMap span:last-of-type{background:#c5cfe3}
+@media(max-width:440px){.pulse29 .pMap{gap:2px;font-size:.57rem}.pulse29 .pMap span,.pulse29 .pMap span:first-of-type{padding-inline:3px}.pulse29 .pFocus{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.pulse29 .pFocus button{grid-column:span 2}.pulse29 .pFocus button:nth-child(-n+2){grid-column:span 3}}

@@ -22,21 +22,25 @@
 .rtStory .rtAfter{margin:1.65rem 0 .5rem}
 .rtLinks{display:flex;flex-wrap:wrap;gap:0 1.65rem}
 .rtLinks a{color:var(--blue);display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:.21em}
-.rtArm{transform-origin:12px -61px}
-.rtStory[data-rt-step="0"] .rtLeft{transform:translateX(-66px)}
-.rtStory[data-rt-step="0"] .rtRight{transform:translateX(66px)}
-.rtStory[data-rt-step="0"] .rtProtein.rtLeft{transform:translateX(-66px) scaleX(.72)}
-.rtStory[data-rt-step="0"] .rtProtein.rtRight{transform:translateX(66px) scaleX(.72)}
-.rtStory[data-rt-step="0"] .rtProtein:not(.rtLeft,.rtRight){transform:scaleX(.72)}
-.rtStory[data-rt-step="1"] .rtLeft{transform:translateX(-20px)}
-.rtStory[data-rt-step="1"] .rtRight{transform:translateX(20px)}
-.rtStory:is([data-rt-step="1"],[data-rt-step="2"]) .rtArm{transform:rotate(-83deg)}
+.rtStory .rtPocket{opacity:0}
+.rtStory[data-rt-step="0"] :is(.rtPerson,.rtProtein){transform:translate(var(--rx),var(--ry))}
+.rtStory[data-rt-step="0"] .rtChain{transform:scale(.61,.9) rotate(-18deg)}
+.rtStory[data-rt-step="0"] :is(.rtHug,.rtCloud){opacity:0}
+.rtStory[data-rt-step="0"] .rtPocket{opacity:1}
 .rtStory[data-rt-step="2"] .rtSignal{opacity:0}
-.rtStory[data-rt-step="2"] .rtProtein.rtLeft{transform:translateX(10px)}
-.rtStory[data-rt-step="2"] .rtProtein.rtRight{transform:translateX(-10px)}
+.rtStory .rtChoices button{background:#d5edff0f;box-shadow:inset 0 1px 0 #ffffff17;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.rtStory .rtChoices button:hover{background:#d5edff25}
+.rtStory .rtChoices button[aria-pressed=true]{background:#ffe4ae}
 @media screen and (prefers-reduced-motion:no-preference){
- .rtStory :is(.rtArm,.rtPerson,.rtProtein){transition:transform .72s cubic-bezier(.22,.67,.27,1)}
- .rtStory .rtSignal{transition:opacity .55s}
+ .rtStory :is(.rtPerson,.rtProtein,.rtChain){transition:transform .8s cubic-bezier(.22,.67,.27,1)}
+ .rtStory :is(.rtSignal,.rtCloud){transition:opacity .55s}
+ .rtStory .rtHug{transition:opacity .13s .38s}
+ .rtStory .rtReach{stroke-dasharray:100 100;stroke-dashoffset:0;transition:stroke-dashoffset .34s .36s ease-out}
+ .rtStory[data-rt-step="0"] .rtReach{stroke-dashoffset:100;transition-delay:0s}
+ .rtStory .rtGlove{transition:opacity .14s .58s}
+ .rtStory[data-rt-step="0"] .rtGlove{opacity:0;transition-delay:0s}
+ .rtStory .rtPocket{transition:opacity .25s .41s}
+ .rtStory[data-rt-step="0"] :is(.rtHug,.rtPocket){transition:opacity .17s}
  .rtStory.rtSeen:not([data-rt-step="2"]) .rtSignal{animation:rtGlowPulse 1.45s ease-in-out 2}
  @keyframes rtGlowPulse{50%{opacity:.54}}
 }
