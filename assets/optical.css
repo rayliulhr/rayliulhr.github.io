@@ -1,0 +1,24 @@
+.foldLink{display:grid;gap:.5rem;margin:2rem 0;padding:1.6rem 5%;border-radius:18px;background:#12383c;color:#fff!important;text-decoration:none}
+.foldLink span{color:#b9edce;font-size:.93rem}
+.foldLink strong{font-size:clamp(1.25rem,2vw,1.8rem);line-height:1.4}
+.foldLink:hover strong,.optLinks a{text-decoration:underline;text-underline-offset:.22em}
+.optical{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding-block:clamp(36px,6vw,90px);scroll-margin-top:80px}
+.optical h2{font-size:clamp(2rem,3.7vw,3.5rem);line-height:1.15;text-wrap:balance}
+.optical p,.notebook .intro .chatPreface{margin:1em 0;line-height:1.66;max-width:66ch}
+.optLinks{display:flex;gap:1.3em;flex-wrap:wrap}
+.optical fieldset{position:relative;min-width:0;border:0;margin:0;padding:clamp(18px,3vw,38px);background:#103438;color:#f7fff9;border-radius:22px}
+.optical legend,.optical input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.optical label{display:inline-block;cursor:pointer;padding:.6em .75em;border:1px solid #87ada8;border-radius:12px;margin:0 .25em .4em 0;font-size:16px}
+.optical input:checked+label{background:#bcf4bc;color:#103438}
+.optical input:focus-visible+label{outline:3px solid white;outline-offset:3px}
+.optPanel{display:none;font-variant-numeric:tabular-nums;margin:1em 0}
+#op0:checked~#light0,#op1:checked~#light1,#op2:checked~#light2,#op3:checked~#light3{display:block}
+.metric{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5em;margin:1.3em 0;font-size:1rem}
+.track{width:100%;background:#295256;position:relative}
+.track i{display:block;height:12px;background:#a7eabe}
+.track:after{content:"";position:absolute;left:80%;top:-4px;height:20px;border-left:2px solid white;box-shadow:-1px 0 #103438}
+.optical fieldset p,.optical small{color:#d2e3e1;font-size:.93rem}
+.whale canvas{display:block;width:100%;height:auto;border-radius:21px}
+@media(max-width:800px){.optical{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media print{.optical .optPanel{display:block}.optical label{display:none}}
+.swimToggle{display:block;margin:.5em auto;padding:.35em .85em;border:1px solid currentColor;border-radius:20px;font:inherit;background:transparent;color:inherit;cursor:pointer;min-height:40px}@media print{.swimToggle{display:none}}

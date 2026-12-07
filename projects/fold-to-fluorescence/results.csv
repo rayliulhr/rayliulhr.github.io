@@ -1,0 +1,5 @@
+protein,product,reported,residual,epsilon_pct,yield_pct,product_pct,absorption_term,yield_term,precision_low,precision_high
+CagFbFP,5202.00,5200,2.00,0.00,0.00,0.00,0.00,0.00,5108.750,5295.750
+NeuroFbFP_A,5382.00,5400,-18.00,-9.80,14.71,3.46,-547.50,727.50,5293.750,5470.750
+NeuroFbFP_B,5720.00,5700,20.00,-6.54,17.65,9.96,-370.00,888.00,5628.750,5811.750
+NeuroFbFP_C,5226.00,5200,26.00,-12.42,14.71,0.46,-693.50,717.50,5139.750,5312.750
