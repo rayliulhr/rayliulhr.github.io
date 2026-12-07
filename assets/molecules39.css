@@ -1,0 +1,5 @@
+.row.ill32 .lens38 img{animation:none!important}
+.row.ill32 .plate32.live39 img{visibility:hidden}
+.molecular39{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.row.ill32.seen32 .plate32.live39:after{display:none}
+@media print{.row.ill32 .plate32.live39 img{visibility:visible}.molecular39{display:none}}

@@ -13,11 +13,11 @@
  });
  let seed=715,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
  const dust=Array.from({length:250},()=>[rand()*490-245,rand()*310-155,rand()*240-120,rand()]);
- const crowd=Array.from({length:24},(_,i)=>{
-   let a=i*2.4,b=(i+1)/25,r=36+67*Math.sqrt(b),u=rand()*6;
-   return {a,u,dx:cos(a)*r,dy:sin(a)*r*.8,dz:-15-rand()*50,sx:cos(a)*(112+rand()*124),sy:sin(a)*(95+rand()*75),free:i%6===0}
+ const crowd=Array.from({length:42},(_,i)=>{
+   let a=i*2.4,b=(i+1)/43,r=15+84*Math.sqrt(b),u=rand()*6;
+   return {a,u,exchange:i%5===1,dx:cos(a)*r,dy:sin(a)*r*.8,dz:-15-rand()*50,sx:cos(a)*(112+rand()*124),sy:sin(a)*(95+rand()*75),free:i%6===0}
  });
- const palette=['#53c9ff','#ff6c75','#ae8dff','#46d8b4','#ffb53e','#f4db82','#a2b6d3'];
+ const palette=['#53c9ff','#ff6c75','#ae8dff','#46d8b4','#ffb53e','#f4db82','#a2b6d3','#9680ff','#c5baff','#75ffdf'];
  // Orthographic normals on closely spaced spheres approximate the surface
  // of a tube. A depth buffer removes internal seams at bends and crossings.
  const rgb=palette.map(col=>[1,3,5].map(i=>parseInt(col.slice(i,i+2),16)));
@@ -27,7 +27,7 @@
    if(layer.width!==w||layer.height!==h||!rgba){
      layer.width=w;layer.height=h;rgba=g.createImageData(w,h);zbuf=new Float32Array(w*h)
    }
-   zbuf.fill(-Infinity);const pix=rgba.data;pix.fill(0);
+   const material=lens>=2?new Uint8Array(w*h):null;zbuf.fill(-Infinity);const pix=rgba.data;pix.fill(0);
    for(let [x,y,z,r,c,opacity] of beads){
      x=x*S+w/2;y=y*S+h/2;z*=S;r*=S;
      let x0=Math.max(0,Math.floor(x-r-.5)),x1=Math.min(w-1,Math.ceil(x+r+.5)),y0=Math.max(0,Math.floor(y-r-.5)),y1=Math.min(h-1,Math.ceil(y+r+.5));
@@ -43,14 +43,42 @@
            if(zbuf[k]>-Infinity || pix[4*k+3]>=255*opacity*(r+.5-Math.sqrt(q)))continue;
          }else{
            if(front<=zbuf[k])continue;
-           zbuf[k]=front
+           zbuf[k]=front;if(material)material[k]=c
          }
          let nz=dz/r,L=Math.max(0,(-.36*dx-.55*dy+.75*dz)/r),H=Math.min(1,Math.max(0,(-.19*dx-.30*dy+.935*dz)/r));
-         let lit=(.36+.64*L+.09*(1-nz))*depth,spec=(108*H**17+30*(1-nz)**3)*depth;
+         let lit=(.28+.71*L+.16*(1-nz))*depth,spec=(124*H**27+47*(1-nz)**3)*depth;
          k*=4;pix[k]=red*lit+spec;pix[k+1]=green*lit+spec;pix[k+2]=blue*lit+spec+6;
          pix[k+3]=Math.max(pix[k+3],255*opacity*Math.min(1,r+.5-Math.sqrt(q)))
        }
      }
+   }
+   // Screen-space contact shadows. Sample the depth buffer, never the
+   // previously shaded color, to keep the result independent of draw order.
+   const d=Math.max(1,Math.round(S*2)),offset=[d,-d,w*d,-w*d,3*d,-3*d,w*d*3,-w*d*3]
+   for(let k=0;k<zbuf.length;k++){
+     let z=zbuf[k];if(!Number.isFinite(z))continue
+     let shade=0
+     for(let j=0;j<8;j++){
+       let dz=(zbuf[k+offset[j]]-z)/d
+       if(dz>.7&&dz<22)shade+=Math.min(1,dz/3)*(1-dz/23)
+     }
+     let m=1-.071*shade,i=4*k
+     // Estimate a continuous surface normal across the swept band instead
+     // of lighting the individual samples that tessellate the ribbon.
+     if(material){
+       const span=Math.max(2,Math.round(S*1.45))
+       const delta=j=>Math.abs(zbuf[j]-z)<span*3?zbuf[j]-z:0
+       const nx=(delta(k-span)-delta(k+span))/(2*span)
+       const ny=(delta(k-w*span)-delta(k+w*span))/(2*span)
+       const nz=1/Math.hypot(nx,ny,1)
+       const diffuse=Math.max(0,nz*(.72-.42*nx-.54*ny))
+       const gloss=Math.max(0,nz*(.925-.23*nx-.30*ny))
+       const depth=.58+.42*ramp(z/S,-86,35)
+       const light=(.33+.72*diffuse)*depth,shine=105*gloss**26+36*(1-nz)**2
+       const color=rgb[material[k]]
+       for(let j=0;j<3;j++)pix[i+j]=color[j]*light+shine
+     }
+     pix[i]*=m;pix[i+1]*=m;pix[i+2]*=.13+.87*m
    }
    g.putImageData(rgba,0,0);ctx.save();ctx.resetTransform();ctx.drawImage(layer,0,0);ctx.restore()
  }
@@ -62,6 +90,34 @@
      let a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],d=p[Math.min(i+2,p.length-1)],n=Math.max(1,Math.ceil(Math.hypot(...sub(c,b))/step));
      for(let j=0;j<n;j++){let t=j/n;emit(b.map((v,k)=>v+.5*t*((c[k]-a[k])+t*((2*a[k]-5*v+4*c[k]-d[k])+t*(3*(v-c[k])+d[k]-a[k])))))}
    }emit(p[p.length-1])
+ }
+ // Sweep a shaded band through annotated helices and strands. The
+ // smoothed centerline is a cartoon of the same model-1 backbone.
+ let ribbons
+ fetch(new URL('ribbons39.json',document.currentScript.src)).then(r=>r.json()).then(d=>{ribbons=d;draw()}).catch(()=>{})
+ function ribbon(points,sc,index,bead){
+   const {axes,ranges}=ribbons[index],last=points.length-1
+   const center=points.map((p,i)=>!i||i===last?p:blend(p,blend(points[i-1],points[i+1],.5),.46))
+   const dirs=axes.map((p,i)=>!i||i===last?p:blend(p,blend(axes[i-1],axes[i+1],.5),.45))
+   const unit=v=>mul(v,1/(Math.hypot(...v)||1))
+   const dot=(a,b)=>a.reduce((s,v,j)=>s+v*b[j],0)
+   for(let i=0;i<last;i++){
+     const n=Math.ceil(Math.hypot(...sub(center[i+1],center[i]))/sc/.19)
+     for(let j=0;j<=n;j++){
+       const u=j/n,t=i+u,p=blend(center[i],center[i+1],u)
+       const region=ranges.find(([,a,b])=>t>=a-.45&&t<=b+.45)
+       if(!region){bead(p,.54*sc,index+2);continue}
+       const [kind,a,b]=region,sheet=kind==='S',end=b+.45-t
+       const width=sheet?(end<1.15?2.5*end/1.15:1.44):1.68*Math.min(1,.3+t-a+.45,.3+end)
+       const tangent=unit(blend(sub(center[i+1],center[Math.max(0,i-1)]),sub(center[Math.min(last,i+2)],center[i]),u))
+       const v=blend(dirs[i],dirs[i+1],u),axis=unit(sub(v,mul(tangent,dot(v,tangent))))
+       const count=Math.max(1,Math.ceil(2*width/.29))
+       for(let h=0;h<=count;h++){
+         const q=2*h/count-1
+         bead(add(p,mul(axis,q*width*sc)),sc*(.33+.15*(1-q*q)),index?9:sheet?8:7)
+       }
+     }
+   }
  }
  function draw(){
    if(lens===4||!cv.width||!cv.height)return;
@@ -77,18 +133,42 @@
    function tag(p,text,color,dx=0,dy=0){labels.push([project(p),text,color,dx,dy])}
    if(lens>=2){
      let d=folds[lens-2],sc=91/d.r,p=d.p.map(v=>mul(v,sc));
-     tube(p,sc*1.02,lens);
+     if(ribbons)ribbon(p,sc,lens-2,bead)
+     else tube(p,sc*.85,lens)
      if(d.zn)bead(mul(d.zn,sc),sc*1.68,5);
      tag(p[0],'N',6,22,-15);tag(p.at(-1),'C',6,-18,17);
      if(d.zn)tag(mul(d.zn,sc),'Zn²⁺',5,43,19)
    }else{
      if(!lens){
        ctx.globalAlpha=cond;glow(118,[[0,'#5d68a259'],[.66,'#7d7ce145'],[.82,'#6aaaf13d'],[.92,'#9cd2ff12'],[1,'#659aff00']]);ctx.globalAlpha=1;
+       // A soft concentration gradient, without a membrane. Individual
+       // chains cross the diffuse boundary while the dense phase persists.
+       if(cond>0){
+         ctx.save();ctx.globalAlpha=cond;ctx.scale(1,.88)
+         glow(112,[[0,'#5498d32a'],[.74,'#6486d538'],[.88,'#70e2f126'],[1,'#67d2ff00']])
+         for(let i=0;i<dust.length;i++){
+           let a=i*2.4+clock*.06,r=99*Math.sqrt(dust[i][3])+3*sin(clock+i)
+           ctx.fillStyle=i%3?'#94e7ff69':'#d3c0ff70'
+           ctx.beginPath();ctx.arc(r*cos(a),r*sin(a),.36+.41*(1+sin(a*3+clock)),0,2*PI);ctx.fill()
+         }
+         ctx.restore()
+       }
        for(let b of crowd){
-         const u=b.free?0:cond,x=mix(b.sx,b.dx,u),y=mix(b.sy,b.dy,u),z=b.dz,a=b.a+.15*sin(clock*.55+b.u),c=cos(a),s=sin(a);
-         const pt=(i,j,h)=>[x+i*c-j*s,y+i*s+j*c,z+h];
-         let p=Array.from({length:16},(_,i)=>pt((i-7)*1.7+5*sin(i*1.3+b.u),6*cos(i*.83+b.u)+2*sin(i*2),5*sin(i*.7+b.u)));
-         tube(p.slice(0,8),1.05,0,.63);tube(p.slice(7),.92,1,.63);bead(p[10],3.4,2,.64);bead(p[13],2,3,.64)
+         let phase=clock*.65+b.u
+         const enter=pulse?ramp(t,.26+.024*b.u,.53+.031*b.u):0
+         const u=b.free?0:enter*(b.exchange?1-.54*(.5+.5*sin(phase))**3:1)
+         const x=mix(b.sx,b.dx,u)+6*sin(phase),y=mix(b.sy,b.dy,u)+5*cos(phase*.79+b.a),z=b.dz+11*sin(phase*.83)
+         const a=b.a+.57*sin(phase*.6),c=cos(a),s=sin(a)
+         const pt=(i,j,h)=>[x+i*c-j*s,y+i*s+j*c,z+h]
+         let p=Array.from({length:18},(_,i)=>pt((i-8)*1.6+5*sin(i*1.3+b.u+.45*sin(phase)),6*cos(i*.83+b.u+.5*sin(phase+i*.2))+2*sin(i*2+phase),5*sin(i*.7+phase)))
+         const alpha=.67+.25*(z+65)/60
+         tube(p.slice(0,9),1.02,0,alpha);tube(p.slice(8),.86,1,alpha)
+         // Small folded-domain symbols in the crowd, distinct from the
+         // coordinate traces in the two foreground molecules.
+         for(let j of [11,15]){
+           const r=j===11?2.45:1.64,col=j===11?2:3
+           for(let n=0;n<5;n++){let v=n*2.4+phase*.35;bead(add(p[j],[r*cos(v),r*sin(v),r*cos(2*v)]),r*.76,col,alpha)}
+         }
        }
      }
      // Two linked cartoons. The N-terminal blue portion moves from its own
@@ -99,7 +179,7 @@
        const drift=Math.sin(clock*.73+side)*1.2;
        const closed=[[105,-5,7],[90,-17,3],[73,-7,7],[62,-24,9],[42,-16,8],[49,1,4],[64,8,13],[81,1,10],[90,18,4],[105,16,1],[106,32,5],[90,36,8],[74,28,7],[63,44,5]];
        const open=[[.65,-8,8],[12,-27,2],[31,-21,6],[27,-5,12],[8,1,9],[.65,8,8],[19,27,2],[35,15,3],[44,2,8],[57,12,3],[51,25,4],[43,40,7],[55,47,9],[63,44,5]];
-       const pos=closed.map((p,i)=>{let q=blend(p,open[i],opened);q[1]+=drift*sin(i*1.4);if(side<0){q[1]+=5*sin(i*1.2)*Math.min(1,q[0]/20);q[0]+=4*cos(i*1.83)*Math.min(1,q[0]/20);q[2]+=6*sin(i*.87)*Math.min(1,q[0]/20)}return tr(q)});
+       const pos=closed.map((p,i)=>{let q=blend(p,open[i],opened);q[1]+=drift*sin(i*1.4)+2.3*sin(clock*.87+i*.72+side)*Math.min(1,q[0]/15);if(side<0){q[1]+=5*sin(i*1.2)*Math.min(1,q[0]/20);q[0]+=4*cos(i*1.83)*Math.min(1,q[0]/20);q[2]+=6*sin(i*.87)*Math.min(1,q[0]/20)}return tr(q)});
        tube(pos,2.95*scale,0);
        let rr=folds[0].p.map(p=>tr(add([89,52,0],mul(p,.79)))),zn=folds[1].p.map(p=>tr(add([121,-17,0],mul(p,.78))));
        let link=[pos.at(-1),tr([58,62,-1]),tr([74,76,-7]),rr[0]];
@@ -111,7 +191,7 @@
        // Paired phosphate beads, two sugars and a larger off-axis adenine
        // glyph per repeat. The PAR tab spells out their linear connectivity.
        if(level>.004){
-         const path=u=>tr([38+u*67+10*sin(6*u),-35+16*sin(4*u+1)-30*(1-level),13+7*cos(u*9)]);
+         const path=u=>tr([38+u*67+10*sin(6*u),-35+16*sin(4*u+1)+1.8*sin(clock*1.35+u*8)-30*(1-level),13+7*cos(u*9+clock*.22)]);
          for(let i=0;i<7;i++){
            let p=path(i/7),n=path((i+1)/7),q=add(p,[0,-side*7*scale,3]);
            tube([p,n],1.14*scale,4,level);
@@ -145,7 +225,7 @@
    frame=0;if(!running||!visible||document.hidden)return;
    if(last&&now-last<33){frame=requestAnimationFrame(tick);return}
    let dt=last?Math.min(80,now-last)/1000:0;last=now;
-   time=Math.min(1,time+dt/12);clock+=dt;yaw+=dt*.029;sync();
+   time=Math.min(1,time+dt/12);clock+=dt;yaw+=dt*.012;sync();
    // Hold the final state long enough to read it, then begin a new demonstration.
    dwell=time===1?dwell+dt:0;
    if(dwell>=2){time=0;dwell=0}
