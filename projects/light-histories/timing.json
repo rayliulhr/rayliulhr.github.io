@@ -1,0 +1,12 @@
+{
+  "fixed": {
+    "total": 2000,
+    "full": 1860,
+    "peak": 1835
+  },
+  "variable": {
+    "total": 2000,
+    "full": 1416,
+    "peak": 1835
+  }
+}

@@ -1,0 +1,69 @@
+.light31,.vault31,.lightLink{background:radial-gradient(ellipse at 85% 25%,#174b58,transparent 54%),radial-gradient(ellipse at 36% 105%,#322e59,transparent 63%),#080f20;color:#f5fafc;overflow:hidden}
+.light31{padding:clamp(44px,7vw,104px) 0;scroll-margin-top:74px}
+.split31{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.split31 h2{font-size:clamp(2rem,4vw,3.7rem);line-height:1.13;margin:18px 0;text-wrap:balance;color:white}
+.light31 p,.vault31 p{color:#edf4fa;font-size:1.05rem;line-height:1.62;margin:18px 0}
+.light31 a{color:#9bece2;text-decoration:underline;text-underline-offset:4px}
+.glass31,.awtabs31:not([hidden]),.frames31:not([hidden]){background:#effaff12;border:1px solid #ffffff42;box-shadow:inset 0 1px #fff2,0 20px 50px #0002;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:30px}
+.glass31{padding:clamp(14px,2.4vw,34px);text-align:center;min-width:0}
+.glass31 table{border-collapse:collapse;width:100%;color:white;font-size:.94rem;font-variant-numeric:tabular-nums}
+.glass31 :is(td,th){padding:9px 4px;border-bottom:1px solid #ffffff26;text-align:center}
+.orbs31{display:flex;justify-content:space-around;margin:24px auto 55px;max-width:480px}
+.orbs31 i,.lightLink i{display:grid;place-items:center;width:32%;aspect-ratio:1;border-radius:50%;font:500 17px system-ui;color:white;position:relative;isolation:isolate;line-height:1;text-indent:0;background:#031321;box-shadow:inset 1px 2px 3px #e0ffffaa,inset -6px -10px 14px #64c9e13d}
+.orbs31 i:before,.lightLink i:before{content:"";position:absolute;inset:7%;border-radius:50%;background:radial-gradient(ellipse at 28% 21%,#fff,transparent 12%),radial-gradient(ellipse at 60% 59%,#d6ffde,#22f6ae 25%,#048c83 54%,#081c39 76%);box-shadow:0 0 32px #25edb898,inset -2px -3px 5px #a9fff4;opacity:var(--shine,.26);transition:opacity .45s;z-index:-1}
+.orbs31 i+ i:before,.lightLink i:before{opacity:var(--second,1)}
+.orbs31 i{font-size:0}
+.orbs31 i:after{content:"A";position:absolute;top:106%;font-size:17px}
+.orbs31 i+i:after{content:"B"}
+.awtabs31:not([hidden]),.frames31:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:3px;padding:5px 9px;width:fit-content;margin:14px auto}
+:is(.awtabs31,.frames31) button{color:white;border:none;cursor:pointer;min-width:42px;min-height:44px;padding:6px 12px;border-radius:22px;background:transparent;font:inherit}
+:is(.awtabs31,.frames31) button[aria-pressed=true]{background:#f6fbff;color:#122134}
+.lightLink{margin:32px auto;max-width:1120px;display:flex;align-items:center;gap:22px;padding:26px 5%;border-radius:26px;text-decoration:none!important}
+.lightLink i{width:clamp(56px,8vw,104px);flex:none}.lightLink span{color:white}.lightLink span:last-child{margin-inline-start:auto;font-size:24px}.lightLink b{display:block;font-size:clamp(1.25rem,2.5vw,2rem);line-height:1.25;margin-top:5px}.lightLink:hover i{--second:.45}
+.vault31{position:relative;text-align:center;padding:32px 12px;margin:30px 0 44px;border-radius:32px;background:radial-gradient(ellipse at 50% 12%,#69543a,transparent 48%),radial-gradient(ellipse at 3% 80%,#18404b,transparent 57%),#0b1424;perspective:1000px}
+.vault31>small{color:#ffe7ae;letter-spacing:.08em}
+.prize31:not([hidden]){display:flex;align-items:center;justify-content:end;flex-direction:column;min-height:340px;animation:reveal31 .82s ease both}
+.coin31,.paper31{transform:rotateY(var(--tilt,-12deg)) rotateX(7deg);transition:transform .28s;position:relative;overflow:hidden}
+.coin31{width:min(240px,65vw);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#fff2 0px,transparent 1px 2px),conic-gradient(from 25deg,#95531a,#ffe29a,#fff0ba,#c77a23,#f8dc8d,#a96116,#ffdf79,#fff6c2,#aa621c);box-shadow:inset 0 0 0 3px #fff2ae,inset 0 0 0 6px #a76b27,inset 0 0 22px #93551c,1px 2px #9d5814,2px 4px #dfae50,3px 7px #87460e,4px 9px #ac7433,0 27px 40px #0008}
+.coin31 svg{width:100%;height:100%;color:#774213;stroke:none;filter:drop-shadow(0 1px 0 #fff4b3)}
+.paper31{width:min(380px,78vw);min-height:200px;background:linear-gradient(135deg,#f3e1bd,#fffef5 60%,#e4c893);box-shadow:0 19px 45px #0008,inset 0 0 0 9px #fff4df,inset 0 0 0 11px #b59051,inset 0 0 0 15px #fff4df,inset 0 0 0 16px #b59051;color:#163141;padding:29px 26px;display:grid;justify-items:center;gap:10px;font:19px Georgia,serif}
+.paper31 i{width:36px;height:36px;border-radius:50%;background:repeating-conic-gradient(#976125 0deg,#ffdd85 9deg);outline:2px solid #ffdd85;outline-offset:-5px}
+.coin31:after,.paper31:after{content:"";position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 40%,#fff7,transparent 60%);transform:translateX(80%);animation:glint31 2s ease both}
+@keyframes reveal31{from{opacity:.2;transform:rotateY(-46deg) translateY(8px)}}
+@keyframes glint31{from{transform:translateX(-80%)}}
+.stage31{background:linear-gradient(90deg,#071328 5%,#071328eb 32%,#07132855 76%),url(forum-wide.webp) center 37%/cover;color:white}
+.stage31 .eventLead{display:block;min-height:72vh;padding-bottom:86px}
+.stage31 .eventLead>div{max-width:610px;padding:24px;background:#08142938;border-radius:24px;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+.stage31 .eventLead :is(h1,.lead,.eyebrow){color:white}
+.stage31 .eventLead a.link{color:#a4e9ff}
+.stage31 figure{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.leaf .leafTitle svg{transition:transform .38s}.leaf:is(:hover,:focus-within) .leafTitle svg{transform:rotate(-5deg) scale(1.09)}
+.grow31{animation:rise31 .6s ease-out both}
+@keyframes rise31{from{opacity:.45;translate:0 14px}}
+@media(max-width:820px){.split31{grid-template-columns:minmax(0,1fr);gap:28px}.stage31{background:linear-gradient(0deg,#081429 41%,transparent 83%),url(forum-wide.webp) top center/auto 46% no-repeat,#081429}.stage31 .eventLead{padding:clamp(240px,65vw,390px) 0 34px}.stage31 .eventLead>div{padding:18px;background:#081429aa}.lightLink{gap:12px}}
+@media(prefers-reduced-motion:reduce){.grow31,.prize31:not([hidden]),.coin31:after,.paper31:after{animation:none}.coin31,.paper31,.orbs31 i:before,.leaf .leafTitle svg{transition:none;transform:none!important}}
+@media print{.vault31,.lightLink{display:none}.light31,.stage31{print-color-adjust:exact}}
+.trace31{display:block;width:100%;height:auto;stroke:none;margin:10px auto 18px;max-width:420px;direction:ltr}
+.trace31 rect{transform:translateX(224px);transition:transform .38s}
+.timing31{margin-top:20px;text-align:start}.timing31 summary{cursor:pointer;color:#9bece2;font-weight:600}
+.vault31{scroll-margin-top:96px}
+.gold31{display:flex;align-items:center;justify-content:center;gap:32px;margin:28px 0;padding:24px;border-radius:24px;background:radial-gradient(ellipse at 18% 0,#664e2c,transparent 59%),#101d31;color:#fff!important;perspective:620px}
+.gold31 .coin31{width:118px;flex:none}.gold31:hover,.gold31:focus-visible{--tilt:27deg}
+@media(max-width:460px){.gold31 .coin31{width:86px}.gold31{gap:16px}}
+@media(prefers-reduced-motion:reduce){.trace31 rect{transition:none}}
+.dropSky{background:radial-gradient(ellipse at 75% 28%,#174259,transparent 52%),linear-gradient(140deg,#090e20,#10182f);padding:clamp(132px,12vw,176px) 0 65px}
+.dropSky .intro.wrap{padding:0;margin:0;width:100%;text-align:start}
+.dropSky .intro :is(h1,.lead,.eyebrow){color:#f7fbff}
+.dropSky a.link{color:#9ce8ed}.dropDemo{min-width:0;color:white;text-align:center;direction:ltr}
+.dropDemo svg{width:100%;height:auto;stroke:none;fill:none;overflow:visible}
+.dropDemo label{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;padding:10px 16px;border:1px solid #ffffff50;background:#ffffff18;border-radius:25px;font-size:.9rem}
+.dropDemo input{width:min(170px,100%);height:40px;accent-color:#76e6c7}
+.dropDemo b{min-width:58px}.ring31{transition:opacity .27s}
+.read31{display:flex;justify-content:center;gap:5px;margin:12px auto 30px}
+.read31 button,.expand31{background:transparent;border:1px solid #8294a5;color:inherit;border-radius:25px;cursor:pointer;font:inherit;padding:10px 19px}
+.read31 button[aria-pressed=true]{background:#146399;color:white}
+.expand31,.short31 .leaf:not(.open31) .account{display:none}
+.short31 .leaf .expand31{display:block;margin-top:18px;font-size:.9rem}
+@media(max-width:820px){.stage31{background-position:top right}.stage31 .eventLead{padding-top:clamp(285px,72vw,410px)}}
+@media(prefers-reduced-motion:no-preference){.dropDemo svg{animation:rise31 1s ease both}}
+@media print{.read31,.short31 .leaf .expand31{display:none}.short31 .leaf:not(.open31) .account{display:block}}
