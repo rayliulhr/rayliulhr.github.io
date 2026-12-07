@@ -1,0 +1,13 @@
+.history37{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(15px,2vw,30px);margin:28px 0 40px}
+.history37 figure{margin:0;min-width:0}
+.history37 .albumMount{overflow:hidden;border-radius:20px;background:#142638}
+.history37 img{display:block;width:100%;height:auto;aspect-ratio:1.43;object-fit:cover;object-position:50% 42%}
+.history37 figcaption{font-size:.97rem;line-height:1.5;margin:12px 3px;color:inherit}
+#visitors{margin:clamp(50px,7vw,100px) 0}
+#visitors .lead{max-width:64ch}
+#visitors .history37{grid-template-columns:repeat(3,minmax(0,1fr))}
+#visitors .history37 img{aspect-ratio:4/3}
+.match32 .open37{display:inline-flex;background:#12366a;border-radius:13px;padding:12px 19px;margin-bottom:16px}
+.match32 .open37 img{width:120px;height:74px;object-fit:contain;border-radius:0}
+@media(prefers-reduced-motion:no-preference){.history37 img{transition:transform .55s ease}.history37 .albumMount:is(:hover,:focus-within) img{transform:scale(1.035)}}
+@media(max-width:700px){.history37,#visitors .history37{grid-template-columns:1fr}.history37 img{aspect-ratio:auto}.history37 figcaption{margin:9px 1px}}

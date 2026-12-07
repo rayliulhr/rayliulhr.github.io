@@ -3,7 +3,7 @@
 (() => {
   if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
   const names = /\/(talk29-(?:questions|room|guests)\.jpg|migeon\.webp|forum-(?:wide|dialogue)\.webp|hopstart-team\.webp|lectern\.jpg|faseb-award\.jpg|pitch\.jpg|tsinghua-graduation\.jpg|discovery-panel\.jpg|igem-(?:team|ceremony)\.webp|health-panel\.jpg)$/;
-  const originals = [...document.querySelectorAll('main img')].filter(im => names.test(im.src));
+  const originals = [...document.querySelectorAll('main img')].filter(im => names.test(im.src) || im.closest('.history37'));
   if (!originals.length || !originals.some(im => !im.closest('a,button'))) return;
   const items=[];
   const register=(src,alt,caption)=>{
