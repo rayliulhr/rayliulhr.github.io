@@ -1,0 +1,42 @@
+.bar .brand img { width: 35px; height: 35px; border-radius: 1px; }
+.bottom .signature { display: flex; align-items: center; gap: 18px; }
+.signature .stamp {
+  position: relative;
+  flex: none;
+  width: clamp(84px, 9vw, 116px);
+  aspect-ratio: 1;
+  padding: 5px;
+  border: 0;
+  background: #fbf3de;
+  transform: rotate(-2deg);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.stamp img { width: 100%; height: auto; display: block; }
+.stamp .stone {
+  position: absolute;
+  inset: -1%;
+  width: 102%;
+  opacity: 0;
+  pointer-events: none;
+}
+.stamp:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+@media (prefers-reduced-motion: no-preference) {
+  .stamp.pressing .stone { animation: lowerSeal 2.25s both; }
+  .stamp.pressing .impression { animation: transferInk 2.25s both; }
+}
+@keyframes lowerSeal {
+  0% { opacity: 0; transform: translate(14%,-33%) rotate(9deg) scale(1.28); }
+  15% { opacity: 1; transform: translate(5%,-14%) rotate(4deg) scale(1.16); filter: drop-shadow(5px 14px 9px #28170788); }
+  40%,58% { opacity: 1; transform: none; filter: drop-shadow(0 2px 1px #461707a8); }
+  78% { opacity: 1; transform: translate(7%,-28%) rotate(3deg) scale(1.17); filter: drop-shadow(5px 16px 10px #28170766); }
+  100% { opacity: 0; transform: translate(17%,-70%) rotate(9deg) scale(1.28); }
+}
+@keyframes transferInk {
+  0%,42% { opacity: 0; }
+  49%,100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stamp.pressing .stone { opacity: 1; }
+}
+@media print { .signature .stamp .stone { display: none; } }
