@@ -15,6 +15,9 @@
 .stamp img { width: 100%; height: auto; display: block; }
 .stamp .impression { border-radius: 14%; }
 .stamp .stone {
+  /* Tint only the carved stone. Keep the red ink and paper independent. */
+  --jade-tone: hue-rotate(119deg) saturate(.33) brightness(1.15);
+  filter: var(--jade-tone);
   position: absolute;
   inset: -1%;
   width: 102%;
@@ -31,27 +34,27 @@
   0% {
     opacity: 0;
     transform: translateY(-52%) scale(1.21);
-    filter: drop-shadow(5px 18px 10px #25190a52);
+    filter: var(--jade-tone) drop-shadow(5px 18px 10px #102b2a52);
   }
   13%, 21% {
     opacity: 1;
     transform: translateY(-18%) scale(1.13);
-    filter: drop-shadow(4px 12px 7px #25190a77);
+    filter: var(--jade-tone) drop-shadow(4px 12px 7px #102b2a77);
   }
   41%, 62% {
     opacity: 1;
     transform: translateY(0) scale(1);
-    filter: drop-shadow(0 1px 1px #361a0acc);
+    filter: var(--jade-tone) drop-shadow(0 1px 1px #152c2acc);
   }
   76% {
     opacity: 1;
     transform: translateY(-24%) scale(1.12);
-    filter: drop-shadow(4px 15px 9px #25190a61);
+    filter: var(--jade-tone) drop-shadow(4px 15px 9px #102b2a61);
   }
   100% {
     opacity: 0;
     transform: translateY(-101%) scale(1.22);
-    filter: drop-shadow(5px 24px 14px #25190a00);
+    filter: var(--jade-tone) drop-shadow(5px 24px 14px #102b2a00);
   }
 }
 @keyframes transferInk {
