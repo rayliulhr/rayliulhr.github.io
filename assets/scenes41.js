@@ -23,23 +23,67 @@
    }
    bead(...p[16],3.1,iris);bead(...p[22],2.2,mint);g.restore()
   }
+  // Small-scale illustration. Trace the two deposited domains independently.
+  // Their placements and the changing flexible connections are schematic.
+  const domains=neuron?[]:JSON.parse(document.querySelector('.pulse29')?.dataset.folds||'[]').map(({ca})=>{
+    const m=[0,1,2].map(j=>ca.reduce((v,p)=>v+p[j],0)/ca.length)
+    return ca.map(p=>p.map((v,j)=>v-m[j]))
+  })
+  function molecule(x,y,r,a,t){
+    if(!domains.length)return chain(x,y,r,a,t)
+    g.save();g.translate(x,y);g.rotate(a);g.scale(r,r)
+    const segments=[],A=.7*t+a,C=cos(A),S=sin(A)
+    function fold(k,x,y){
+      return domains[k].map(([u,v,w])=>[x+.21*(C*u+S*w),y-.21*v,.21*(C*w-S*u)])
+    }
+    const rr=fold(0,4,-3),zn=fold(1,12,3)
+    const tail=many(45,i=>{let u=i/44,b=u*11+.6*sin(t+u*5)
+      return [-17+13*u+4*cos(b)+1.4*sin(2*b+t),5*sin(b)+3*cos(1.7*b+t*.3),4*cos(b+t*.4)]})
+    function link(p,q,h){return many(18,i=>{let u=i/17,v=sin(Math.PI*u);return [mix(p[0],q[0],u)+2*v*sin(7*u+t),mix(p[1],q[1],u)+h*v, mix(p[2],q[2],u)+3*v*cos(6*u+t)]})}
+    function path(p,c,w){for(let i=1;i<p.length;i++)segments.push([p[i-1],p[i],c,w])}
+    path(tail,ice,1.65);path(link(tail.at(-1),rr[0],8),rose,1.12);path(rr,iris,.72)
+    path(link(rr.at(-1),zn[0],-6),rose,1.12);path(zn,mint,.74);path(link(zn.at(-1),[16,-4+sin(t),0],5),rose,1.12)
+    const opacity=g.globalAlpha
+    segments.sort(([p],[q])=>p[2]-q[2])
+    // Batch short strokes into depth slices to keep mobile frame cost low.
+    const groups=new Map()
+    for(let [p,q,c,w] of segments){
+      const key=Math.round(p[2]/2)+c
+      if(!groups.has(key))groups.set(key,{z:p[2],c,w,pts:[]})
+      groups.get(key).pts.push([p,q])
+    }
+    for(let {z,c,w,pts} of groups.values()){
+      g.globalAlpha=opacity*Math.min(1,.76+.045*z)
+      g.beginPath();for(let [p,q] of pts){g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1])}
+      g.strokeStyle='#071329';g.lineWidth=w+.5;g.stroke()
+      g.strokeStyle=c;g.lineWidth=w;g.stroke()
+      g.save();g.translate(-.12,-.19);g.beginPath()
+      for(let [p,q] of pts){g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1])}
+      g.strokeStyle='#efffffaa';g.lineWidth=w*.26;g.stroke();g.restore()
+    }
+    g.restore()
+  }
   function assembly(t){
+   for(let i=0;i<65;i++){
+     const [x,y,r,v]=cloud[i]
+     glow(x*400+5*sin(t*.27+i),y*305+6*cos(t*.32+i),3+15*r,v>.4?'#55baff29':'#987bef29')
+   }
    const u=t%12,par=step(u,.6,2.4)*(1-step(u,4.1,6.4)),dense=step(u,1.4,4.9)*(1-step(u,9,11.85))
    g.globalAlpha=dense;glow(200,151,142,'#6abaff72')
    dot(200,151,102,grad(g.createRadialGradient(182,126,0,200,151,102),'#4396cc32','#193a6c66','#59d5ee36','#80dcff09'))
    g.globalAlpha=1
-   for(let i=0;i<38;i++){
+   const order=many(38,i=>i).sort((a,b)=>cloud[a][3]-cloud[b][3]);for(let i of order){
     const [a,b,z,v]=cloud[i],q=i*2.4,drift=t*.59+v*T
     const f=i%10===0?0:step(u,1+b,4.3+z)*(1-step(u,8.95+z,11.9))
     const rad=15+71*Math.sqrt(a)+(i%8===1?40*sin(drift):0)
     const x=mix(37+b*326,200+rad*cos(q+t*.052),f)+7*sin(drift)
     const y=mix(38+z*227,151+rad*sin(q+t*.052),f)+8*cos(drift*.76)
-    g.globalAlpha=.49+.51*v;chain(x,y,.72+.57*v,q+.45*cos(drift),drift)
+    g.globalAlpha=.36+.64*v;molecule(x,y,.66+1.24*v*v,q+.45*cos(drift),drift)
    }
    g.globalAlpha=par
    for(let j=0;j<2;j++){
     const p=many(15,i=>[134+i*9,126+j*44+13*sin(.46*i+t*.88+j)])
-    line(p,2,gold);p.forEach(([x,y],i)=>{bead(x,y,3.7,gold);if(i%2)bead(x+1,y-5,2,gold)})
+    line(p,4,"#b8792033");line(p,2,gold);p.forEach(([x,y],i)=>{bead(x,y,3.7,gold);if(i%2)bead(x+1,y-5,2,gold)})
    }
    g.globalAlpha=1
   }

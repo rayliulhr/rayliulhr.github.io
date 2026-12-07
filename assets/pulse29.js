@@ -9,7 +9,7 @@
  const center=p=>[0,1,2].map(j=>(Math.min(...p.map(q=>q[j]))+Math.max(...p.map(q=>q[j])))/2);
  const sub=(p,q)=>p.map((v,i)=>v-q[i]),add=(p,q)=>p.map((v,i)=>v+q[i]),mul=(p,k)=>p.map(v=>v*k);
  const folds=JSON.parse(f.dataset.folds).map(d=>{
-   const c=center(d.ca),p=d.ca.map(x=>sub(x,c));return {p,zn:d.zn&&sub(d.zn,c),r:Math.max(...p.map(x=>Math.hypot(...x)))}
+   const c=center(d.ca),p=d.ca.map(x=>sub(x,c));return {c,p,zn:d.zn&&sub(d.zn,c),r:Math.max(...p.map(x=>Math.hypot(...x)))}
  });
  let seed=715,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
  const dust=Array.from({length:250},()=>[rand()*490-245,rand()*310-155,rand()*240-120,rand()]);
@@ -17,17 +17,17 @@
    let a=i*2.4,b=(i+1)/43,r=15+84*Math.sqrt(b),u=rand()*6;
    return {a,u,exchange:i%5===1,dx:cos(a)*r,dy:sin(a)*r*.8,dz:-15-rand()*50,sx:cos(a)*(112+rand()*124),sy:sin(a)*(95+rand()*75),free:i%6===0}
  });
- const palette=['#53c9ff','#ff6c75','#ae8dff','#46d8b4','#ffb53e','#f4db82','#a2b6d3','#9680ff','#c5baff','#75ffdf'];
+ const palette=['#53c9ff','#ff6c75','#ae8dff','#46d8b4','#ffb53e','#f4db82','#a2b6d3','#9680ff','#c5baff','#75ffdf','#538bff','#ff6657','#efbc52'];
  // Orthographic normals on closely spaced spheres approximate the surface
  // of a tube. A depth buffer removes internal seams at bends and crossings.
  const rgb=palette.map(col=>[1,3,5].map(i=>parseInt(col.slice(i,i+2),16)));
  const layer=document.createElement('canvas'),g=layer.getContext('2d');
- let zbuf,rgba;
+ let zbuf,rgba,material;
  function shade(beads,S,w,h){
    if(layer.width!==w||layer.height!==h||!rgba){
-     layer.width=w;layer.height=h;rgba=g.createImageData(w,h);zbuf=new Float32Array(w*h)
+     layer.width=w;layer.height=h;rgba=g.createImageData(w,h);zbuf=new Float32Array(w*h);material=new Uint8Array(w*h)
    }
-   const material=lens>=2?new Uint8Array(w*h):null;zbuf.fill(-Infinity);const pix=rgba.data;pix.fill(0);
+   zbuf.fill(-Infinity);const pix=rgba.data;pix.fill(0);
    for(let [x,y,z,r,c,opacity] of beads){
      x=x*S+w/2;y=y*S+h/2;z*=S;r*=S;
      let x0=Math.max(0,Math.floor(x-r-.5)),x1=Math.min(w-1,Math.ceil(x+r+.5)),y0=Math.max(0,Math.floor(y-r-.5)),y1=Math.min(h-1,Math.ceil(y+r+.5));
@@ -62,23 +62,25 @@
        let dz=(zbuf[k+offset[j]]-z)/d
        if(dz>.7&&dz<22)shade+=Math.min(1,dz/3)*(1-dz/23)
      }
-     let m=1-.071*shade,i=4*k
-     // Estimate a continuous surface normal across the swept band instead
-     // of lighting the individual samples that tessellate the ribbon.
-     if(material){
-       const span=Math.max(2,Math.round(S*1.45))
-       const delta=j=>Math.abs(zbuf[j]-z)<span*3?zbuf[j]-z:0
-       const nx=(delta(k-span)-delta(k+span))/(2*span)
-       const ny=(delta(k-w*span)-delta(k+w*span))/(2*span)
-       const nz=1/Math.hypot(nx,ny,1)
-       const diffuse=Math.max(0,nz*(.72-.42*nx-.54*ny))
-       const gloss=Math.max(0,nz*(.925-.23*nx-.30*ny))
-       const depth=.58+.42*ramp(z/S,-86,35)
-       const light=(.33+.72*diffuse)*depth,shine=105*gloss**26+36*(1-nz)**2
-       const color=rgb[material[k]]
-       for(let j=0;j<3;j++)pix[i+j]=color[j]*light+shine
+     // Reconstruct continuous normals at a smaller radius on fine strands.
+     // Broad softbox, cool grazing light and a weak warm bounce.
+     const mat=material[k],span=Math.max(1,Math.round(S*(lens>=2?1.05:mat===0?.48:.32)))
+     const slope=j=>{
+       let a=zbuf[k-j]-z,b=zbuf[k+j]-z
+       if(Math.abs(a)>3*span)a=NaN
+       if(Math.abs(b)>3*span)b=NaN
+       return Number.isFinite(a+b)?(a-b)/(2*span):Number.isFinite(a)?a/span:Number.isFinite(b)?-b/span:0
      }
-     pix[i]*=m;pix[i+1]*=m;pix[i+2]*=.13+.87*m
+     let x=slope(span),y=slope(w*span),n=1/Math.hypot(x,y,1);x*=n;y*=n
+     const clamp=v=>Math.min(1,Math.max(0,v)),key=clamp(.47*n-.52*x-.71*y)
+     const strip=clamp(.85*n-.32*x-.415*y),rim=clamp(.82*x-.24*y+.51*n)
+     const depth=ramp(z/S,-75,20),ao=1-.095*shade
+     const shine=ao*(88*strip**19+47*strip**66+28*(1-n)**3),edge=ao*rim**12
+     const light=(.24+.79*key+.12*Math.max(y,0))*ao,base=rgb[mat],i=k*4
+     for(let j=0;j<3;j++){
+       const v=base[j]*light+shine+edge*[55,116,155][j]+[2,7,15][j]
+       pix[i+j]=mix([19,39,65][j]+v*.32,v,depth)
+     }
    }
    g.putImageData(rgba,0,0);ctx.save();ctx.resetTransform();ctx.drawImage(layer,0,0);ctx.restore()
  }
@@ -93,8 +95,20 @@
  }
  // Sweep a shaded band through annotated helices and strands. The
  // smoothed centerline is a cartoon of the same model-1 backbone.
+ let atoms,packed=false
+ const view=document.createElement('button'),lang=document.documentElement.lang.split('-')[0]
+ const names=({zh:['结构','原子'],ja:['構造','原子'],ko:['구조','원자'],fr:['Ruban','Atomes'],es:['Cinta','Átomos'],de:['Band','Atome'],it:['Nastro','Atomi'],pt:['Fita','Átomos'],ru:['Лента','Атомы'],ar:['شريط','ذرات'],hi:['रिबन','परमाणु'],id:['Pita','Atom'],vi:['Dải','Nguyên tử'],tr:['Şerit','Atomlar']})[lang]||['Ribbon','Atoms']
+ view.type='button';view.hidden=true;view.style.cssText='position:absolute;left:10px;bottom:10px;border-radius:24px;border:1px solid #ffffff50;background:#091c34bb;backdrop-filter:blur(16px);color:white;padding:7px 13px;font:500 14px system-ui'
+ function updateView(){view.hidden=!atoms||lens<2||lens>3;view.textContent=names[packed?0:1]}
+ view.onclick=()=>{packed=!packed;updateView();draw()}
+ $('.pSpace').append(view)
+ fetch(new URL('atoms42.json',document.currentScript.src)).then(r=>r.json()).then(d=>{atoms=d;updateView()}).catch(()=>{})
  let ribbons
  fetch(new URL('ribbons39.json',document.currentScript.src)).then(r=>r.json()).then(d=>{ribbons=d;draw()}).catch(()=>{})
+ function spline(path,i,t){
+   let a=path[Math.max(0,i-1)],b=path[i],c=path[i+1],d=path[Math.min(i+2,path.length-1)]
+   return b.map((v,k)=>v+.5*t*((c[k]-a[k])+t*((2*a[k]-5*v+4*c[k]-d[k])+t*(3*(v-c[k])+d[k]-a[k]))))
+ }
  function ribbon(points,sc,index,bead){
    const {axes,ranges}=ribbons[index],last=points.length-1
    const center=points.map((p,i)=>!i||i===last?p:blend(p,blend(points[i-1],points[i+1],.5),.46))
@@ -104,7 +118,7 @@
    for(let i=0;i<last;i++){
      const n=Math.ceil(Math.hypot(...sub(center[i+1],center[i]))/sc/.19)
      for(let j=0;j<=n;j++){
-       const u=j/n,t=i+u,p=blend(center[i],center[i+1],u)
+       const u=j/n,t=i+u,p=spline(center,i,u)
        const region=ranges.find(([,a,b])=>t>=a-.45&&t<=b+.45)
        if(!region){bead(p,.54*sc,index+2);continue}
        const [kind,a,b]=region,sheet=kind==='S',end=b+.45-t
@@ -123,21 +137,37 @@
    if(lens===4||!cv.width||!cv.height)return;
    let w=cv.width,h=cv.height,S=Math.min(w/354,h/234),t=time,level=pulse?ramp(t,.15,.365)*(1-ramp(t,.365,.68)):0,opened=pulse?ramp(t,.2,.49):0,cond=pulse?ramp(t,.30,.64):0;
    ctx.setTransform(S,0,0,S,w/2,h/2);ctx.clearRect(-w/S,-h/S,2*w/S,2*h/S);
-   const ca=cos(yaw),sa=sin(yaw),cb=cos(pitch),sb=sin(pitch);
+   const az=yaw+.16*sin(clock*.36),el=pitch+.10*sin(clock*.31);const ca=cos(az),sa=sin(az),cb=cos(el),sb=sin(el);
    function project([x,y,z]){let X=x*ca+z*sa,Z=z*ca-x*sa,Y=y*cb-Z*sb;Z=y*sb+Z*cb;let k=800/(800-Z);return [X*k,Y*k,Z,k]}
    for(let [x,y,z,d] of dust){let [X,Y]=project([x,y,z]);ctx.fillStyle='rgba(180,199,255,'+(.09+d*.31)+')';ctx.fillRect(X,Y,.3+d*.64,.3+d*.64)}
    function glow(r,stops){let g=ctx.createRadialGradient(0,0,0,0,0,r);for(let [v,c] of stops)g.addColorStop(v,c);ctx.fillStyle=g;ctx.fillRect(-r,-r,2*r,2*r)}
+   ctx.save()
+   ctx.globalCompositeOperation='screen'
+   glow(210,[[0,'#15365166'],[.68,'#14305233'],[1,'#07122200']])
+   for(let i=0;i<55;i++){
+     let [x,y,z,v]=dust[i],r=2+12*v
+     ctx.save();ctx.translate(x+5*sin(clock*.17+i),y+4*cos(clock*.23+i))
+     glow(r,[[0,i%3?'#64d8ff25':'#c593ff24'],[.55,'#68afff0e'],[1,'#457aff00']]);ctx.restore()
+   }
+   ctx.restore()
    let beads=[],labels=[];
    function bead(p,r,c,a=1){let [x,y,z,k]=project(p);beads.push([x,y,z,k*r,c,a])}
    function tube(p,r,c,a=1){curve(p,q=>bead(q,r,c,a),r*(lens>=2?.085:.18))}
    function tag(p,text,color,dx=0,dy=0){labels.push([project(p),text,color,dx,dy])}
    if(lens>=2){
-     let d=folds[lens-2],sc=91/d.r,p=d.p.map(v=>mul(v,sc));
-     if(ribbons)ribbon(p,sc,lens-2,bead)
-     else tube(p,sc*.85,lens)
-     if(d.zn)bead(mul(d.zn,sc),sc*1.68,5);
-     tag(p[0],'N',6,22,-15);tag(p.at(-1),'C',6,-18,17);
-     if(d.zn)tag(mul(d.zn,sc),'Zn²⁺',5,43,19)
+     let d=folds[lens-2],sc=98/d.r,p=d.p.map(v=>mul(v,sc));const screen=([x,y,z])=>[x,-y,z];
+     if(packed&&atoms){
+       for(let [x,y,z,e] of atoms[lens-2]){
+         bead(screen(mul(sub([x,y,z],d.c),sc)),[1.70,1.55,1.52,1.80][e]*sc,e?9+e:lens)
+       }
+     }else if(ribbons)ribbon(p,sc,lens-2,(q,...args)=>bead(screen(q),...args))
+     else tube(p.map(screen),sc*.85,lens)
+     if(d.zn)bead(screen(mul(d.zn,sc)),sc*1.68,5);
+     const ends=[screen(p[0]),screen(p.at(-1))]
+     const firstLeft=project(ends[0])[0]<project(ends[1])[0],dx=firstLeft?-31:31
+     const lead=(p,sign)=>sign*(packed?112:92)-project(p)[0]
+     tag(ends[0],'N',6,lead(ends[0],Math.sign(dx)),-12);tag(ends[1],'C',6,lead(ends[1],-Math.sign(dx)),15);
+     if(d.zn)tag(screen(mul(d.zn,sc)),'Zn²⁺',5,92,-33)
    }else{
      if(!lens){
        ctx.globalAlpha=cond;glow(118,[[0,'#5d68a259'],[.66,'#7d7ce145'],[.82,'#6aaaf13d'],[.92,'#9cd2ff12'],[1,'#659aff00']]);ctx.globalAlpha=1;
@@ -161,7 +191,7 @@
          const a=b.a+.57*sin(phase*.6),c=cos(a),s=sin(a)
          const pt=(i,j,h)=>[x+i*c-j*s,y+i*s+j*c,z+h]
          let p=Array.from({length:18},(_,i)=>pt((i-8)*1.6+5*sin(i*1.3+b.u+.45*sin(phase)),6*cos(i*.83+b.u+.5*sin(phase+i*.2))+2*sin(i*2+phase),5*sin(i*.7+phase)))
-         const alpha=.67+.25*(z+65)/60
+         const alpha=.47+.22*(z+65)/60
          tube(p.slice(0,9),1.02,0,alpha);tube(p.slice(8),.86,1,alpha)
          // Small folded-domain symbols in the crowd, distinct from the
          // coordinate traces in the two foreground molecules.
@@ -173,20 +203,43 @@
      }
      // Two linked cartoons. The N-terminal blue portion moves from its own
      // arginine-rich region toward the blue portion of a neighboring chain.
-     const scale=lens?1:.75;
+     const scale=lens?.96:.78;
      for(let side of [-1,1]){
-       function tr([x,y,z]){return [side*x*scale,side*y*scale,z*scale+9]}
+       function tr([x,y,z]){let a=side<0?.19:.04,b=.12*sin(clock*.52+side)
+         let Y=y*cos(a)+x*sin(a);return [side*scale*(x*cos(a)-y*sin(a)),side*scale*(Y*cos(b)+z*sin(b)),scale*(z*cos(b)-Y*sin(b))+20]}
        const drift=Math.sin(clock*.73+side)*1.2;
        const closed=[[105,-5,7],[90,-17,3],[73,-7,7],[62,-24,9],[42,-16,8],[49,1,4],[64,8,13],[81,1,10],[90,18,4],[105,16,1],[106,32,5],[90,36,8],[74,28,7],[63,44,5]];
        const open=[[.65,-8,8],[12,-27,2],[31,-21,6],[27,-5,12],[8,1,9],[.65,8,8],[19,27,2],[35,15,3],[44,2,8],[57,12,3],[51,25,4],[43,40,7],[55,47,9],[63,44,5]];
        const pos=closed.map((p,i)=>{let q=blend(p,open[i],opened);q[1]+=drift*sin(i*1.4)+2.3*sin(clock*.87+i*.72+side)*Math.min(1,q[0]/15);if(side<0){q[1]+=5*sin(i*1.2)*Math.min(1,q[0]/20);q[0]+=4*cos(i*1.83)*Math.min(1,q[0]/20);q[2]+=6*sin(i*.87)*Math.min(1,q[0]/20)}return tr(q)});
-       tube(pos,2.95*scale,0);
-       let rr=folds[0].p.map(p=>tr(add([89,52,0],mul(p,.79)))),zn=folds[1].p.map(p=>tr(add([121,-17,0],mul(p,.78))));
-       let link=[pos.at(-1),tr([58,62,-1]),tr([74,76,-7]),rr[0]];
-       tube(link,1.88*scale,1);tube(rr,1.53*scale,2);
-       tube([rr.at(-1),tr([109,68,4]),tr([127,37,9]),tr([113,13,-1]),tr([127,2,2]),zn[0]],1.88*scale,1);
-       tube(zn,1.52*scale,3);bead(tr(add([121,-17,0],mul(folds[1].zn,.78))),2.8*scale,5);
-       tube([zn.at(-1),tr([105,-38,3]),tr([90,-27,1]),tr([75,-39,3]),tr([57,-34,-2]),tr([53,-22,-1]),tr([65,-12,3]),tr([81,-20,3]),tr([86,-4,1])],1.88*scale,1);tube([tr([86,-4,1]),tr([93,1,1]),tr([100,1,0])],1.7*scale,6);
+       // Independent flexible paths. No residue positions are implied here.
+       function flex(ps,r,col,phase){
+         let path=[]
+         for(let j=0;j<ps.length-1;j++)for(let h=0;h<9;h++){
+           let u=h/9,v=j+u,q=spline(ps,j,u),w=Math.min(1,v,ps.length-1-v)
+           let a=phase+v*(side<0?3.7:4.3)+.55*sin(clock*.71+v),b=v*2.2+clock*.47+phase
+           path.push(add(q,mul([4.6*sin(a)+1.6*cos(2*a),5.2*cos(a)+3*sin(b),6*sin(b)+2*cos(a)],w*scale)))
+         }
+         path.push(ps.at(-1));tube(path,r*scale,col)
+       }
+       flex(pos,2.04,0,side+2)
+       // Rotate each native domain before positioning it. Flip the display
+       // Y axis once for canvas coordinates, identically for both molecules.
+       function place(k,[x,y,z]){
+         let a=side*1.1+.32*sin(clock*.38+side+k),b=.5*side+.20*cos(clock*.43+k)
+         let X=x*cos(a)+z*sin(a),Z=z*cos(a)-x*sin(a)
+         return tr(add(k?[121,-17,0]:[89,52,0],mul([X,-y*cos(b)+Z*sin(b),Z*cos(b)+y*sin(b)],1.23)))
+       }
+       function domain(k,pts){
+         if(!ribbons)return tube(pts,scale,k+2)
+         ribbon(folds[k].p,1,k,(q,r,c)=>bead(place(k,q),r*scale*1.23,c))
+       }
+       let rr=folds[0].p.map(p=>place(0,p)),zn=folds[1].p.map(p=>place(1,p))
+       flex([pos.at(-1),tr([57,62,-1]),tr([74,76,-7]),rr[0]],1.48,1,2)
+       domain(0,rr)
+       flex([rr.at(-1),tr([113,67,4]),tr([132,39,9]),tr([115,13,-1]),zn[0]],1.48,1,5)
+       domain(1,zn);bead(place(1,folds[1].zn),2.25*scale,5)
+       flex([zn.at(-1),tr([103,-42,3]),tr([84,-31,1]),tr([69,-42,3]),tr([52,-29,-2]),tr([65,-12,3]),tr([81,-20,3]),tr([86,-4,1])],1.48,1,7)
+       tube([tr([86,-4,1]),tr([93,1,1]),tr([100,1,0])],1.13*scale,6)
        if(lens&&side===1){tag(tr([72,75,0]),'RRM',2);tag(tr([136,-33,0]),'ZnF',3);tag(pos[0],'N',0,-14,-31);tag(tr([100,1,0]),'C',6,13,14)}
        // Paired phosphate beads, two sugars and a larger off-axis adenine
        // glyph per repeat. The PAR tab spells out their linear connectivity.
@@ -204,8 +257,17 @@
    }
    shade(beads,S,w,h);
    ctx.globalAlpha=1;
+   if(packed&&lens>=2){
+     ctx.font='600 11px system-ui';ctx.textAlign='left'
+     ;['C','N','O','S'].forEach((e,i)=>{
+       let x=-w/S/2+13+26*i,y=-h/S/2+16
+       ctx.fillStyle=palette[i?9+i:lens];ctx.beginPath();ctx.arc(x,y,3.5,0,2*PI);ctx.fill()
+       ctx.fillStyle='#eef7ff';ctx.fillText(e,x+6,y+4)
+     })
+   }
    for(let [[x,y],txt,col,dx,dy] of labels){
      let xx=x+(dx||((x>=0?1:-1)*14)),yy=y+(dy||((y>=0?1:-1)*16));
+     xx=Math.max(-w/S/2+14,Math.min(w/S/2-14,xx));yy=Math.max(-h/S/2+14,Math.min(h/S/2-14,yy));
      if(dx){ctx.strokeStyle=palette[col];ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(xx,yy-3);ctx.stroke()}
      ctx.font='600 11px system-ui';ctx.textAlign='center';ctx.strokeStyle='#0b1024';ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeText(txt,xx,yy);ctx.fillStyle=palette[col];ctx.fillText(txt,xx,yy)
    }
@@ -225,14 +287,18 @@
    frame=0;if(!running||!visible||document.hidden)return;
    if(last&&now-last<33){frame=requestAnimationFrame(tick);return}
    let dt=last?Math.min(80,now-last)/1000:0;last=now;
-   time=Math.min(1,time+dt/12);clock+=dt;yaw+=dt*.012;sync();
+   clock+=dt;if(lens>=2){yaw+=dt*.20;draw();frame=requestAnimationFrame(tick);return}
+   time=Math.min(1,time+dt/12);sync();
    // Hold the final state long enough to read it, then begin a new demonstration.
    dwell=time===1?dwell+dt:0;
    if(dwell>=2){time=0;dwell=0}
    frame=requestAnimationFrame(tick)
  }
+ const spin=play.cloneNode(false);spin.className='spin42';spin.style.cssText='position:absolute;right:0;width:38px;height:38px;border-radius:50%;color:white;background:#10243acc;border:1px solid #ffffff40';spin.style.top='52px';spin.hidden=true
+ $('.pSpace').append(spin);spin.onclick=()=>run(!running)
  function run(v){running=v;cancelAnimationFrame(frame);last=0;
    play.textContent=v?'Ⅱ':time===1?'↻':'▶';play.setAttribute('aria-label',v?play.dataset.stop:play.dataset.start);play.title=play.getAttribute('aria-label');
+   spin.hidden=lens<2||lens===4;spin.textContent=v?'Ⅱ':'▶';spin.title=play.title;spin.setAttribute('aria-label',play.title)
    if(v&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
  }
  const labels=steps.map(b=>b.textContent);
@@ -244,7 +310,7 @@
  $('.pReset').onclick=()=>{yaw=pitch=0;run(false);draw()};
  const tabs=all('[data-lens]');
  tabs.forEach((b,i)=>b.onclick=()=>{
-   lens=i;run(false);yaw=pitch=0;
+   lens=i;updateView();run(false);yaw=pitch=0;
    tabs.forEach((v,j)=>v.setAttribute('aria-pressed',String(i===j)));
    $('.pTimeline').hidden=$('.pChoice').hidden=i>1;
    $('.pLegend').hidden=i>1;$('.pMap').hidden=i!==1;
@@ -255,7 +321,7 @@
    cv.setAttribute('aria-label',b.textContent+' · 3D · '+$('.pHint').textContent);
    cv.setAttribute('aria-describedby',i===2||i===3?'pEvidence':'pResult pDescription');
    if(i===2||i===3)$('.pSources').open=true;
-   draw()
+   draw();run(i<4&&!reduce.matches)
  });
  let drag=null;
  cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];run(false)};
@@ -263,7 +329,7 @@
  cv.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.012;pitch+=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY];draw()};
  cv.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();run(false);yaw+=e.key==='ArrowRight'?.18:e.key==='ArrowLeft'?-.18:0;pitch+=e.key==='ArrowDown'?.18:e.key==='ArrowUp'?-.18:0;draw()};
  $('.pLive').hidden=$('.pHint').hidden=false;$('.pStill').hidden=true;
- new ResizeObserver(()=>{let d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);draw()}).observe(cv);
+ new ResizeObserver(()=>{let d=Math.min(2,960/Math.max(1,cv.clientWidth));cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);draw()}).observe(cv);
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;run(running)}).observe(cv);
  document.addEventListener('visibilitychange',()=>run(running));reduce.addEventListener('change',()=>run(false));sync();run(running)
 })();

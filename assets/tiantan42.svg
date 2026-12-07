@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 116" fill="none">
+<title>Beijing, Hall of Prayer for Good Harvests</title>
+<defs>
+<linearGradient id="tile" x2="0" y2="1"><stop stop-color="#6192aa"/><stop offset=".9" stop-color="#163858"/></linearGradient>
+<pattern id="posts" width="10" height="30" patternUnits="userSpaceOnUse"><path fill="#9a4138" d="M0 0h3v30H0z"/><path stroke="#cf9b54" d="M5 0v30m3 0v30"/></pattern>
+<g id="roof"><path d="M-24 0Q-30 9-63 14Q0 22 63 14Q30 9 24 0" fill="url(#tile)"/><path d="M-64 13.5Q0 22 64 13.5" stroke="#b77a31" stroke-width="1.8"/><path d="M-49 18Q0 24 49 18" stroke="#226061" stroke-width="3"/></g>
+</defs>
+<g transform="translate(95 0)" stroke-linejoin="round">
+<circle cy="57" r="52" fill="#ecdfc8" opacity=".4"/>
+<path d="M-42 70h84v24h-84zm11-18h62v17h-62zm9-15h44v16h-44z" fill="url(#posts)"/>
+<use href="#roof" transform="translate(0 57)"/><use href="#roof" transform="translate(0 42) scale(.76 .85)"/>
+<path d="M0 14Q-9 30-37 35Q0 42 37 35Q9 30 0 14" fill="url(#tile)" stroke="#b77a31" stroke-width="1.2"/>
+<path d="M-29 38Q0 43 29 38" stroke="#246060" stroke-width="2"/>
+<path d="M0 4l2 5q5 3 0 6l4 3H-6l4-3q-5-3 0-6Z" fill="#be852f"/>
+<path d="M-5 76h10v17H-5z" fill="#233a56" stroke="#dbaf68"/>
+<g stroke="#718393" stroke-width="1.3"><path d="M-50 90q50 6 100 0v5h9v5h10v5q-69 6-138 0v-5h10v-5h9z" fill="#edf1ef"/><path d="M-50 95q50 6 100 0m-59-2-9 16m27-16 9 16m-77-9q59 6 118 0"/><path d="M-49 88q49 6 98 0" stroke-dasharray="1 5" stroke-width="5"/></g></g></svg>
