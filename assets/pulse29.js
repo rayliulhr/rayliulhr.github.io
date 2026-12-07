@@ -23,7 +23,7 @@
  const rgb=palette.map(col=>[1,3,5].map(i=>parseInt(col.slice(i,i+2),16)));
  const layer=document.createElement('canvas'),g=layer.getContext('2d');
  let zbuf,rgba,material;
- function shade(beads,S,w,h){
+ function shade(beads,S,w,h,ctx,lens){
    if(layer.width!==w||layer.height!==h||!rgba){
      layer.width=w;layer.height=h;rgba=g.createImageData(w,h);zbuf=new Float32Array(w*h);material=new Uint8Array(w*h)
    }
@@ -64,7 +64,7 @@
      }
      // Reconstruct continuous normals at a smaller radius on fine strands.
      // Broad softbox, cool grazing light and a weak warm bounce.
-     const mat=material[k],span=Math.max(1,Math.round(S*(lens>=2?1.05:mat===0?.48:.32)))
+     const mat=material[k],span=Math.max(1,Math.round(S*(lens>=2?1.05:.26)))
      const slope=j=>{
        let a=zbuf[k-j]-z,b=zbuf[k+j]-z
        if(Math.abs(a)>3*span)a=NaN
@@ -74,7 +74,7 @@
      let x=slope(span),y=slope(w*span),n=1/Math.hypot(x,y,1);x*=n;y*=n
      const clamp=v=>Math.min(1,Math.max(0,v)),key=clamp(.47*n-.52*x-.71*y)
      const strip=clamp(.85*n-.32*x-.415*y),rim=clamp(.82*x-.24*y+.51*n)
-     const depth=ramp(z/S,-75,20),ao=1-.095*shade
+     const depth=ramp(z/S,-75,20),ao=Math.max(.19,1-.12*shade)
      const shine=ao*(88*strip**19+47*strip**66+28*(1-n)**3),edge=ao*rim**12
      const light=(.24+.79*key+.12*Math.max(y,0))*ao,base=rgb[mat],i=k*4
      for(let j=0;j<3;j++){
@@ -96,12 +96,25 @@
  // Sweep a shaded band through annotated helices and strands. The
  // smoothed centerline is a cartoon of the same model-1 backbone.
  let atoms,packed=false
- const view=document.createElement('button'),lang=document.documentElement.lang.split('-')[0]
- const names=({zh:['结构','原子'],ja:['構造','原子'],ko:['구조','원자'],fr:['Ruban','Atomes'],es:['Cinta','Átomos'],de:['Band','Atome'],it:['Nastro','Atomi'],pt:['Fita','Átomos'],ru:['Лента','Атомы'],ar:['شريط','ذرات'],hi:['रिबन','परमाणु'],id:['Pita','Atom'],vi:['Dải','Nguyên tử'],tr:['Şerit','Atomlar']})[lang]||['Ribbon','Atoms']
- view.type='button';view.hidden=true;view.style.cssText='position:absolute;left:10px;bottom:10px;border-radius:24px;border:1px solid #ffffff50;background:#091c34bb;backdrop-filter:blur(16px);color:white;padding:7px 13px;font:500 14px system-ui'
- function updateView(){view.hidden=!atoms||lens<2||lens>3;view.textContent=names[packed?0:1]}
- view.onclick=()=>{packed=!packed;updateView();draw()}
- $('.pSpace').append(view)
+ const lang=document.documentElement.lang.split('-')[0]
+ const names=({zh:['丝带模型','原子模型'],ja:['構造','原子'],ko:['구조','원자'],fr:['Ruban','Atomes'],es:['Cinta','Átomos'],de:['Band','Atome'],it:['Nastro','Atomi'],pt:['Fita','Átomos'],ru:['Лента','Атомы'],ar:['شريط','ذرات'],hi:['रिबन','परमाणु'],id:['Pita','Atom'],vi:['Dải','Nguyên tử'],tr:['Şerit','Atomlar']})[lang]||['Ribbon','Atoms']
+ if(document.documentElement.lang==='zh-Hant')names.splice(0,2,'絲帶模型','原子模型')
+ const row=document.createElement('div');row.className='represent43'
+ const title=document.createElement('span');title.textContent='RRM / ZnF';row.append(title)
+ const choices=names.map((name,i)=>{
+   const button=document.createElement('button');button.type='button';button.textContent=name
+   button.onclick=()=>{
+     packed=!!i
+     if(lens!==2&&lens!==3)tabs[2].click()
+     updateView();draw()
+   }
+   row.append(button);return button
+ })
+ $('.pFocus')?.after(row)
+ function updateView(){
+   choices.forEach((b,i)=>{b.disabled=i===1&&!atoms;b.setAttribute('aria-pressed',String((lens===2||lens===3)&&i===Number(packed)))})
+ }
+ updateView()
  fetch(new URL('atoms42.json',document.currentScript.src)).then(r=>r.json()).then(d=>{atoms=d;updateView()}).catch(()=>{})
  let ribbons
  fetch(new URL('ribbons39.json',document.currentScript.src)).then(r=>r.json()).then(d=>{ribbons=d;draw()}).catch(()=>{})
@@ -133,10 +146,70 @@
      }
    }
  }
- function draw(){
+ // Distant molecules are depth-sorted, prelit impostors. The soft edge of
+ // the dense phase is set by occupancy, with no enclosing membrane.
+ const sprites=[]
+ function sprite(n){
+   const c=document.createElement('canvas');c.width=c.height=144
+   const g=c.getContext('2d'),pts=[]
+   for(let j=0;j<110;j++){
+     let u=j/109,a=10*u+n,b=17*u+2*n
+     let x=72+(u-.5)*82+13*sin(b)+9*cos(a),y=72+18*sin(a)+9*cos(b),z=16*cos(a)+8*sin(b)
+     for(let k=0;k<3;k++)pts.push([x+10*(rand()-.5),y+10*(rand()-.5),z+9*rand(),2+rand()*4,u<.49?0:u>.58&&u<.72?2:u>.83&&u<.93?3:1])
+   }
+   for(let [x,y,z,r,k] of pts.sort((a,b)=>a[2]-b[2])){
+     let l=g.createRadialGradient(x-.34*r,y-.43*r,0,x,y,r)
+     l.addColorStop(0,'#e0faff');l.addColorStop(.27,palette[k]);l.addColorStop(.85,'#101830');l.addColorStop(1,'#53759c')
+     g.globalAlpha=.82+.16*sin(z*.065);g.fillStyle=l;g.beginPath();g.arc(x,y,r,0,2*PI);g.fill()
+   }
+   const soft=document.createElement('canvas');soft.width=soft.height=144
+   const h=soft.getContext('2d');h.filter='blur(3px)';h.drawImage(c,0,0)
+   return [c,soft]
+ }
+ for(let i=0;i<12;i++)sprites.push(sprite(i))
+ const bath=Array.from({length:340},(_,i)=>{
+   let z=rand()*2-1,r=Math.cbrt(rand()),a=rand()*2*PI,d=Math.sqrt(1-z*z)*r
+   return {i,x:d*cos(a),y:d*sin(a),z:z*r,a,u:rand(),v:rand(),w:rand()}
+ })
+ function suspension(ctx,project,t,cond,clock,front,preview){
+   const group=[]
+   for(let b of bath){
+     let {i,x,y,z,a,u,v,w}=b,ph=clock*.47+a
+     let enter=ramp(cond,.04+w*.32,.75+w*.25)
+     if(i%11===0)enter=0
+     if(i%13===1)enter*=1-.67*Math.max(0,sin(ph))**4
+     const radius=105+5*sin(ph*1.3)+4*cos(a*4+clock*.4)
+     let X=mix((u-.5)*630,x*radius,enter)+5*sin(ph+v*7)
+     let Y=mix((v-.5)*440,y*radius*.91,enter)+4*cos(ph*.83+w*6)
+     let Z=mix(-160+w*180,z*86,enter)
+     let [px,py,pz,k]=project([X,Y,Z])
+     // Keep the focal pair visible through the mobile foreground.
+     const near=pz>33
+     if(near!==front)continue
+     const focus=ramp(pz,-106,13)*(1-ramp(pz,42,88))
+     const size=(17+32*w)*k*(.88+.16*sin(ph*.6))*(near?1.14:1)
+     if(Math.abs(px)>220||Math.abs(py)>160)continue
+     group.push({px,py,pz,size,focus,i,angle:a+clock*(.06+.08*w)+.26*sin(ph),alpha:(.21+.69*focus)*(near?.48:1)})
+   }
+   for(let m of group.sort((a,b)=>a.pz-b.pz)){
+     ctx.save();ctx.translate(m.px,m.py);ctx.rotate(m.angle);ctx.globalAlpha=m.alpha
+     ctx.drawImage(sprites[m.i%12][m.focus<.52?1:0],-m.size/2,-m.size/2,m.size,m.size);ctx.restore()
+   }
+ }
+
+ function draw(){render(cv,ctx,lens,time,clock,yaw,pitch,pulse,false,0)}
+ // The card shares geometry and lighting but has a separate playback clock.
+ f.preview43=(canvas,seconds)=>{
+   const u=seconds%12,reset=ramp(u,9.45,11.95)
+   render(canvas,canvas.getContext('2d'),0,Math.min(1,u/8.8),seconds,0,0,true,true,reset)
+ }
+ function render(cv,ctx,lens,time,clock,yaw,pitch,pulse,preview,reset){
    if(lens===4||!cv.width||!cv.height)return;
-   let w=cv.width,h=cv.height,S=Math.min(w/354,h/234),t=time,level=pulse?ramp(t,.15,.365)*(1-ramp(t,.365,.68)):0,opened=pulse?ramp(t,.2,.49):0,cond=pulse?ramp(t,.30,.64):0;
+   let w=cv.width,h=cv.height,S=Math.min(w/354,h/234),t=time,level=pulse?ramp(t,.15,.365)*(1-ramp(t,.365,.68)):0,opened=pulse?ramp(t,.2,.49)*(1-reset):0,cond=pulse?ramp(t,.30,.72)*(1-reset):0;
    ctx.setTransform(S,0,0,S,w/2,h/2);ctx.clearRect(-w/S,-h/S,2*w/S,2*h/S);
+   const bg=ctx.createRadialGradient(-52,-52,8,0,0,225)
+   bg.addColorStop(0,'#183853');bg.addColorStop(.54,'#0a1c34');bg.addColorStop(1,'#040a19')
+   ctx.fillStyle=bg;ctx.fillRect(-w/S,-h/S,2*w/S,2*h/S)
    const az=yaw+.16*sin(clock*.36),el=pitch+.10*sin(clock*.31);const ca=cos(az),sa=sin(az),cb=cos(el),sb=sin(el);
    function project([x,y,z]){let X=x*ca+z*sa,Z=z*ca-x*sa,Y=y*cb-Z*sb;Z=y*sb+Z*cb;let k=800/(800-Z);return [X*k,Y*k,Z,k]}
    for(let [x,y,z,d] of dust){let [X,Y]=project([x,y,z]);ctx.fillStyle='rgba(180,199,255,'+(.09+d*.31)+')';ctx.fillRect(X,Y,.3+d*.64,.3+d*.64)}
@@ -170,43 +243,19 @@
      if(d.zn)tag(screen(mul(d.zn,sc)),'Zn²⁺',5,92,-33)
    }else{
      if(!lens){
-       ctx.globalAlpha=cond;glow(118,[[0,'#5d68a259'],[.66,'#7d7ce145'],[.82,'#6aaaf13d'],[.92,'#9cd2ff12'],[1,'#659aff00']]);ctx.globalAlpha=1;
-       // A soft concentration gradient, without a membrane. Individual
-       // chains cross the diffuse boundary while the dense phase persists.
-       if(cond>0){
-         ctx.save();ctx.globalAlpha=cond;ctx.scale(1,.88)
-         glow(112,[[0,'#5498d32a'],[.74,'#6486d538'],[.88,'#70e2f126'],[1,'#67d2ff00']])
-         for(let i=0;i<dust.length;i++){
-           let a=i*2.4+clock*.06,r=99*Math.sqrt(dust[i][3])+3*sin(clock+i)
-           ctx.fillStyle=i%3?'#94e7ff69':'#d3c0ff70'
-           ctx.beginPath();ctx.arc(r*cos(a),r*sin(a),.36+.41*(1+sin(a*3+clock)),0,2*PI);ctx.fill()
-         }
-         ctx.restore()
-       }
-       for(let b of crowd){
-         let phase=clock*.65+b.u
-         const enter=pulse?ramp(t,.26+.024*b.u,.53+.031*b.u):0
-         const u=b.free?0:enter*(b.exchange?1-.54*(.5+.5*sin(phase))**3:1)
-         const x=mix(b.sx,b.dx,u)+6*sin(phase),y=mix(b.sy,b.dy,u)+5*cos(phase*.79+b.a),z=b.dz+11*sin(phase*.83)
-         const a=b.a+.57*sin(phase*.6),c=cos(a),s=sin(a)
-         const pt=(i,j,h)=>[x+i*c-j*s,y+i*s+j*c,z+h]
-         let p=Array.from({length:18},(_,i)=>pt((i-8)*1.6+5*sin(i*1.3+b.u+.45*sin(phase)),6*cos(i*.83+b.u+.5*sin(phase+i*.2))+2*sin(i*2+phase),5*sin(i*.7+phase)))
-         const alpha=.47+.22*(z+65)/60
-         tube(p.slice(0,9),1.02,0,alpha);tube(p.slice(8),.86,1,alpha)
-         // Small folded-domain symbols in the crowd, distinct from the
-         // coordinate traces in the two foreground molecules.
-         for(let j of [11,15]){
-           const r=j===11?2.45:1.64,col=j===11?2:3
-           for(let n=0;n<5;n++){let v=n*2.4+phase*.35;bead(add(p[j],[r*cos(v),r*sin(v),r*cos(2*v)]),r*.76,col,alpha)}
-         }
-       }
+       // Oblique illumination through a diffuse volume. No hard shell.
+       ctx.save();ctx.globalAlpha=cond;ctx.scale(1,.91)
+       glow(119,[[0,'#163961'],[.55,'#254674'],[.79,'#275882'],[.86,'#4289aaac'],[.94,'#27508d32'],[1,'#10457000']])
+       ctx.translate(-43,-44);glow(69,[[0,'#68e3fe58'],[.7,'#48b5f01a'],[1,'#4287ff00']]);ctx.restore()
+       suspension(ctx,project,t,cond,clock,false,preview)
      }
      // Two linked cartoons. The N-terminal blue portion moves from its own
      // arginine-rich region toward the blue portion of a neighboring chain.
-     const scale=lens?.96:.78;
+     // Follow the contact, then widen the field as more FUS partitions.
+     const pull=ramp(cond,.21,1),scale=lens?.94:mix(.91,.43,pull);
      for(let side of [-1,1]){
-       function tr([x,y,z]){let a=side<0?.19:.04,b=.12*sin(clock*.52+side)
-         let Y=y*cos(a)+x*sin(a);return [side*scale*(x*cos(a)-y*sin(a)),side*scale*(Y*cos(b)+z*sin(b)),scale*(z*cos(b)-Y*sin(b))+20]}
+       function tr([x,y,z]){let a=side<0?.32+.08*sin(clock*.43):-.17+.09*cos(clock*.48),b=.25*sin(clock*.52+side)
+         let Y=y*cos(a)+x*sin(a);return [side*scale*(x*cos(a)-y*sin(a)),side*scale*(Y*cos(b)+z*sin(b)),scale*(z*cos(b)-Y*sin(b))+25]}
        const drift=Math.sin(clock*.73+side)*1.2;
        const closed=[[105,-5,7],[90,-17,3],[73,-7,7],[62,-24,9],[42,-16,8],[49,1,4],[64,8,13],[81,1,10],[90,18,4],[105,16,1],[106,32,5],[90,36,8],[74,28,7],[63,44,5]];
        const open=[[.65,-8,8],[12,-27,2],[31,-21,6],[27,-5,12],[8,1,9],[.65,8,8],[19,27,2],[35,15,3],[44,2,8],[57,12,3],[51,25,4],[43,40,7],[55,47,9],[63,44,5]];
@@ -219,7 +268,22 @@
            let a=phase+v*(side<0?3.7:4.3)+.55*sin(clock*.71+v),b=v*2.2+clock*.47+phase
            path.push(add(q,mul([4.6*sin(a)+1.6*cos(2*a),5.2*cos(a)+3*sin(b),6*sin(b)+2*cos(a)],w*scale)))
          }
-         path.push(ps.at(-1));tube(path,r*scale,col)
+         path.push(ps.at(-1))
+         // Irregular coarse-grained lobes suggest excluded volume. They do
+         // not encode individual atoms, sequence positions or contacts.
+         for(let j=0;j<path.length-1;j++){
+           const A=path[j],B=path[j+1],n=Math.max(1,Math.ceil(Math.hypot(...sub(A,B))/(scale*2.4)))
+           for(let h=0;h<n;h++){
+             const u=h/n,v=j+u,Q=blend(A,B,u),a=2.39*v+phase+side,b=1.37*v+phase
+             const R=scale*r*(1.64+.23*sin(v*1.61)+.19*cos(4*v))
+             bead(Q,R,col)
+             for(let k=0;k<5;k++){
+               const theta=a+2.4*k,zz=.4*k-.8,rad=Math.sqrt(1-zz*zz)
+               const d=R*(.84+.29*sin(b+k*4.9))
+               bead(add(Q,[d*rad*cos(theta),d*rad*sin(theta),d*zz]),R*(.49+.18*cos(k*7+v*3)),col)
+             }
+           }
+         }
        }
        flex(pos,2.04,0,side+2)
        // Rotate each native domain before positioning it. Flip the display
@@ -230,6 +294,12 @@
          return tr(add(k?[121,-17,0]:[89,52,0],mul([X,-y*cos(b)+Z*sin(b),Z*cos(b)+y*sin(b)],1.23)))
        }
        function domain(k,pts){
+         if(atoms){
+           for(let [x,y,z,e] of atoms[k]){
+             bead(place(k,sub([x,y,z],folds[k].c)),[1.70,1.55,1.52,1.80][e]*scale*1.23,k+2)
+           }
+           return
+         }
          if(!ribbons)return tube(pts,scale,k+2)
          ribbon(folds[k].p,1,k,(q,r,c)=>bead(place(k,q),r*scale*1.23,c))
        }
@@ -244,18 +314,40 @@
        // Paired phosphate beads, two sugars and a larger off-axis adenine
        // glyph per repeat. The PAR tab spells out their linear connectivity.
        if(level>.004){
-         const path=u=>tr([38+u*67+10*sin(6*u),-35+16*sin(4*u+1)+1.8*sin(clock*1.35+u*8)-30*(1-level),13+7*cos(u*9+clock*.22)]);
+         // Follow the RGG side of the chain during the transient pulse.
+         const dock=ramp(t,.17,.34)
+         const path=u=>tr([56+u*52+3*sin(6*u),-38-6*sin(7*u)+2*sin(clock*1.35+u*8)-39*(1-dock),6+4*cos(u*9+clock*.22)]);
          for(let i=0;i<7;i++){
            let p=path(i/7),n=path((i+1)/7),q=add(p,[0,-side*7*scale,3]);
            tube([p,n],1.14*scale,4,level);
-           bead(p,2.32*scale,4,level);bead(blend(p,n,.78),2.15*scale,4,level);
+           bead(p,2.76*scale,4,level);bead(blend(p,n,.78),2.15*scale,4,level);
            for(let v of [.32,.51])bead(blend(p,n,v),1.78*scale,5,level);
-           tube([p,q],.96*scale,4,level);bead(q,2.9*scale,4,level)
+           tube([p,q],1.35*scale,4,level);bead(q,2.9*scale,4,level)
+           for(let k=0;k<6;k++){
+             let a=k*PI/3
+             bead(add(q,mul([2.3*cos(a),2*sin(a),sin(a)],scale)),1.6*scale,5,level)
+             bead(add(p,mul([2*cos(a),sin(a),2*sin(a)],scale)),1.32*scale,4,level)
+           }
          }
        }
      }
    }
-   shade(beads,S,w,h);
+   shade(beads,S,w,h,ctx,lens);if(!lens)suspension(ctx,project,t,cond,clock,true,preview);
+   if(!lens&&cond>.01){
+     // Broad off-axis scattering and a broken grazing highlight, no outline.
+     ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=cond
+     ctx.scale(1,.91)
+     for(let [x,y,r,c] of [[-54,-53,57,'#73dbff42'],[68,44,51,'#7067e447'],[-21,-79,25,'#8cffff29']]){
+       ctx.save();ctx.translate(x,y);glow(r,[[0,c],[1,'#00000000']]);ctx.restore()
+     }
+     for(let i=0;i<96;i++){
+       let u=i/95,a=3.52+1.04*u+.045*sin(clock*.6),r=95+3*sin(i*7+clock*.4)
+       ctx.save();ctx.translate(r*cos(a),r*sin(a))
+       ctx.globalAlpha=cond*sin(PI*u)*(.12+.09*sin(i*3))
+       glow(5+4*sin(i),[[0,'#b1faff'],[1,'#00000000']]);ctx.restore()
+     }
+     ctx.restore()
+   }
    ctx.globalAlpha=1;
    if(packed&&lens>=2){
      ctx.font='600 11px system-ui';ctx.textAlign='left'
