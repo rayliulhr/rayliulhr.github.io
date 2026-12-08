@@ -8,3 +8,16 @@
 .benchColumns figcaption{font-size:1rem;color:#cddce9;line-height:1.6;padding:16px 10px 8px}
 .hsHead .hsWays{flex-wrap:wrap}
 @media(max-width:800px){.benchColumns{grid-template-columns:1fr;gap:16px}}
+#barcode-story .benchColumns{gap:0 5%;grid-template-rows:auto auto}
+#barcode-story .benchColumns h3{font:600 .95rem/1.5 system-ui;letter-spacing:.07em;color:#96e6df;margin:12px 0}
+.benchColumns figure{margin:12px 0 22px}
+.benchBars{border-radius:15px;background:radial-gradient(ellipse at 24% 50%,#163f48,#0a1527 80%);padding:clamp(10px,2vw,25px);color:white}
+.benchRow{display:grid;grid-template-columns:1em 1fr 3em;align-items:center;gap:10px;padding:18px 0;font-variant-numeric:tabular-nums}
+.benchRow span{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.benchRow i{aspect-ratio:1;border-radius:22%;box-shadow:inset 0 1px 2px #fff6;background:#63778b}
+.benchRow i:first-child{background:linear-gradient(135deg,#edffff,#33ddc5);box-shadow:0 0 15px #54e8cc70}
+.benchColumns details{border-top:1px solid #fff4;color:#daebff}
+.benchColumns summary{cursor:pointer;padding:16px 0}
+.benchColumns details p{font-size:1rem;margin-top:14px}
+@media(max-width:800px){.benchColumns details{margin-top:24px}}
+@media(min-width:801px){.benchColumns>div:nth-child(3){grid-column:1}.benchColumns details{grid-area:2/2;align-self:start}.benchColumns figure{align-self:end;margin-bottom:24px}}
