@@ -239,15 +239,72 @@ if(atlas){
   if(!svg||!art)continue
   svg.setAttribute('viewBox','42 0 222 104');svg.classList.add('ink48');paint(svg,art);drawings.push(svg)
  }
- if(!drawings.length)return
- const play=svg=>{svg.classList.remove('play48');void svg.getBoundingClientRect();svg.classList.add('play48')}
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const labels=document.querySelector('script[src*="gallery32.js"]')?.dataset||{}
+ const inView=new Set()
+ function sync(svg){
+  svg.classList.toggle('play48',!document.hidden&&inView.has(svg))
+ }
  const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
-  for(const entry of entries)entry.target.classList.toggle('play48',entry.isIntersecting)
- },{threshold:.2}):null
+  for(const e of entries){
+   if(e.isIntersecting)inView.add(e.target);else inView.delete(e.target)
+   sync(e.target)
+  }
+ }):null
+ document.addEventListener('visibilitychange',()=>drawings.forEach(sync))
  for(const svg of drawings){
-  observer?.observe(svg)
   const surface=svg.parentElement
-  surface.addEventListener('pointerenter',()=>play(svg))
-  surface.addEventListener('focusin',()=>play(svg))
+  const loop=surface.matches('#profiles,#wizard,#surprise,#speaking-up,#mentoring,#day10,#career-chats .intro')
+  let strip
+  if(!surface.matches('a')){
+   strip=document.createElement('div');strip.className='ink49'
+   svg.before(strip);strip.append(svg)
+  }
+  if(loop){
+   strip.classList.add('loop49')
+   const button=document.createElement('button')
+   button.type='button'
+   function paintButton(){
+    const held=strip.classList.contains('hold49')
+    const label=held?(labels.start||'Resume motion'):(labels.stop||'Pause motion')
+    button.title=label;button.setAttribute('aria-label',label)
+    button.innerHTML='<span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="'+(held?'M4 2L14 8 4 14Z':'M4 2h3v12H4zM9 2h3v12H9z')+'"/></svg></span>'
+   }
+   button.onclick=()=>{strip.classList.toggle('hold49');paintButton()}
+   paintButton();strip.append(button)
+  }
+  const replay=()=>{
+   if(reduced.matches||strip?.classList.contains('hold49'))return
+   for(const a of svg.getAnimations({subtree:true}))if(a instanceof CSSAnimation)a.currentTime=0
+  }
+  if(observer)observer.observe(svg);else{inView.add(svg);sync(svg)}
+  surface.addEventListener('pointerenter',replay)
+  surface.addEventListener('focusin',e=>{if(!e.target.closest('.ink49'))replay()})
+  surface.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!e.target.closest('button,a,summary,input,label'))replay()},{passive:true})
+ }
+ // Only restart visible, already-running artwork. Leave every user's pause and selection intact.
+ for(const host of document.querySelectorAll('main .ill32,main .tile,main .vpCard,main .coin31,main .paper31,main .rtStage,main .lens38,main .repair16')){
+  const replay=()=>{
+   if(reduced.matches)return
+   for(const a of host.getAnimations({subtree:true})){
+    if(a instanceof CSSAnimation&&a.playState==='running'&&a.effect?.getTiming().iterations===Infinity)a.currentTime=0
+   }
+  }
+  host.addEventListener('pointerenter',replay)
+  host.addEventListener('focusin',replay)
+ }
+ for(const el of document.querySelectorAll('main #profiles a.row,main #papers a.row,main #projects a.row,main .letters a')){
+  el.classList.add('glint49')
+  let frame=0,x=0,y=0
+  el.addEventListener('pointermove',e=>{
+   if(reduced.matches||e.pointerType==='touch')return
+   x=e.clientX;y=e.clientY
+   if(!frame)frame=requestAnimationFrame(()=>{
+    frame=0
+    const r=el.getBoundingClientRect()
+    el.style.setProperty('--gx',(x-r.left)+'px')
+    el.style.setProperty('--gy',(y-r.top)+'px')
+   })
+  },{passive:true})
  }
 })()

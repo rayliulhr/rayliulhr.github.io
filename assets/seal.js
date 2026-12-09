@@ -26,6 +26,9 @@
   }
 
   stamp.addEventListener('click', press)
+  stamp.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse' && !reduced.matches && !stamp.classList.contains('pressing')) press()
+  })
   stone.addEventListener('animationend', () => stamp.classList.remove('pressing'))
   reduced.addEventListener('change', () => stamp.classList.remove('waiting', 'pressing'))
   if (!reduced.matches && 'IntersectionObserver' in window) {
