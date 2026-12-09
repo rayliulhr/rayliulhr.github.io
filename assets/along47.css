@@ -1,0 +1,23 @@
+
+.aw47{box-sizing:border-box;scroll-margin-top:110px;max-width:1040px;margin:clamp(36px,6vw,80px) auto;padding:clamp(18px,4vw,50px);border:1px solid #94aaa644;border-radius:28px;background:radial-gradient(ellipse at top right,#d4e8e4,transparent 62%),linear-gradient(125deg,#faf8f1,#eff3f1);color:#192f32;text-align:left}
+.aw47.single{max-width:780px;width:calc(100% - 36px)}
+.aw47 h2,.aw47 summary strong{display:block;font:500 clamp(26px,3.4vw,44px)/1.13 Georgia,serif;letter-spacing:-.025em;color:#162e31;margin:10px 0 18px}
+.aw47 p,.aw47 span{display:block;color:#33494a;font:400 17px/1.64 system-ui;letter-spacing:normal;max-width:65ch;margin:0 0 16px}
+.aw47 small{color:#29665e;letter-spacing:.12em;text-transform:uppercase;font:600 12px/1.5 system-ui}
+.aw47 .letters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.aw47 .letters a{display:block;position:relative;padding:24px 22px 38px;background:#ffffffb8;backdrop-filter:blur(15px);border:1px solid white;border-radius:7px 19px 7px 7px;box-shadow:0 5px 16px #284a470b;color:#173735;text-decoration:none;transition:.22s ease}
+.aw47 .letters a:after{content:"↗";position:absolute;bottom:13px;right:20px;color:#28655d}
+.aw47 .letters strong{display:block;font:500 25px/1.22 Georgia,serif;margin:12px 0}
+.aw47 .letters span{font-size:16px;margin:0}
+.aw47 svg{width:86px;height:48px;stroke:#32635f;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.aw47 .letters a:is(:hover,:focus-visible){transform:translateY(-3px);box-shadow:0 10px 24px #284a471a}
+.aw47 a:focus-visible,.aw47 summary:focus-visible{outline:3px solid #08756b;outline-offset:4px}
+.aw47 a,.aw47 summary{color:#185952;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.aw47 details{border:0;background:none;margin:0;padding:0}
+.aw47 details>summary{display:list-item;padding:8px 0;font:600 16px/1.6 system-ui}
+.aw47 details[open] div{animation:paper47 .42s ease-out;transform-origin:top}
+.aw47 img{display:block;width:43px;height:43px;object-fit:contain;margin:16px 0 0 auto;animation:ink47 .7s ease-out}
+@keyframes paper47{from{opacity:0;transform:perspective(900px) rotateX(-6deg)}}
+@keyframes ink47{0%,55%{opacity:0;transform:translateY(-9px)}}
+@media(max-width:650px){.aw47 .letters{grid-template-columns:1fr}.aw47 p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.aw47 *{animation:none!important;transition:none!important;transform:none!important}}
