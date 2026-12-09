@@ -713,8 +713,8 @@ main .ink49 button:focus-visible{outline:2px solid currentColor}
  main :is(.row,.letters a,.tile,.pill,.link,.open37,.ink49 button span){transition:background-color .22s,box-shadow .22s,border-color .22s,transform .22s}
  main :is(.row,.letters a,.link,.pill):is(:hover,:focus-visible)>svg:last-child{animation:nudge49 .65s ease}
  main .open37:is(:hover,:focus-visible) img{filter:saturate(1.08) contrast(1.025)}
- main .glint49:is(:hover,:focus-visible){background-image:radial-gradient(ellipse 210px 135px at var(--gx,50%) var(--gy,50%),#ffffffb5,#b2dfdc38 54%,transparent 100%);box-shadow:inset 0 1px 0 #ffffff85,0 5px 22px #203c4812;backdrop-filter:blur(12px) saturate(120%);-webkit-backdrop-filter:blur(12px) saturate(120%)}
- main .letters a.glint49:is(:hover,:focus-visible){background-image:radial-gradient(ellipse 220px 155px at var(--gx,50%) var(--gy,50%),#fff,#b1e0da66 58%,transparent)}
+ main .glint49:is(:hover:where(.mouse51),:focus-visible){background-image:radial-gradient(ellipse 210px 135px at var(--gx,50%) var(--gy,50%),#ffffffb5,#b2dfdc38 54%,transparent 100%);box-shadow:inset 0 1px 0 #ffffff85,0 5px 22px #203c4812;backdrop-filter:blur(12px) saturate(120%);-webkit-backdrop-filter:blur(12px) saturate(120%)}
+ main .letters a.glint49:is(:hover:where(.mouse51),:focus-visible){background-image:radial-gradient(ellipse 220px 155px at var(--gx,50%) var(--gy,50%),#fff,#b1e0da66 58%,transparent)}
  main :is(.filters button,.versions label,.pill):is(:hover,:focus-visible){box-shadow:0 4px 16px #26445723,inset 0 0 0 1px #76999f66}
 }
 @keyframes trace48{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
@@ -750,4 +750,47 @@ main .ink49 button:focus-visible{outline:2px solid currentColor}
   main .aw47.single .ink48 { width:min(370px,96%) }
   main .aw47.single>.ink49 { margin-top:1.6rem }
  }
+}
+
+/* Stacked layouts. Keep portraits readable and drawings close to their headings. */
+@media screen and (max-width:699px){
+ main .ink49 {justify-content:center;gap:6px;margin-bottom:12px}
+ main .ink49 .ink48,main .aw47.single .ink49 .ink48 {width:min(82%,272px);max-width:calc(100% - 50px)}
+ main .aw47.single>.ink49 {margin-bottom:10px}
+ main .ink49 button span {width:36px;height:36px}
+ main #training>figure {width:min(68%,246px);max-width:none;margin-inline:auto}
+ main .talkInset {gap:18px}
+ main .talkInset #bench .ink48 {width:min(64%,215px)}
+ main #list .row.ill32 .plate32 {width:clamp(76px,24vw,106px);border-radius:12px}
+ main #papers .row.ill32 .plate32 {aspect-ratio:2.22}
+ main #episode .clipGrid {margin-top:22px}
+ main #health.pair {gap:22px}
+ main .profiles>.ink49 {margin-bottom:2px}
+}
+@media screen and (hover:none),screen and (pointer:coarse){
+ main .ink49 {touch-action:manipulation}
+ main .glint49 {border-radius:12px}
+ main .glint49:active {box-shadow:inset 0 0 0 1px #528e9a55;background-color:#bfdfdf40}
+}
+@media (hover:none) and (prefers-reduced-motion:no-preference){
+ main .glint49.arrive51 {animation:pass51 1.35s ease-out}
+ @keyframes pass51 {
+  0%,100% {box-shadow:inset 0 0 0 1px transparent,inset 0 0 0 transparent}
+  38% {box-shadow:inset 0 0 0 1px #8fbabb45,inset 28px 8px 54px #a8ddda31;backdrop-filter:blur(9px) saturate(115%);-webkit-backdrop-filter:blur(9px) saturate(115%)}
+ }
+}
+@media (prefers-reduced-transparency:reduce),(forced-colors:active){main .glint49.arrive51{animation:none}}
+/* Keep type passing behind the fixed phone navigation from showing through. */
+@media screen and (max-width:699px){
+ body.scrolled .bar .glass {background:linear-gradient(155deg,#ffffff12,transparent 55%),#102336ed;-webkit-backdrop-filter:blur(20px) saturate(145%);backdrop-filter:blur(20px) saturate(145%)}
+}
+@media (prefers-reduced-transparency:reduce),(forced-colors:active){
+ body.scrolled .bar .glass {background:#112433;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+/* WebKit can retain the previous intrinsic width of the eight barcode squares after rotation. */
+@media screen and (max-width:699px){
+ main #barcode-story .benchColumns {grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+ main #barcode-story .benchColumns>* {min-width:0}
+ main #barcode-story .benchRow {grid-template-columns:1em minmax(0,1fr) 3em}
+ main #barcode-story .benchRow span {grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(3px,1vw,5px)}
 }

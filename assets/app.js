@@ -243,15 +243,39 @@ if(atlas){
  const labels=document.querySelector('script[src*="gallery32.js"]')?.dataset||{}
  const inView=new Set()
  function sync(svg){
+  if(svg.closest('.hold49'))return
   svg.classList.toggle('play48',!document.hidden&&inView.has(svg))
  }
  const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
   for(const e of entries){
-   if(e.isIntersecting)inView.add(e.target);else inView.delete(e.target)
+   if(e.intersectionRatio>=0.35)inView.add(e.target);else inView.delete(e.target)
    sync(e.target)
   }
- }):null
+ },{threshold:0.35}):null
  document.addEventListener('visibilitychange',()=>drawings.forEach(sync))
+ // Let the browser own scrolling, links, galleries and controls. A swipe
+ // cancels the pointer or moves it too far to count as a replay.
+ function onTap(el,play){
+  let start
+  el.addEventListener('pointerdown',e=>{
+   start=e.isPrimary&&e.pointerType==='touch'&&!e.target.closest('button,a,summary,input,label,select,video,[role="button"]')?e:null
+  },{passive:true})
+  el.addEventListener('pointercancel',()=>{start=null})
+  el.addEventListener('pointerup',e=>{
+   const down=start;start=null
+   if(down&&down.pointerId===e.pointerId&&Math.hypot(e.clientX-down.clientX,e.clientY-down.clientY)<12)play()
+  },{passive:true})
+ }
+ const touch=matchMedia('(hover:none), (pointer:coarse)')
+ const restarts=new WeakMap()
+ const arrivals='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  if(!touch.matches||reduced.matches)return
+  for(const e of entries){
+   if(!e.isIntersecting){e.target.classList.remove('arrive51');continue}
+   restarts.get(e.target)?.()
+   if(e.target.matches('.glint49'))e.target.classList.add('arrive51')
+  }
+ },{rootMargin:'-72px 0px -80px'}):null
  for(const svg of drawings){
   const surface=svg.parentElement
   const loop=surface.matches('#profiles,#wizard,#surprise,#speaking-up,#mentoring,#day10,#career-chats .intro')
@@ -270,7 +294,7 @@ if(atlas){
     button.title=label;button.setAttribute('aria-label',label)
     button.innerHTML='<span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="'+(held?'M4 2L14 8 4 14Z':'M4 2h3v12H4zM9 2h3v12H9z')+'"/></svg></span>'
    }
-   button.onclick=()=>{strip.classList.toggle('hold49');paintButton()}
+   button.onclick=()=>{strip.classList.toggle('hold49');sync(svg);paintButton()}
    paintButton();strip.append(button)
   }
   const replay=()=>{
@@ -278,9 +302,9 @@ if(atlas){
    for(const a of svg.getAnimations({subtree:true}))if(a instanceof CSSAnimation)a.currentTime=0
   }
   if(observer)observer.observe(svg);else{inView.add(svg);sync(svg)}
-  surface.addEventListener('pointerenter',replay)
+  surface.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')replay()})
   surface.addEventListener('focusin',e=>{if(!e.target.closest('.ink49'))replay()})
-  surface.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!e.target.closest('button,a,summary,input,label'))replay()},{passive:true})
+  if(strip)onTap(strip,replay)
  }
  // Only restart visible, already-running artwork. Leave every user's pause and selection intact.
  for(const host of document.querySelectorAll('main .ill32,main .tile,main .vpCard,main .coin31,main .paper31,main .rtStage,main .lens38,main .repair16')){
@@ -290,11 +314,14 @@ if(atlas){
     if(a instanceof CSSAnimation&&a.playState==='running'&&a.effect?.getTiming().iterations===Infinity)a.currentTime=0
    }
   }
-  host.addEventListener('pointerenter',replay)
+  host.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')replay()})
+  onTap(host,replay)
+  restarts.set(host,replay);arrivals?.observe(host)
   host.addEventListener('focusin',replay)
  }
  for(const el of document.querySelectorAll('main #profiles a.row,main #papers a.row,main #projects a.row,main .letters a')){
-  el.classList.add('glint49')
+  el.classList.add('glint49');arrivals?.observe(el)
+  el.addEventListener('pointerenter',e=>el.classList.toggle('mouse51',e.pointerType==='mouse'))
   let frame=0,x=0,y=0
   el.addEventListener('pointermove',e=>{
    if(reduced.matches||e.pointerType==='touch')return

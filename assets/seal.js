@@ -8,7 +8,6 @@
   let observer
 
   async function press() {
-    observer?.disconnect()
     clearTimeout(timer)
     stamp.classList.remove('pressing')
     try {
@@ -33,9 +32,14 @@
   reduced.addEventListener('change', () => stamp.classList.remove('waiting', 'pressing'))
   if (!reduced.matches && 'IntersectionObserver' in window) {
     stamp.classList.add('waiting')
+    let armed=true
     observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.intersectionRatio >= 0.65)) press()
-    }, { threshold: 0.65 })
+      if (reduced.matches) return
+      for (const entry of entries) {
+        if (entry.intersectionRatio >= 0.65 && armed) { armed=false; press() }
+        if (!entry.isIntersecting) armed=true
+      }
+    }, { threshold: [0, 0.65] })
     observer.observe(stamp)
   }
 })()
