@@ -35,6 +35,8 @@
   const videoType='video/mp4; codecs="avc1.4D401F"';
   let coarse=!!navigator.connection?.saveData || !document.createElement('video').canPlayType(videoType);
   let mode=selected(),deg=0,playing=false,raf=0,drag=null,start=0,failed=false;
+  // Keep the user's playback choice separate from temporary suspension.
+  let wanted=!reduced.matches&&!coarse,visible=false;
   const clamp=n=>Math.max(0,Math.min(360,n));
   function label(){
     button.setAttribute('aria-label',playing?pause:play);
@@ -44,16 +46,18 @@
   function display(value){
     const step=coarse?30:2.5;
     deg=clamp(Math.round(value/step)*step);
+    if(range.step===String(step)&&read.textContent===deg+'°')return;
     range.step=String(step);range.value=String(deg);
     read.textContent=deg+'°';range.setAttribute('aria-valuetext',read.textContent);
     range.style.setProperty('--turn',deg/3.6+'%');
   }
-  function stop(){
+  function suspend(){
     if(raf)cancelAnimationFrame(raf);
     raf=0;playing=false;
     Object.values(modes).forEach(x=>x.video?.pause());
     label();
   }
+  function stop(){wanted=false;suspend()}
   function reveal(node){
     for(const n of stage.querySelectorAll('.spinLayer'))n.classList.toggle('shown',n===node);
     stage.classList.toggle('rotating',!!node);
@@ -63,7 +67,7 @@
   }
   function simplified(){
     if(coarse||failed)return;
-    stop();coarse=true;display(deg);reveal(null);seek();
+    suspend();coarse=true;display(deg);reveal(null);seek();sync();
   }
   function sheet(){
     const key=mode,entry=modes[key] ||= {};
@@ -107,43 +111,53 @@
       if(deg===360){start=t;display(0);sheet()}
     }else{
       const v=film();
-      if(v.readyState>=2&&!v.seeking){display(v.currentTime*60);reveal(v)}
+      if(v.readyState>=2&&!v.seeking){display(v.currentTime*60);if(!v.classList.contains('shown'))reveal(v)}
     }
     raf=requestAnimationFrame(tick);
   }
-  button.onclick=()=>{
-    if(playing){stop();return}
+  function sync(){
+    if(!wanted||!visible||document.hidden||failed){if(playing)suspend();return}
+    if(playing)return;
     if(deg>=360)display(0);
     seek();playing=true;label();start=performance.now()-deg/.06;
-    if(!coarse)film().play().catch(e=>{if(playing&&e.name!=='AbortError')simplified()});
+    if(!coarse)film().play().catch(e=>{if(playing&&e.name!=='AbortError'){if(e.name==='NotAllowedError')stop();else simplified()}});
     raf=requestAnimationFrame(tick);
   };
+  button.onclick=()=>{wanted=!playing;sync()};
   range.oninput=()=>{stop();display(Number(range.value));seek()};
   plate.querySelector('fieldset').addEventListener('change',()=>{
-    stop();mode=selected();reveal(null);
+    suspend();mode=selected();reveal(null);
     if(deg>0&&deg<360)seek();
+    sync();
   });
   stage.classList.add('canTurn');
   stage.addEventListener('dragstart',e=>e.preventDefault());
   stage.onpointerdown=e=>{
     if(failed||!e.isPrimary||e.button!==0)return;
-    drag={x:e.clientX,base:deg,id:e.pointerId};
+    drag={x:e.clientX,y:e.clientY,base:deg,id:e.pointerId};
     stage.setPointerCapture(e.pointerId);
   };
   stage.onpointermove=e=>{
     if(!drag||drag.id!==e.pointerId)return;
     const dx=e.clientX-drag.x;
+    if(e.pointerType==='touch'&&!drag.moved){
+      const dy=Math.abs(e.clientY-drag.y);
+      if(Math.max(Math.abs(dx),dy)<8)return;
+      if(dy>=Math.abs(dx)){drag=null;return}
+    }
     if(Math.abs(dx)<3&&!drag.moved)return;
     if(!drag.moved){stop();drag.moved=true}
     const next=drag.base+dx*360/stage.clientWidth;
     display((next%360+360)%360);seek();
   };
   stage.onlostpointercapture=()=>{drag=null};
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-  window.addEventListener('pagehide',stop);
-  window.addEventListener('pageshow',()=>{if(mode!==selected()){mode=selected();reveal(null);if(deg)seek()}display(deg)});
+  document.addEventListener('visibilitychange',sync);
+  window.addEventListener('pagehide',suspend);
+  window.addEventListener('pageshow',()=>{if(mode!==selected()){mode=selected();reveal(null);if(deg)seek()}display(deg);sync()});
   reduced.addEventListener('change',stop);
-  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{if(!e.isIntersecting&&playing)stop()}).observe(plate);
-  display(0);label();
+  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
+    visible=entries[entries.length-1].isIntersecting;sync()
+  }).observe(stage);
+  else visible=true;
+  display(0);label();sync();
 })();
-

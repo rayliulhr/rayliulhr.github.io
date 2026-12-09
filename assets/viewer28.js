@@ -190,7 +190,7 @@
     play.dataset.running=String(playing);request();
   }
   function resize(){
-    const dpr=Math.min(devicePixelRatio||1,2.25);
+    const dpr=Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.75:2.25);
     canvas.width=Math.max(1,Math.round(canvas.clientWidth*dpr));canvas.height=Math.max(1,Math.round(canvas.clientHeight*dpr));request();
   }
   function rotate(dx,dy){
@@ -229,7 +229,13 @@
   });
   canvas.addEventListener('pointermove',e=>{
     if(!drag||!e.isPrimary)return;
-    rotate((drag[0]-e.clientX)*.011,(e.clientY-drag[1])*.011);drag=[e.clientX,e.clientY];
+    if(e.pointerType==='touch'&&!drag.horizontal){
+      const dx=Math.abs(e.clientX-drag[0]),dy=Math.abs(e.clientY-drag[1]);
+      if(Math.max(dx,dy)<8)return;
+      if(dy>=dx){drag=null;return}
+      drag.horizontal=true;
+    }
+    rotate((drag[0]-e.clientX)*.011,(e.clientY-drag[1])*.011);drag[0]=e.clientX;drag[1]=e.clientY;
   });
   canvas.addEventListener('lostpointercapture',()=>drag=null);
   canvas.addEventListener('keydown',e=>{

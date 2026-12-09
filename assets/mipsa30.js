@@ -24,6 +24,17 @@
       reading.textContent = button.dataset.reading;
     }
     for (const button of buttons) button.addEventListener('click', () => choose(button));
+    // Replay only the selected trace. Never change the example while it is being read.
+    if(window.IntersectionObserver){
+      const view=new IntersectionObserver(entries=>{
+        if(!entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.35))return;
+        const selected=scene.querySelectorAll('.isChosen');
+        selected.forEach(el=>el.classList.remove('isChosen'));
+        scene.getBoundingClientRect();
+        selected.forEach(el=>el.classList.add('isChosen'));
+      },{threshold:.35});
+      view.observe(scene);
+    }
     choose(buttons[1]);
     figure.querySelector('.mp30Key').hidden = true;
     for (const el of figure.querySelectorAll('.mp30Tags,.mp30Prompt,output,.mp30Compare')) el.hidden = false;

@@ -19,7 +19,7 @@
   show('1',false);
   options.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.report,true);});
   const observer=new IntersectionObserver(entries=>{
-    if(entries.some(e=>e.isIntersecting)){show(card.dataset.active,true);observer.disconnect();}
+    if(entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.25))show(card.dataset.active,true);
   },{threshold:.25});
   observer.observe(card);
 })();

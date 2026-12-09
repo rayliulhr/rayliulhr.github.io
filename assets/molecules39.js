@@ -115,7 +115,7 @@ async function install(img,k){
    for(let i=0;i<42;i++)line(seq(91,x=>[10+x*180,61+S(PI*x)*(28*S(8*x+i*.13+.6*S(t*.55+i)) +15*C(18*x-i*.11+t*.36)+6*S(31*x+t*.7+i))]),(i<21?I:A)+(i%10?'55':'ef'),i%10?.45:1.5)
   }
  }
- function tick(now){if(now-last>=42){t+=last?Math.min(.09,(now-last)/1000):0;last=now;draw()}id=requestAnimationFrame(tick)}
+ function tick(now){if(now-last>=32){t+=last?Math.min(.09,(now-last)/1000):0;last=now;draw()}id=requestAnimationFrame(tick)}
  function sync(){cancelAnimationFrame(id);last=0;if(visible&&!document.hidden&&!reduce.matches&&!root.classList.contains('still33'))id=requestAnimationFrame(tick)}
  cv.width=640;cv.height=390;draw();host.append(cv);host.classList.add('live39')
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(host)

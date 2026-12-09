@@ -229,7 +229,7 @@
     toolbar.append(layers,controls);
     frame.append(canvas);caption.append(toolbar,note);plate.classList.add('a29ready');
     function resize(){
-      const d=Math.min(devicePixelRatio||1,2.25);
+      const d=Math.min(devicePixelRatio||1,matchMedia('(pointer:coarse)').matches?1.75:2.25);
       canvas.width=Math.max(1,Math.round(canvas.clientWidth*d));
       canvas.height=Math.max(1,Math.round(canvas.clientHeight*d));request();
     }
@@ -251,7 +251,13 @@
     });
     canvas.addEventListener('pointermove',e=>{
       if(!drag||!e.isPrimary)return;
-      tilt((e.clientX-drag[0])*.011,(drag[1]-e.clientY)*.011);drag=[e.clientX,e.clientY];
+    if(e.pointerType==='touch'&&!drag.horizontal){
+      const dx=Math.abs(e.clientX-drag[0]),dy=Math.abs(e.clientY-drag[1]);
+      if(Math.max(dx,dy)<8)return;
+      if(dy>=dx){drag=null;return}
+      drag.horizontal=true;
+    }
+      tilt((e.clientX-drag[0])*.011,(drag[1]-e.clientY)*.011);drag[0]=e.clientX;drag[1]=e.clientY;
     });
     canvas.addEventListener('pointerup',e=>e.stopPropagation());
     canvas.addEventListener('lostpointercapture',()=>drag=null);

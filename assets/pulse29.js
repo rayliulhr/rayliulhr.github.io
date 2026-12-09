@@ -417,9 +417,15 @@
    draw();run(i<4&&!reduce.matches)
  });
  let drag=null;
- cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];run(false)};
+ cv.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
  cv.onlostpointercapture=()=>drag=null;
- cv.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.012;pitch+=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY];draw()};
+ cv.onpointermove=e=>{if(!drag||!e.isPrimary)return;if(e.pointerType==='touch'&&!drag.horizontal){
+      const dx=Math.abs(e.clientX-drag[0]),dy=Math.abs(e.clientY-drag[1]);
+      if(Math.max(dx,dy)<8)return;
+      if(dy>=dx){drag=null;return}
+      drag.horizontal=true;
+    }
+ if(running)run(false);yaw+=(e.clientX-drag[0])*.012;pitch+=(e.clientY-drag[1])*.012;drag[0]=e.clientX;drag[1]=e.clientY;draw()};
  cv.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();run(false);yaw+=e.key==='ArrowRight'?.18:e.key==='ArrowLeft'?-.18:0;pitch+=e.key==='ArrowDown'?.18:e.key==='ArrowUp'?-.18:0;draw()};
  $('.pLive').hidden=$('.pHint').hidden=false;$('.pStill').hidden=true;
  new ResizeObserver(()=>{let d=Math.min(2,960/Math.max(1,cv.clientWidth));cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);draw()}).observe(cv);
