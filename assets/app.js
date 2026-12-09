@@ -187,3 +187,67 @@ if(atlas){
  picker.hidden=false;
 }
 
+
+// Small illustrations accompany the essay they describe. The text works independently.
+;(() => {
+ const svgNS='http://www.w3.org/2000/svg'
+ const line=d=>'<path class="line48" pathLength="1" d="'+d+'"/>'
+ const fine=d=>'<path class="thin48" d="'+d+'"/>'
+ const dot=(x,y,r=3)=>'<circle class="hot48 blink48" cx="'+x+'" cy="'+y+'" r="'+r+'"/>'
+ const paper=d=>'<path class="paper48" d="'+d+'"/>'
+ const wash=d=>'<path class="wash48" d="'+d+'"/>'
+ const drift=s=>'<g class="drift48">'+s+'</g>'
+ const water=Array.from({length:5},(_,i)=>'<path class="wave48" d="M'+(6+i*7)+' '+(80+i*3)+' Q63 '+(59+i*4)+' 125 '+(79+i*3)+' T'+(293-i*6)+' '+(71+i*4)+'"/>').join('')
+ const bars=Array.from({length:15},(_,i)=>{
+   const h=[3,7,11,4,16,25,13,6,10,18,28,12,8,5,2][i]
+   return '<path class="beat48" style="--lag:'+i*.055+'s" d="M'+(157+i*6)+' '+(49-h)+'v'+2*h+'"/>'
+ }).join('')
+ const mic=paper('M103 37a14 14 0 0 1 28 0v18a14 14 0 0 1-28 0Z')+line('M96 49v6a21 21 0 0 0 42 0v-6M117 76v12m-14 0h28')+fine('M104 36h9m-9 6h9m-9 6h9m18-12h-8m8 6h-8m8 6h-8')+bars+dot(117,59,2)
+ const book=paper('M84 29q33-12 66 5 32-17 66-5v51q-37-11-66 4-29-15-66-4Z')+line('M150 34v50M79 35v51q33-10 71 2 36-12 71-2V35')+fine('M96 40q20-5 41 2M96 49q19-5 39 2M96 58q13-3 23-1M96 67h17M162 43q14-6 28-5M162 52q12-5 20-4')+drift(paper('M177 67l4-11 45-43 7 7-45 43Z')+fine('M181 56l7 7m30-42 7 7')+dot(177,67,1.6))
+ const plot=paper('M83 26h79v59H83zM91 18h79v59H91z')+line('M103 31v35h54M108 59q14-1 21-14t26-15M171 46h22m-6-6 6 6-6 6')+fine('M108 49h43m-43-10h43M211 39h25m-25 9h31m-31 9h16')+paper('M201 25h17l6 6h29v42h-52Z')+fine('M211 43h31m-31 8h24m-24 8h13')+dot(129,45)
+ const clock=paper('M146 52a32 32 0 1 1-64 0 32 32 0 0 1 64 0')+fine('M114 25v5m27 22h-5m-22 27v-5M87 52h5')+line('M114 33v19l16 8M157 54h97M176 46v16m50-16v16M176 37q25-28 50 0m-7-1 7 1-1-7')+dot(114,52,2)+dot(176,54)+dot(226,54)+fine('M199 16v6m0 5v6m0 5v6m0 5v6m0 5v6m0 5v6')
+ const bubbles=paper('M77 19h82v44h-46L95 78V63H77Z')+paper('M147 39h82v38h-14v13l-20-13h-48Z')+line('M91 33h51m-51 10h35m-35 10h18')+[167,186,205].map((x,i)=>'<g style="--lag:'+i*.25+'s">'+dot(x,58)+'</g>').join('')
+ const binding=line('M69 74h39l8-15h38l8 15h35M85 74v8m98-8v8')+paper('M105 28h55v10l-14 8v11h-27V46l-14-8Z')+fine('M111 33h43m-30 17h17m-17 4h17M205 26v45h63')+line('M211 65q11 0 16-17t18-17h8q4 14 13 21')+dot(133,61,2)+dot(253,31,2)
+ const whale=drift(paper('M57 62Q62 36 97 33c45-5 90 33 120 1-13-4-17-13-18-22 14 0 22 5 26 13 6-9 19-13 29-11-3 12-11 19-24 22-14 41-63 54-122 45Q64 77 57 62Z')+line('M58 62q22-14 48-8m23 9q19 28 44 23l-20-19')+fine('M63 65q21 10 49 9m-43-6q19 12 48 11M87 27q-3-16-15-14m16 14q4-19 20-18')+dot(104,49,1.7))
+ const code=paper('M80 16h143v70H80Z')+fine('M80 30h143M161 43h43m-43 9h25m-25 9h36m-36 9h15')+line('M111 44 97 56l14 11m22-23 14 12-14 11m-7-27-9 32')+dot(90,23,1.5)+dot(98,23,1.5)+dot(106,23,1.5)
+ const road=line('M61 74h63q22 15 44 0h94M125 66h43l-9-35h-25Z')+paper('M134 31h25V21a12.5 12.5 0 0 0-25 0Z')+fine('M134 44h26m-30 11h34M91 48h17m89 0h16')+dot(146,22,6)+'<path class="blink48" d="M119 12l6 4m-10 10h9m49-14-6 4m10 10h-9"/>'
+ const calendar=paper('M77 23h80v61H77Z')+line('M77 40h80M94 16v14m45-14v14M177 38h68m-68 14h45m-45 14h57')+fine('M88 50h58m-58 13h58m-58 12h58M103 44v33m14-33v33m14-33v33')+dot(124,57)+drift(paper('M205 61a15 15 0 1 1 30 0 15 15 0 1 1-30 0Z')+line('M230 72l15 15m-33-26 5 5 10-11'))
+ const compass=paper('M150 9a42 42 0 1 1 0 84 42 42 0 0 1 0-84Z')+fine('M150 14v9m0 56v9m-37-37h9m56 0h9M124 25l5 5m42 42 5 5m-52 0 5-5m42-42 5-5')+line('M164 24l-6 34-23 20 6-34Z M141 44l17 14')+dot(150,51)+fine('M62 53h29m115 0h31M76 49v8m145-8v8')
+ const scenes=[
+  ['#wizard','jade',whale],['#surprise','jade',road],['#speaking-up','jade',mic],['#profiles','iris',mic],['#bench','blue',binding],['#day10','blue',clock],
+  ['#clinical','iris',calendar],['#projects','blue',code],['#students','blue',compass],
+  ['#career-chats .intro','iris',bubbles],['#mentoring','jade',book],['#research-team','blue',plot]
+ ]
+ const drawings=[]
+ function paint(svg,art){
+  svg.innerHTML=wash('M67 71Q42 36 104 23T205 25Q275 56 208 80T67 71Z')+water+art
+ }
+ for(const [selector,ink,art] of scenes){
+  const el=document.querySelector(selector)
+  if(!el||el.querySelector('.ink48'))continue
+  const svg=document.createElementNS(svgNS,'svg')
+  svg.setAttribute('viewBox','0 0 300 104')
+  svg.setAttribute('aria-hidden','true')
+  svg.setAttribute('focusable','false')
+  svg.classList.add('ink48')
+  paint(svg,art)
+  if(!el.classList.contains('aw47'))el.classList.add('sk48');
+  el.dataset.ink=ink;el.prepend(svg);drawings.push(svg)
+ }
+ for(const a of document.querySelectorAll('#along-the-way .letters a')){
+  const svg=a.querySelector('svg'),art={'#mentoring':book,'#wizard':whale,'#surprise':road,'#speaking-up':mic}[a.hash]
+  if(!svg||!art)continue
+  svg.setAttribute('viewBox','42 0 222 104');svg.classList.add('ink48');paint(svg,art);drawings.push(svg)
+ }
+ if(!drawings.length)return
+ const play=svg=>{svg.classList.remove('play48');void svg.getBoundingClientRect();svg.classList.add('play48')}
+ const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  for(const entry of entries)entry.target.classList.toggle('play48',entry.isIntersecting)
+ },{threshold:.2}):null
+ for(const svg of drawings){
+  observer?.observe(svg)
+  const surface=svg.parentElement
+  surface.addEventListener('pointerenter',()=>play(svg))
+  surface.addEventListener('focusin',()=>play(svg))
+ }
+})()
