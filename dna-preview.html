@@ -15,7 +15,7 @@ frame.onload=()=>{
  @media(max-width:700px){.hsSky .hsMotion{top:auto!important;bottom:18px!important}.hsSky.film .hsSpace{opacity:1;width:65%;height:255px;inset-inline-end:-14%;inset-block-start:38px;mask-image:linear-gradient(90deg,transparent 3%,#000 56%)}
  .hsSky .hsSpace video{mask-image:linear-gradient(transparent,#000 19%,#000 55%,transparent 96%);opacity:1;filter:brightness(1.19)}}
  `;d.head.append(style);native.after(toggle);
- const reduced=matchMedia('(prefers-reduced-motion: reduce)'),films=[null,'dna-glass.mp4','dna-flow.mp4'].map(src=>{if(!src)return null;let v=d.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='none';v.hidden=true;v.src=src;box.append(v);return v});
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)'),films=[null,'dna-glass.mp4','dna-flow.mp4?v=2'].map(src=>{if(!src)return null;let v=d.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='none';v.hidden=true;v.src=src;box.append(v);return v});
  let mode=0,paused=reduced.matches,visible=true;
  function sync(){
  const stop=paused||!visible||document.hidden;
