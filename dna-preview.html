@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>DNA motion study | Hidden Stories at the Bench</title>
+<style>
+body{margin:0;background:#051418;color:white;height:100vh;height:100dvh;display:flex;flex-direction:column}nav{display:flex;justify-content:center;gap:5px;padding:9px;background:linear-gradient(110deg,#091519,#103134,#08161b)}button{font:600 14px system-ui;color:#e4ffff;background:#ffffff08;border:1px solid #ffffff30;border-radius:32px;padding:10px clamp(8px,2vw,24px);cursor:pointer}button[aria-pressed=true]{color:#032128;background:#8de7e3}iframe{width:100%;border:0;flex:1;min-height:0}
+</style><nav aria-label="DNA animation"><button>A · Particles</button><button>B · Glass</button><button>C · Fusion</button></nav><iframe title="Hidden Stories at the Bench" src="notes.html"></iframe>
+<script>
+const frame=document.querySelector('iframe'),tabs=[...document.querySelectorAll('button')];
+frame.onload=()=>{
+ const d=frame.contentDocument,sky=d?.querySelector('.hsSky');if(!sky)return;
+ const box=sky.querySelector('.hsSpace'),native=sky.querySelector('.hsMotion'),toggle=native.cloneNode(true),style=d.createElement('style');
+ style.textContent=`
+ .hsSky .hsSpace video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+ .hsSky.film .hsSpace{mix-blend-mode:screen}
+ .hsSky.film .hsSpace canvas{visibility:hidden}
+ .hsSky .hsMotion[hidden],.hsSpace video[hidden]{display:none!important}
+ @media(max-width:700px){.hsSky .hsMotion{top:auto!important;bottom:18px!important}.hsSky.film .hsSpace{opacity:1;width:65%;height:255px;inset-inline-end:-14%;inset-block-start:38px;mask-image:linear-gradient(90deg,transparent 3%,#000 56%)}
+ .hsSky .hsSpace video{mask-image:linear-gradient(transparent,#000 19%,#000 55%,transparent 96%);opacity:1;filter:brightness(1.19)}}
+ `;d.head.append(style);native.after(toggle);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)'),films=[null,'dna-glass.mp4','dna-flow.mp4'].map(src=>{if(!src)return null;let v=d.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='none';v.hidden=true;v.src=src;box.append(v);return v});
+ let mode=0,paused=reduced.matches,visible=true;
+ function sync(){
+ const stop=paused||!visible||document.hidden;
+ if((native.title===native.dataset.pause)!==(!mode&&!stop))native.click();
+ native.hidden=true;toggle.hidden=false;toggle.title=paused?'Play animation':'Pause animation';toggle.setAttribute('aria-label',toggle.title);toggle.querySelector('path').setAttribute('d',paused?'M6 4v16l14-8Z':'M6 5h4v14H6zm8 0h4v14h-4z');
+ sky.classList.toggle('film',!!mode);
+ films.forEach((v,i)=>{if(!v)return;v.hidden=i!==mode;if(i===mode&&v.preload==='none'){v.preload='auto';v.load()}if(i===mode&&!stop)v.play().catch(e=>{if(e.name==='NotAllowedError'&&mode===i){paused=true;sync()}});else v.pause()});
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
+ }
+ toggle.onclick=()=>{paused=!paused;sync()};tabs.forEach((b,i)=>b.onclick=()=>{mode=i;history.replaceState(null,'','#'+'abc'[i]);sync()});
+ reduced.onchange=()=>{paused=reduced.matches;sync()};document.onvisibilitychange=sync;
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(sky);
+ mode=({a:0,b:1,c:2})[location.hash.slice(1)]??2;sync();
+};
+</script></html>
