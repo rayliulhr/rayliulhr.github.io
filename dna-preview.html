@@ -28,6 +28,6 @@ frame.onload=()=>{
  toggle.onclick=()=>{paused=!paused;sync()};tabs.forEach((b,i)=>b.onclick=()=>{mode=i;history.replaceState(null,'','#'+'abc'[i]);sync()});
  reduced.onchange=()=>{paused=reduced.matches;sync()};document.onvisibilitychange=sync;
  new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(sky);
- mode=({a:0,b:1,c:2})[location.hash.slice(1)]??2;sync();
+ mode=({a:0,b:1,c:2})[location.hash.slice(1)]??0;sync();
 };
 </script></html>
