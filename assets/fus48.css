@@ -1,0 +1,61 @@
+/* Reuse the site's skPair narrative, segmented controls, and 6SNJ viewer. */
+.fs48{border-block:1px solid #c6d5dc;font-variant-numeric:tabular-nums}
+.fs48 [hidden]{display:none!important}
+.fs48>div{min-width:0}
+.fs48 .fsPicks:not([hidden]){grid-template-columns:repeat(4,minmax(0,1fr));margin:1.45rem 0 1rem}
+.fsLine,.fsLegend,.fsPresets,.fsMask{display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px;justify-content:space-between}
+.fsTrack{color:#087565;cursor:crosshair;touch-action:pan-y;margin-top:12px}
+.fsTrack+.fsTrack{color:#4858a5}
+.fsTrack svg{display:block;width:100%;height:clamp(42px,4.1vw,65px);overflow:hidden;margin-top:4px}
+.fsTrack path{fill:currentColor;fill-opacity:.15;stroke:currentColor;stroke-width:1.7;vector-effect:non-scaling-stroke}
+.fsTrack line{stroke:#102e42;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.fsTrack .fsLimit{stroke-dasharray:3 4;stroke-width:1;opacity:.68}
+.fsTrack bdi,.fsRead>bdi{font-size:1.23rem;font-weight:640;line-height:1.25}
+.fsAxis{font-size:.82rem;color:#4d6573}
+.fs48 input[type=range]{display:block;width:100%;height:35px;cursor:pointer;margin:0;accent-color:#125453}
+.fsRead{font-size:.96rem}
+.fsRead span bdi{font-weight:650;margin-inline-start:.4rem}
+.fs48 details{border-top:1px solid #c6d5dc;padding-top:13px;margin-top:20px;line-height:1.55}
+.fs48 details p{font-size:1rem;margin-top:.65rem}
+.fs48 summary{color:#065d77;font-weight:640;cursor:pointer}
+.fs48 .fvStage{overflow:hidden}
+.fsMarker{position:absolute;pointer-events:none;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;height:17px;width:17px;box-shadow:0 0 0 2px #081622cc,0 0 14px #fff9}
+.fsMarker::after{content:attr(data-pos);position:absolute;top:-16px;left:19px;padding:3px 7px;border-radius:9px;color:#092d36;background:#fff;font-size:.82rem;font-weight:650;box-shadow:0 2px 9px #08162255}
+.fsMarker.fsFlip::after{left:auto;right:19px}
+.fsMarker.fsDown::after{top:8px}
+.fsPanel{margin-top:18px;border-top:1px solid #e3f9ff38;padding-top:14px;font-size:.95rem}
+.fsLegend{justify-content:flex-start;gap:5px 22px;font-size:.89rem;margin-bottom:13px}
+.fsLegend span:before{content:"";display:inline-block;width:.68rem;height:.68rem;border-radius:50%;background:#66ead2;margin-inline-end:7px}
+.fsLegend span+span:before{background:#acacff}
+.fsLegend bdi{font-weight:700;margin-inline-start:.2em}
+.fsPanel>.fsLine bdi{font-weight:650;font-size:1.3rem;color:var(--fv-accent)}
+.fsPanel input[type=range],.fsMask input{accent-color:var(--fv-accent)}
+.fsMask{justify-content:flex-start;font-size:.88rem;gap:6px;cursor:pointer;min-height:36px;flex-wrap:nowrap}
+.fsMask input{width:17px;height:17px;margin:0;flex:none}
+.fsPresets{gap:5px}
+.fsPresets button{min-width:44px}
+.fsPresets button[aria-pressed=true]{background:#dbf4fa;color:#0c2535}
+@media(max-width:860px){.fs48 .fvStage{max-height:385px}.fs48 .fsPicks{margin-top:1rem}}
+@media print{.fs48 :is(.fsPicks,#fsPosition,.fsMarker){display:none!important}.fs48 .fsTrack{print-color-adjust:exact}}
+.fsMarker::after{white-space:nowrap;direction:ltr;overflow-wrap:normal}
+.fs48 .fsLegend strong{font-size:.88rem}
+.fs48 .fvSingle{margin-top:6px}
+.fs48 .fvModes{margin-top:9px}
+.fs48 .fv28 figcaption{margin-top:10px}
+.fs48 .fsPanel{margin-top:9px;padding-top:10px}
+.fs48 .fsLegend{margin-bottom:6px}
+.fs48 .fsPanel input[type=range]{height:30px}
+@media(min-width:861px){
+ .fs48{padding-block:clamp(36px,4vw,66px)}
+ .fs48 .fvStage{max-height:clamp(310px,41vh,440px)}
+ .fs48>div>p{margin-top:.8em}
+ .fs48>div>.skTag{margin:0 0 .8em}
+}
+@media(max-width:860px){
+ .fs48 .fvStage{max-height:345px}
+ .fs48>div>p{margin-top:.8em}
+ .fs48>div>.skTag{margin:0 0 .8em}
+}
+
+/* Skip the long animated trip through lazy-loading sections on a direct visit. */
+html:has(#fus-scores:target){scroll-behavior:auto}

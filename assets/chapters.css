@@ -14,6 +14,7 @@
 .spread header .eyebrow{color:#92e8db;letter-spacing:.12em}
 .spread h2{font-size:clamp(2.15rem,4.5vw,5rem);line-height:1.04;letter-spacing:-.045em;text-wrap:balance;margin:15px 0 26px;color:#faf9ff;overflow-wrap:anywhere}
 .spread h2:is(:lang(zh),:lang(ja),:lang(ko),:lang(ar),:lang(hi)){letter-spacing:0;line-height:1.22}
+@media screen and (min-width:901px){.spread h2:lang(zh){font-size:clamp(2.15rem,4.35vw,3.7rem)}}
 .spread .link{color:#a9ede3;line-height:1.4}
 .spread .link svg{flex:none}
 .spread .mechanism,.spread .mechanism.assemblyReady{padding:0;background:none;margin:0;min-width:0;box-shadow:none}

@@ -1,10 +1,15 @@
 /* Original drawing from PDB 6SNJ. Rotation changes the camera only. */
 (() => {
   'use strict';
-  const box = document.querySelector('.fv28');
-  if (!box) return;
-  const get = q => box.querySelector(q), canvas = get('canvas'), stage = get('.fvStage');
   const source = new URL('viewer28.json', document.currentScript.src);
+  document.querySelectorAll('.fv28').forEach(mount);
+  function mount(box) {
+  const section = box.closest('[data-scores]');
+  const scores = section && JSON.parse(section.dataset.scores);
+  const pin = box.querySelector('.fsMarker');
+  const cutoff = box.querySelector('#fsCut'), mask = box.querySelector('.fsMask input');
+  const position = section && section.querySelector('#fsPosition');
+  const get = q => box.querySelector(q), canvas = get('canvas'), stage = get('.fvStage');
   const selected = box.dataset.models.split(',').map(Number);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const add = (a,b) => a.map((v,i)=>v+b[i]), mul = (a,t) => a.map(v=>v*t);
@@ -54,19 +59,21 @@
       }
       const cap=clamp(Math.min(k,(a.length-1)*steps-k)/2);
       w*=.05+.95*Math.sqrt(cap);h*=.05+.95*Math.sqrt(cap);
-      const bin=unit(cross(tangent,frame)), start=vertices.length/9;
+      const bin=unit(cross(tangent,frame)), start=vertices.length/10;
       const c=ribbon?mix(col,[.48,.98,.9],.15*(1+Math.sin(x*.053))):col;
+      // Store the per-residue confidence once, allowing interactive cutoffs without rebuilding meshes.
+      const confidence=scores&&(ribbon||fine)?scores[Math.round(x)][1]:-1;
       for(let j=0;j<sides;j++){
         const angle=j*2*Math.PI/sides, u=Math.cos(angle),v=Math.sin(angle);
         const pt=add(p,add(mul(frame,w*u),mul(bin,h*v)));
         normal=unit(add(mul(frame,u/w),mul(bin,v/h)));
-        vertices.push(...pt,...normal,...c);
+        vertices.push(...pt,...normal,...c,confidence);
         if(k){
           const a1=start+j,a2=start+(j+1)%sides;
           indices.push(a1-sides,a2-sides,a1,a1,a2-sides,a2);
         }
       }
-      if(prev) stroke.push([prev,p,w,c]);
+      if(prev) stroke.push([prev,p,w,c,confidence]);
       prev=p;
     }
     return {vertices,indices,stroke};
@@ -80,17 +87,22 @@
     };
     shader(gl.VERTEX_SHADER,`
       attribute vec3 p,n,c;
+      attribute float confidence;
+      varying float score;
       uniform mat3 R;
       uniform vec2 zoom;
       varying vec3 N,C;
       varying float Z;
       void main(){
         vec3 v=R*(p-vec3(0.,-3.,12.));
-        N=R*n; C=c; Z=v.z;
+        N=R*n; C=c; Z=v.z; score=confidence;
         gl_Position=vec4(v.xy*zoom,-v.z/75.,1.);
       }`);
     shader(gl.FRAGMENT_SHADER,`
       precision mediump float;
+      varying float score;
+      uniform float cut;
+      uniform bool masked;
       varying vec3 N,C;
       varying float Z;
       void main(){
@@ -100,13 +112,19 @@
         float fill=max(0.,dot(n,normalize(vec3(.8,-.4,.28))));
         float spec=pow(max(0.,dot(n,normalize(l+vec3(0.,0.,1.)))),28.);
         float rim=pow(1.-abs(n.z),2.);
-        vec3 lit=C*(.28+.83*key+.30*fill)+vec3(.43*spec)+C*.19*rim;
+        vec3 tint=C;
+        if(score>=0.){
+          if(masked && score<cut) discard;
+          tint=score>=cut?vec3(.36,.92,.81):vec3(.63,.61,1.);
+        }
+        vec3 lit=tint*(.28+.83*key+.30*fill)+vec3(.43*spec)+tint*.19*rim;
         gl_FragColor=vec4(mix(vec3(.03,.09,.14),lit,.41+.59*smoothstep(-34.,13.,Z)),1.);
       }`);
     gl.linkProgram(program);
     if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
-    const loc=['p','n','c'].map(name=>gl.getAttribLocation(program,name));
+    const cutLoc=gl.getUniformLocation(program,'cut'), maskedLoc=gl.getUniformLocation(program,'masked');
+    const loc=['p','n','c','confidence'].map(name=>gl.getAttribLocation(program,name));
     loc.forEach(i=>gl.enableVertexAttribArray(i));
     const rot=gl.getUniformLocation(program,'R'), mag=gl.getUniformLocation(program,'zoom');
     function buffer(t,arr) {const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,arr,gl.STATIC_DRAW);return b;}
@@ -120,9 +138,13 @@
         gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
         gl.uniformMatrix3fv(rot,false,[0,1,2].flatMap(i=>axes.map(a=>a[i])));
         gl.uniform2f(mag,2*scale/canvas.width,2*scale/canvas.height);
+        if(scores){
+          gl.uniform1f(cutLoc,+cutoff.value);
+          gl.uniform1i(maskedLoc,mask.checked?1:0);
+        }
         for(const part of parts){
           gl.bindBuffer(gl.ARRAY_BUFFER,part.v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,part.i);
-          loc.forEach((l,i)=>gl.vertexAttribPointer(l,3,gl.FLOAT,false,36,i*12));
+          loc.forEach((l,i)=>gl.vertexAttribPointer(l,i===3?1:3,gl.FLOAT,false,40,i*12));
           gl.drawElements(gl.TRIANGLES,part.count,gl.UNSIGNED_SHORT,0);
         }
       }
@@ -135,7 +157,11 @@
       ctx.clearRect(0,0,canvas.width,canvas.height);ctx.save();
       ctx.translate(canvas.width/2,canvas.height/2);ctx.scale(s,-s);ctx.lineCap='round';
       const lines=[];
-      for(const part of parts)for(const [a,b,w,c] of part)lines.push([project(a),project(b),w,c]);
+      const limit=scores?+cutoff.value:0, hide=scores&&mask.checked;
+      for(const part of parts)for(const [a,b,w,c,value] of part){
+        if(hide&&value>=0&&value<limit)continue;
+        lines.push([project(a),project(b),w,value<0?c:value>=limit?[.36,.92,.81]:[.63,.61,1]]);
+      }
       lines.sort((a,b)=>a[0][2]-b[0][2]);
       for(const [a,b,w,c] of lines){
         ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);
@@ -149,8 +175,8 @@
     }};
   }
   let engine,data,parts=[],cache=new Map(),visible=false,playing=!reduce.matches,drag;
-  let yaw=-.83,pitch=-.45,roll=-.15,zoom=1,mode='all',frame=0,last=0,phase=0;
-  const solo=get('input'),play=get('.fvPlay'),rna=get('.fvRNA');
+  let yaw=-.83,pitch=-.45,roll=-.15,zoom=1,mode=scores?'one':'all',frame=0,last=0,phase=0;
+  const solo=get('.fvSingle input'),play=get('.fvPlay'),rna=get('.fvRNA');
   function build(){
     if(!engine)return;
     function mesh(key,points,style,color){
@@ -180,7 +206,17 @@
     const a=yaw+.30*Math.sin(phase),b=pitch+.085*(1-Math.cos(phase));
     const x=[Math.sin(a),0,Math.cos(a)],z=[-Math.cos(a)*Math.cos(b),Math.sin(b),Math.sin(a)*Math.cos(b)];
     const y=cross(z,x),xx=add(mul(x,Math.cos(roll)),mul(y,Math.sin(roll))),yy=cross(z,xx);
-    engine.draw(parts,[xx,yy,z],Math.min(canvas.width/69,canvas.height/61)*zoom);
+    const scale=Math.min(canvas.width/69,canvas.height/61)*zoom;
+    engine.draw(parts,[xx,yy,z],scale);
+    if(scores){
+      const i=+position.value-260;
+      const point=sub(spline(data.protein[mode==='all'?0:+solo.value-1],i),[0,-3,12]);
+      const u=.5+dot(xx,point)*scale/canvas.width,v=.5-dot(yy,point)*scale/canvas.height;
+      pin.hidden=(mask.checked&&scores[i][1]<+cutoff.value)||u<0||v<0||u>1||v>1;
+      pin.style.left=(100*u)+'%';pin.style.top=(100*v)+'%';
+      pin.dataset.pos=scores[i][0];
+      pin.classList.toggle('fsFlip',u>.72);pin.classList.toggle('fsDown',v<.12);
+    }
     if(playing)request();
   }
   function setPlay(on){
@@ -200,7 +236,7 @@
   function reset(){yaw=-.83;pitch=-.45;roll=-.15;phase=0;zoom=1;request();}
   function magnify(d){zoom=Math.max(.72,Math.min(2.2,zoom*d));request();}
   function fail(){
-    box.classList.remove('fvReady');engine=null;
+    box.classList.remove('fvReady');engine=null;if(pin)pin.hidden=true;
     box.querySelectorAll('.fvLive,.fvSubset,.fvSingle').forEach(el=>el.hidden=true);
   }
   async function start(){
@@ -219,6 +255,7 @@
   }
   box.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;build();}));
   solo.addEventListener('input',build);
+  if(section)section.addEventListener('fus-scores-change',request);
   play.addEventListener('click',()=>setPlay(!playing));
   get('.fvReset').addEventListener('click',reset);
   get('.fvIn').addEventListener('click',()=>magnify(1.16));get('.fvOut').addEventListener('click',()=>magnify(1/1.16));
@@ -252,4 +289,5 @@
     if(visible&&!started){started=true;start();}
     request();
   },{rootMargin:'100px'}).observe(box);
+  }
 })();
