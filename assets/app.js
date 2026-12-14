@@ -39,8 +39,8 @@ languages.addEventListener('toggle',()=>{if(languages.open)setMenu(false)});
 document.addEventListener('click',e=>{if(!languages.contains(e.target))languages.open=false});
 document.addEventListener('focusin',e=>{if(!languages.contains(e.target))languages.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&languages.open){languages.open=false;languages.querySelector('summary').focus()}});
-document.querySelectorAll('[data-step]').forEach(button=>button.addEventListener('click',()=>{
- document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+document.querySelectorAll('.stageControls [data-step]').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.stageControls [data-step]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
  document.querySelectorAll('.stage').forEach((panel,i)=>panel.hidden=i!==Number(button.dataset.step));
 }));
 const lab=document.querySelector('.lab');

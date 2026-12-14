@@ -26,6 +26,16 @@ figure.fv28{--fv-accent:#86e7db;isolation:isolate;box-sizing:border-box;max-widt
 .fv28 .fvSubset span:nth-child(2){color:#73f1c5}.fv28 .fvSubset span:last-child{color:#b8bfff}
 .fv28 figcaption{display:block;margin:14px 0 0;padding:0;font:inherit;font-size:.86rem;line-height:1.55;color:#c2d6df;text-align:start}
 .fv28 :is(input,button,a,canvas):focus-visible{outline:2px solid var(--fv-accent);outline-offset:2px}
-@media(max-width:410px){.fv28 .fvTools button{width:32px}.fv28 .fvModes button{font-size:.82rem}.fv28 .fvTools{gap:2px}}
+@media(max-width:860px),(pointer:coarse){
+ .fv28 .fvTop a{display:inline-flex;align-items:center;min-height:44px}
+ .fv28 button{min-width:44px;min-height:44px}
+ .fv28 .fvTools{min-width:0;max-width:100%;justify-content:center}
+ .fv28 .fvTools button{flex:none;width:44px;height:44px}
+ .fv28 .fvModes{flex-wrap:wrap}
+ .fv28 .fvModes button{flex-basis:4rem}
+ .fv28 input[type=range],.fs48 #fsPosition,.fv28 .fsMask{min-height:44px}
+ .fv28 .fsMask{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:410px){.fv28 .fvBar{justify-content:center}.fv28 .fvModes button{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){.fv28 button{transition:none}}
 @media print{figure.fv28{print-color-adjust:exact;break-inside:avoid}.fv28 .fvLive,.fv28 .fvSingle,.fv28 .fvSubset{display:none!important}.fv28.fvReady :is(.fvStatic,.fvPoster){display:block!important}}

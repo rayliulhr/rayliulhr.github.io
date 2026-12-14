@@ -34,7 +34,7 @@
   }
   picks.addEventListener('click',e=>{
     if(!e.target.dataset.res)return;
-    pos.value=e.target.dataset.res; mask.checked=false; cut.value=70; update();
+    pos.value=e.target.dataset.res; update();
   });
   get('.fsPresets').addEventListener('click',e=>{
     if(!e.target.dataset.cut)return;

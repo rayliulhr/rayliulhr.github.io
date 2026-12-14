@@ -41,7 +41,18 @@
       document.getElementById(b.getAttribute('aria-controls')).hidden = tab!==b;
     }
   }
-  for (const tab of tabs) tab.addEventListener('click',()=>choose(tab));
+  const fragment = tab => '#'+tab.getAttribute('aria-controls');
+  for (const tab of tabs) tab.addEventListener('click',()=>{
+    choose(tab);
+    const hash=fragment(tab);
+    // Keep the controls in place and avoid a history entry for every toggle.
+    if(location.hash!==hash){
+      try { history.replaceState(history.state,'',hash); }
+      catch { /* A restricted preview may not allow history changes. */ }
+    }
+    // replaceState doesn't fire the hashchange handled by app.js.
+    document.querySelectorAll('.choices a').forEach(a=>a.hash=hash);
+  });
   for (const b of all('[data-step]')) b.addEventListener('click',()=>display(+range.value + +b.dataset.step));
   for (const b of all('[data-t]')) b.addEventListener('click',()=>compare(+b.dataset.t));
   diagram.addEventListener('click',e=>{
@@ -51,11 +62,20 @@
     if(index>=0)display(index);
   });
   range.addEventListener('input',()=>display(+range.value));
+  function followHash(initial) {
+    const hash=location.hash;
+    const tab=tabs.find(b=>fragment(b)===hash);
+    if(initial||tab||hash==='#prediction-context')choose(tab||tabs[0]);
+    if(!tab&&hash!=='#prediction-context')return;
+    // A previously hidden panel cannot be reached by native anchor scrolling.
+    if(tab&&!initial)root.scrollIntoView({block:'start',behavior:'instant'});
+    settle(hash);
+  }
   // A lazy viewer directly above may expand after the initial anchor jump.
   // Re-align only while landing here, and yield as soon as the reader moves.
-  function settle() {
+  function settle(hash) {
     const viewer=document.querySelector('#fus-scores .fv28');
-    if(location.hash!=='#prediction-context'||!viewer||viewer.classList.contains('fvReady'))return;
+    if(!viewer||viewer.classList.contains('fvReady'))return;
     const events=['wheel','touchstart','pointerdown','keydown','hashchange'];
     const stop=()=>{
       observer.disconnect();
@@ -64,7 +84,7 @@
     const observer=new MutationObserver(()=>{
       if(!viewer.classList.contains('fvReady'))return;
       const top=root.getBoundingClientRect().top;
-      if(location.hash==='#prediction-context' && top>125 && top<innerHeight){
+      if(location.hash===hash && top>125 && top<innerHeight){
         root.scrollIntoView({block:'start',behavior:'instant'});
       }
       stop();
@@ -73,8 +93,8 @@
     events.forEach(e=>window.addEventListener(e,stop,{passive:true}));
     setTimeout(stop,4000);
   }
-  window.addEventListener('hashchange',settle);
-  settle();
-  display(10);compare(70);choose(tabs[0]);
+  display(10);compare(70);
   for(const el of all('.skButtons,input,button[data-step]'))el.hidden=false;
+  followHash(true);
+  window.addEventListener('hashchange',()=>followHash(false));
 })();
