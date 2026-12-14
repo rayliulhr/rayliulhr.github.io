@@ -125,16 +125,22 @@
     pause.classList.toggle('paused',!play);
     if(scene&&visible&&play&&!drag&&!document.hidden)raf=requestAnimationFrame(tick);
   }
+  function load(){
+    if(loading||scene)return;
+    loading=fetch('projects/pafa/trace.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()})
+      .then(prepare).catch(()=>{loading=null;root.classList.remove('paReady')});
+  }
   const observe=new IntersectionObserver(entries=>{
     visible=entries[entries.length-1].isIntersecting;
-    if(!visible)drag=null;
-    if(visible&&!loading&&!scene){
-      loading=fetch('projects/pafa/trace.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()})
-        .then(prepare).catch(()=>{loading=null;root.classList.remove('paReady')});
-    }
+    if(visible)load();
+    else drag=null;
     sync();
   });
   observe.observe(canvas);
+  // On a deep link, load even if the text above the model fills the viewport.
+  function arrive(){if(location.hash==='#pafa')load()}
+  arrive();
+  window.addEventListener('hashchange',arrive);
   new ResizeObserver(resize).observe(canvas);
   document.addEventListener('visibilitychange',sync);
   reduce.addEventListener('change',()=>{play=!reduce.matches;sync()});
@@ -147,6 +153,12 @@
   });
   canvas.addEventListener('pointermove',e=>{
     if(drag?.id!==e.pointerId)return;
+    if(e.pointerType==='touch'&&!drag.horizontal){
+      const dx=Math.abs(e.clientX-drag.x),dy=Math.abs(e.clientY-drag.y);
+      if(Math.max(dx,dy)<8)return;
+      if(dy>=dx){endDrag(e);return;}
+      drag.horizontal=true;
+    }
     angle=drag.a+(e.clientX-drag.x)*5/canvas.clientWidth;
     tilt=drag.t-(e.clientY-drag.y)*4/canvas.clientWidth;paint();
   });
