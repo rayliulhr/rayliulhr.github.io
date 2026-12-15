@@ -48,6 +48,22 @@
     if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error('shader');
     return s;
   }
+  const title=fig.querySelector('figcaption strong'), rotate=controls.querySelector('#fold28Rotate');
+  const tilt=slider.cloneNode(false), angle=controls.querySelector('output'), elevation=angle.cloneNode(false);
+  tilt.min=-180;tilt.max=180;
+  reset.before(tilt,elevation);
+  // Both axes can be set with taps or keys, even without a drag gesture.
+  for(const [input,axis,symbol] of [[slider,'Y','↔'],[tilt,'X','↕']]){
+    const mark=document.createElement('span');
+    mark.textContent=symbol;mark.setAttribute('aria-hidden','true');input.before(mark);
+    input.removeAttribute('aria-labelledby');
+    input.setAttribute('aria-label',rotate.textContent+' ('+axis+' '+symbol+')');
+  }
+  // Reserve the final control area while the model is loading. Leave the
+  // poster and caption alone if WebGL or the local coordinate file fails.
+  controls.style.visibility='hidden';
+  controls.hidden=false;
+  function fallback(){fig.classList.remove('live');controls.hidden=true}
   function start(data){
     const program=gl.createProgram();
     gl.attachShader(program,shader(gl.VERTEX_SHADER,`
@@ -87,6 +103,19 @@
     gl.enable(gl.DEPTH_TEST);
     const uniform=gl.getUniformLocation(program,'angle'),frame=gl.getUniformLocation(program,'frame');
     let yaw=0,pitch=0,drag=null;
+    title.id='fold28Name';
+    canvas.removeAttribute('aria-hidden');
+    canvas.tabIndex=0;canvas.setAttribute('role','img');
+    canvas.setAttribute('aria-labelledby',title.id);
+    canvas.setAttribute('aria-describedby',rotate.id);
+    canvas.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight ArrowUp ArrowDown Home');
+    function readout(input,output,value){
+      const degrees=Math.round(value);
+      input.value=degrees;input.setAttribute('aria-valuetext',degrees+'°');
+      if(output.textContent!==degrees+'°')output.textContent=degrees+'°';
+    }
+    const wrap=a=>((a%360)+360)%360;
+    const signed=a=>a>=-180&&a<=180?a:wrap(a+180)-180;
     function draw(){
       const a=yaw*Math.PI/180,b=pitch*Math.PI/180;
       const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
@@ -98,24 +127,46 @@
       gl.uniform3f(frame,(left+right)/2,(top+bottom)/2,Math.max((right-left)*13/32,(top-bottom)/2)+3.5);
       gl.uniform2f(uniform,a,b);
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,vertices.length/9);
-      slider.value=Math.round(yaw);controls.querySelector('output').textContent=Math.round(yaw)+'°';
+      readout(slider,angle,yaw);readout(tilt,elevation,pitch);
     }
+    function home(){yaw=pitch=0;draw()}
     slider.addEventListener('input',()=>{yaw=Number(slider.value);draw()});
-    reset.addEventListener('click',()=>{yaw=pitch=0;draw()});
+    tilt.addEventListener('input',()=>{pitch=Number(tilt.value);draw()});
+    reset.addEventListener('click',home);
+    canvas.addEventListener('keydown',e=>{
+      if(e.altKey||e.ctrlKey||e.metaKey)return;
+      switch(e.key){
+        case 'ArrowLeft':yaw=wrap(yaw-12);break;
+        case 'ArrowRight':yaw=wrap(yaw+12);break;
+        case 'ArrowUp':pitch=signed(pitch-12);break;
+        case 'ArrowDown':pitch=signed(pitch+12);break;
+        case 'Home':yaw=pitch=0;break;
+        default:return;
+      }
+      e.preventDefault();draw();
+    });
     canvas.addEventListener('pointerdown',e=>{
-      if(!e.isPrimary||e.button!==0)return;
-      canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch];
+      if(!e.isPrimary||e.button!==0||drag)return;
+      canvas.setPointerCapture(e.pointerId);
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch};
     });
-    canvas.addEventListener('lostpointercapture',()=>{drag=null});
+    function endDrag(e){if(drag?.id===e.pointerId)drag=null}
+    for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,endDrag);
     canvas.addEventListener('pointermove',e=>{
-      if(!drag||!canvas.hasPointerCapture(e.pointerId))return;
-      yaw=((drag[2]+(e.clientX-drag[0])*.56)%360+360)%360;
-      pitch=drag[3]+(e.clientY-drag[1])*.56;draw();
+      if(drag?.id!==e.pointerId||!canvas.hasPointerCapture(e.pointerId))return;
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if(e.pointerType==='touch'&&!drag.horizontal){
+        if(Math.max(Math.abs(dx),Math.abs(dy))<8)return;
+        if(Math.abs(dy)>=Math.abs(dx)){endDrag(e);return}
+        drag.horizontal=true;
+      }
+      yaw=wrap(drag.yaw+dx*.56);
+      pitch=signed(drag.pitch+dy*.56);draw();
     });
-    canvas.addEventListener('webglcontextlost',()=>{fig.classList.remove('live');controls.hidden=true});
-    draw();fig.classList.add('live');controls.hidden=false;
+    canvas.addEventListener('webglcontextlost',fallback);
+    draw();fig.classList.add('live');controls.style.removeProperty('visibility');
   }
-  const load=()=>fetch('assets/fold28.json').then(r=>r.json()).then(start).catch(()=>{/* the matching still stays visible */});
+  const load=()=>fetch('assets/fold28.json').then(r=>r.json()).then(start).catch(fallback);
   if(window.IntersectionObserver){
     const observer=new IntersectionObserver(([e])=>{if(e.isIntersecting){observer.disconnect();load()}},{rootMargin:'300px'});
     observer.observe(fig);

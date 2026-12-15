@@ -235,7 +235,19 @@
   }
   function reset(){yaw=-.83;pitch=-.45;roll=-.15;phase=0;zoom=1;request();}
   function magnify(d){zoom=Math.max(.72,Math.min(2.2,zoom*d));request();}
+  // Reserve space using the actual translated controls. A failed fetch
+  // returns to the compact static figure. No geometry is guessed.
+  const reserve=box.querySelectorAll('.fvLive:not(canvas)'+(scores?',.fvSingle':''));
+  function pending(on){
+    reserve.forEach(el=>{
+      if(on)el.hidden=false;
+      el.style.visibility=on?'hidden':'';
+    });
+    get('.fvStatic').hidden=on;
+  }
+  pending(true);
   function fail(){
+    pending(false);
     box.classList.remove('fvReady');engine=null;if(pin)pin.hidden=true;
     box.querySelectorAll('.fvLive,.fvSubset,.fvSingle').forEach(el=>el.hidden=true);
   }
@@ -248,7 +260,7 @@
       const gl=canvas.getContext('webgl',{alpha:true,antialias:true,depth:true,preserveDrawingBuffer:true});
       engine=gl?webgl(gl):cpu(canvas.getContext('2d'));
       canvas.addEventListener('webglcontextlost',fail);
-      build();box.classList.add('fvReady');
+      build();pending(false);box.classList.add('fvReady');
       box.querySelectorAll('.fvLive').forEach(el=>el.hidden=false);
       resize();new ResizeObserver(resize).observe(stage);setPlay(playing);
     }catch(_){fail();}
@@ -282,12 +294,22 @@
     e.preventDefault();
   });
   reduce.addEventListener('change',e=>{if(e.matches)setPlay(false);});
-  document.addEventListener('visibilitychange',request);
-  let started=false;
+  // Warm the data near the card. Its controls may remain visible well after
+  // the stage leaves the screen, so only the stage can keep drawing frames.
+  const preload=new IntersectionObserver(entries=>{
+    if(entries.some(e=>e.isIntersecting)){preload.disconnect();start();}
+  },{rootMargin:'100px'});
+  preload.observe(box);
+  function sync(){
+    last=0;
+    if(!visible||document.hidden){
+      cancelAnimationFrame(frame);frame=0;
+    }else request();
+  }
+  document.addEventListener('visibilitychange',sync);
   new IntersectionObserver(entries=>{
-    visible=entries[0].isIntersecting;
-    if(visible&&!started){started=true;start();}
-    request();
-  },{rootMargin:'100px'}).observe(box);
+    visible=entries[entries.length-1].isIntersecting;
+    sync();
+  }).observe(stage);
   }
 })();

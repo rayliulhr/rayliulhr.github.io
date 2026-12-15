@@ -1,13 +1,14 @@
 .optical .fold28{margin-top:1.75rem;border-radius:22px;overflow:hidden;color:#effaf9;background:radial-gradient(ellipse at 50% 36%,#183d4b,#061620 70%);box-shadow:0 12px 32px #102b3917}
 .fold28 :is(canvas,img){display:block;width:100%;height:auto;aspect-ratio:16/13}
-.fold28 canvas{display:none;touch-action:pan-y;cursor:grab}
+.fold28 canvas{display:none;touch-action:pan-y pinch-zoom;cursor:grab}
 .fold28 canvas:active{cursor:grabbing}
+.fold28 canvas:focus-visible{outline:2px solid #86e7db;outline-offset:-5px}
 .fold28.live canvas{display:block}
 .fold28.live img{display:none}
-.optical .fold28Controls:not([hidden]){display:flex;align-items:center;gap:12px;padding:0 6% 12px}
-.optical .fold28Controls input{position:static;clip-path:none;min-width:0;width:auto;flex:1;height:42px;margin:0;accent-color:#73d8cc;cursor:pointer}
-.fold28Controls button{border:1px solid #c8e9ed66;border-radius:50%;background:#d7ffff12;width:44px;height:44px;display:grid;place-items:center}
-.fold28Controls output{min-width:4ch;font-variant-numeric:tabular-nums}
+.optical .fold28Controls:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr) 5ch 44px;align-items:center;gap:3px 9px;padding:0 6% 12px}
+.optical .fold28Controls input{position:static;clip-path:none;min-width:0;width:100%;height:44px;margin:0;accent-color:#73d8cc;cursor:pointer}
+.fold28Controls button{grid-column:4;grid-row:2/4;border:1px solid #c8e9ed66;border-radius:50%;background:#d7ffff12;width:44px;height:44px;display:grid;place-items:center}
+.fold28Controls output{text-align:end;font-variant-numeric:tabular-nums}
 .optical .fold28 figcaption{padding:18px 6% 24px;border-top:1px solid #efffff20;background:#c7ffff08;color:#e5f5f5;line-height:1.55;font-size:1rem;text-align:start}
 .fold28 figcaption a{display:block;color:#8fe5e6;font-size:.92rem;margin-top:.55em;text-decoration:underline;text-underline-offset:.2em}
 .fold28 figcaption strong{display:block;font-size:1.15rem;margin-bottom:.4em}
@@ -17,5 +18,5 @@
 .optical>.fold28{margin-top:0}
 @media print{.fold28.live canvas,.optical .fold28Controls:not([hidden]){display:none}.fold28.live img{display:block}.fold28 figcaption,.fold28 figcaption a{color:black!important}}
 
-.optical .fold28Controls:not([hidden]){flex-wrap:wrap;row-gap:3px}
-#fold28Rotate{flex:0 0 100%;font-size:.96rem;color:#bce4e6}
+.fold28Controls span[aria-hidden]{color:#bce4e6;text-align:center;font-size:1.18rem}
+#fold28Rotate{grid-column:1/-1;font-size:.96rem;color:#bce4e6}
