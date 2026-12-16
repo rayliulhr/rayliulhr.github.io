@@ -7,7 +7,18 @@
 #visitors .lead{max-width:64ch}
 #visitors .history37{grid-template-columns:repeat(3,minmax(0,1fr))}
 #visitors .history37 img{aspect-ratio:4/3}
-.match32 .open37{display:inline-flex;background:#12366a;border-radius:13px;padding:12px 19px;margin-bottom:16px}
-.match32 .open37 img{width:120px;height:74px;object-fit:contain;border-radius:0}
+/* The tournament supplies a white mark. Preserve its alpha and use China Open blue. */
+.match32 .open37{display:block;position:relative;width:120px;max-width:100%;margin-bottom:18px;background:transparent}
+.match32 .open37:focus-visible{outline:3px solid #004483;outline-offset:6px}
+.match32 .open37 img{display:block;width:100%;height:auto;object-fit:contain;border-radius:0}
+.match32 a.open37 img{filter:brightness(.24)}
+@supports (mask-image:url("china-open.png")) or (-webkit-mask-image:url("china-open.png")){
+ .match32 .open37 img{opacity:0}
+ .match32 .open37::before{content:"";position:absolute;inset:0;background:#004483;pointer-events:none;
+  -webkit-mask:url("china-open.png") center/contain no-repeat;
+  mask:url("china-open.png") center/contain no-repeat;
+  forced-color-adjust:none;print-color-adjust:exact}
+ .match32 .open37:is(:hover,:focus-visible)::before{background:#00326b}
+}
 @media(prefers-reduced-motion:no-preference){.history37 img{transition:transform .55s ease}.history37 .albumMount:is(:hover,:focus-within) img{transform:scale(1.035)}}
 @media(max-width:700px){.history37,#visitors .history37{grid-template-columns:1fr}.history37 img{aspect-ratio:auto}.history37 figcaption{margin:9px 1px}}

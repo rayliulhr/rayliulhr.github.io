@@ -1,4 +1,4 @@
-body img.org32.igem41{height:54px;background:#102e3b;padding:7px 13px}
+body img.org32.igem41{height:64px;width:94px}
 body img.org32.medicine41{height:65px}
 .tiles .tile.research.hasLoop>img{opacity:0}
 .tiles .tile.research .fusLoop{position:absolute;grid-area:2/1;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;mask-image:linear-gradient(transparent,#000 10%);z-index:-1}
