@@ -1,0 +1,10 @@
+query,rule,models_kept,example_1,example_2,example_3
+A,cutoff,0,0,0,0
+A,20,20,1,1,0
+A,50,50,1,1,1
+B,cutoff,52,1,1,1
+B,20,20,0,1,1
+B,50,50,1,1,1
+C,cutoff,55,0,0,0
+C,20,20,0,0,0
+C,50,50,0,0,0
