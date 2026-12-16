@@ -35,6 +35,7 @@ I proposed the comparison and the alternative starting structures. AI coding ass
 
 ## Related questions
 
+- [Human lipid pockets](../pocket-volume-audit/) · How often does a size check still pass after the lipid volumes are shuffled?
 - [Disorder Coverage Audit](https://github.com/rayliulhr/disorder-coverage-audit/tree/main/comparison) · What changes if a model sees more sequence around the same residue?
 - [FUS Structure Atlas](https://github.com/rayliulhr/fus-structure-atlas) · How many experimentally observed positions would a confidence filter remove?
 - [Ensemble Sketch](https://github.com/rayliulhr/ensemble-sketch) · Does choosing three structures exaggerate the difference between two conditions?

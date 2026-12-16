@@ -1,0 +1,5 @@
+row gap, leave-one-protein-out, pp: 0.763691 to 1.941169
+protein gap, leave-one-protein-out, pp: 10.322182 to 13.588099
+5 singleton proteins contribute 8.882423 pp (69.24% of the gap)
+Four most frequent proteins: 339 rows
+Equal donor proteins per assay, pp: row -1.122454, protein 7.976414
