@@ -1,0 +1,3 @@
+subset,rows,observed,expected,q025,q975,fraction_at_least_observed,all_volumes_pass
+all,756,700,690.2210,682,698,0.011522,308
+novel,479,423,425.9757,421,431,0.917356,134

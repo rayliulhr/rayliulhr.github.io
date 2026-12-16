@@ -10,6 +10,14 @@ In 756 published records from 35 human proteins, **700 records passed (92.6%)**.
 | Each of 35 proteins | 91.51% | 78.68% | +12.83 |
 | Each of 479 records labeled novel in the paper | 88.31% | 88.93% | −0.62 |
 
+## Is a 1.29 point gap unusual?
+
+Yes, within this particular table and shuffle. The [exact distribution](distribution.csv) of passing counts has a central 95% range of **682 to 698**. The observed 700 is above it. But 308 rows would pass with **every** volume from their own screen. A shift in the overall count can coexist with little information about a particular partner.
+
+For the 479 records the original authors labeled novel, the observed 423 falls inside the corresponding **421 to 431** range. That result leaves small differences unresolved. The cutoff came from the known rows, and we held it fixed throughout. The tail fractions describe the possible rearrangements of these selected records. They do not establish independent statistical significance.
+
+[The calculation](distribution.py) sorts pockets by how many volumes they accept. The acceptable sets are nested. Counting ways to assign distinct volumes to a chosen set of passing rows, then correcting for permutations counted more than once, gives the full distribution for each screen. Combining the two gives the total. [Tests](test_distribution.py) check every nested pattern of up to five rows against direct enumeration.
+
 ## Why does counting by protein matter?
 
 Four proteins account for 339 rows. Five proteins appear just once each. When every protein gets one vote, those five account for **8.88 of the 12.83 percentage points** with the original pool of volumes held fixed.
@@ -39,6 +47,8 @@ Use Python 3.10 or newer in a fresh environment. The [original workbook](https:/
     python -m unittest -v
     python compare.py source.xlsx > check.csv
     python sensitivity.py source.xlsx > coverage.csv 2> influence-check.txt
+    python distribution.py source.xlsx > exact.csv
+    diff distribution.csv exact.csv
     diff results.csv check.csv
     diff sensitivity.csv coverage.csv
     diff influence.txt influence-check.txt
