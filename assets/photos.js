@@ -3,7 +3,7 @@
 (() => {
   if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
   const names = /\/(talk29-(?:questions|room|guests)\.jpg|migeon\.webp|forum-(?:wide|dialogue)\.webp|hopstart-team\.webp|lectern\.jpg|faseb-award\.jpg|pitch\.jpg|tsinghua-graduation\.jpg|discovery-panel\.jpg|igem-(?:team|ceremony)\.webp|health-panel\.jpg)$/;
-  const originals = [...document.querySelectorAll('main img')].filter(im => names.test(im.src) || im.closest('.history37'));
+  const originals = [...document.querySelectorAll('main img')].filter(im => names.test(im.src) || im.closest('.history37') || im.hasAttribute('data-icfp'));
   if (!originals.length || !originals.some(im => !im.closest('a,button'))) return;
   const items=[];
   const register=(src,alt,caption)=>{
@@ -61,6 +61,7 @@
   box.append(head,stage,foot);
   document.body.append(box);
   const captionFor = im => {
+    if(im.hasAttribute('data-icfp'))return im.alt+' · '+im.closest('#icfp').querySelector('.icfpSource bdi').textContent;
     if(im.closest('.honorHome'))return im.closest('.honorHome').querySelector('h3').textContent;
     if(im.closest('.prizes'))return im.alt+'  '+im.closest('figure').querySelector('figcaption').textContent;
     return im.alt;
