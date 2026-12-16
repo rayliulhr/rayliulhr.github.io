@@ -1,0 +1,6 @@
+/* A short reveal replaces the portfolio's continuous tilt on this one sheet. */
+#award-gallery .prize31:has(#faseb-award){animation:none}
+#faseb-award{width:min(98%,clamp(267px,49vw,506px));transform:none;transition:none}
+#faseb-award::after{display:none}
+#faseb-award svg{display:block;width:100%;height:auto;direction:ltr;letter-spacing:normal}
+@media(max-width:480px){#faseb-award{width:min(99%,80vw,352px)}}

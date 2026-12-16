@@ -3,7 +3,10 @@
 (() => {
   if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
   const names = /\/(talk29-(?:questions|room|guests)\.jpg|migeon\.webp|forum-(?:wide|dialogue)\.webp|hopstart-team\.webp|lectern\.jpg|faseb-award\.jpg|pitch\.jpg|tsinghua-graduation\.jpg|discovery-panel\.jpg|igem-(?:team|ceremony)\.webp|health-panel\.jpg)$/;
-  const originals = [...document.querySelectorAll('main img')].filter(im => names.test(im.src) || im.closest('.history37') || im.hasAttribute('data-icfp'));
+  const originals = [...document.querySelectorAll('main img')].filter(im => names.test(im.src) || im.closest('.history37') || im.hasAttribute('data-icfp') || im.hasAttribute('data-portfolio'));
+  setup(originals, false);
+  setup([...document.querySelectorAll('main img[data-deck]')], true);
+  function setup(originals, isDeck){
   if (!originals.length || !originals.some(im => !im.closest('a,button'))) return;
   const items=[];
   const register=(src,alt,caption)=>{
@@ -12,7 +15,7 @@
     return found>=0?found:items.push({src:url,alt,caption})-1;
   };
   // Keep each photograph once, including alternate views selected later.
-  document.addEventListener('album:register',e=>register(...e.detail));
+  if(!isDeck)document.addEventListener('album:register',e=>register(...e.detail));
   const lang = document.documentElement.lang.toLowerCase();
   const labels = {
     en:['View photo','Previous photo','Next photo','Close','Photos'],
@@ -49,7 +52,17 @@
     foot=create('div','albumFoot'), caption=create('div','albumCaption'), count=create('bdi','albumCount'),
     quit=control('albumClose',close,'M6 6l12 12M6 18L18 6'),
     back=control('albumStep',prev,'M14.5 5l-7 7 7 7'), forward=control('albumStep',next,'M9.5 5l7 7-7 7');
-  box.setAttribute('aria-label',title);
+  if (isDeck) {
+    box.classList.add('deckZoom56');
+    stage.addEventListener('click',e=>{
+      if(e.target!==photo)return;
+      if(stage.classList.toggle('wide56')){
+        stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2;
+        stage.scrollTop=(stage.scrollHeight-stage.clientHeight)/2;
+      }
+    });
+  }
+  box.setAttribute('aria-label',isDeck?'BrightCheck':title);
   quit.autofocus=true;
   count.dir='ltr';
   caption.dir='auto';
@@ -61,6 +74,7 @@
   box.append(head,stage,foot);
   document.body.append(box);
   const captionFor = im => {
+    if(isDeck)return document.querySelectorAll('#brightcheck .blurb56 p')[originals.indexOf(im)].textContent;
     if(im.hasAttribute('data-icfp'))return im.alt+' · '+im.closest('#icfp').querySelector('.icfpSource bdi').textContent;
     if(im.closest('.honorHome'))return im.closest('.honorHome').querySelector('h3').textContent;
     if(im.closest('.prizes'))return im.alt+'  '+im.closest('figure').querySelector('figcaption').textContent;
@@ -91,6 +105,7 @@
     try{await full.decode()}catch{} // A failed asset still exposes its alternative text.
     if(id!==ticket || closing || !box.open)return;
     stage.removeAttribute('aria-busy');
+    if (isDeck)stage.classList.remove('wide56');
     const prior=photo;
     photo=full;
     stage.replaceChildren(photo);
@@ -136,7 +151,7 @@
   if(items.length>1){
     stage.classList.add('swipeAlbum');
     stage.addEventListener('pointerdown',e=>{
-      swipe=e.isPrimary && e.button===0 ? {id:e.pointerId,x:e.clientX,y:e.clientY} : null;
+      swipe=!stage.classList.contains('wide56') && e.isPrimary && e.button===0 ? {id:e.pointerId,x:e.clientX,y:e.clientY} : null;
     });
     stage.addEventListener('pointercancel',()=>{swipe=null});
     box.addEventListener('pointerup',e=>{
@@ -169,4 +184,5 @@
     };
     mount.append(button);
   });
+  }
 })();
