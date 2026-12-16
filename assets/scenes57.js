@@ -79,7 +79,8 @@
    const fill=toggle.checked;
    gap.textContent=fill?'0':'–';
    peptide.classList.toggle('imputed57',fill);
-   readout.textContent=fill?'60':'80';
+   const values=all(peptide,'.runs57 b').map(b=>Number(b.textContent)).filter(Number.isFinite);
+   readout.textContent=String(values.reduce((a,b)=>a+b,0)/values.length);
    answers.forEach((el,i)=>el.hidden=i!==Number(fill));
    if(!reduce.matches && readout.animate)readout.animate([{opacity:.25,transform:'translateY(-4px)'},{opacity:1,transform:'none'}],{duration:270});
  }
@@ -96,7 +97,7 @@
    el.addEventListener('keydown',e=>{
      if(!['ArrowUp','ArrowDown'].includes(e.key))return;
      e.preventDefault();
-     const k=(i+(e.key==='ArrowUp'?2:1))%3;choices[k].focus();highlight(k);
+     const k=(i+(e.key==='ArrowUp'?2:1))%3;choices[k].focus();choices[k].click();
    })
  });
  highlight(0);root.classList.add('ready57');
@@ -120,7 +121,7 @@
 // incoming fragment, once the layout settles and only before the reader moves.
 (()=>{
  const hash=location.hash;
- if(!['#screen','#interactome','#rna','#peptide','#halloween','#wizard'].includes(hash))return;
+ if(!['#screen','#interactome','#rna','#peptide','#halloween','#wizard','#training','#brightcheck','#glasgow','#pitch'].includes(hash))return;
  const target=document.getElementById(hash.slice(1));
  if(!target||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;
  const inputs=['wheel','pointerdown','touchstart','keydown','hashchange'];
