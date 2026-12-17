@@ -9,7 +9,7 @@ main a.org61 {
   line-height:0;
 }
 main a.org61 img.org32 { margin:0 }
-main a.org61.mark-beijing img { width:84px; height:64px }
+main img.org32.org-beijing { width:84px; height:64px }
 main a.org61.mark-glasgow58 { width:157px; overflow:hidden }
 main a.org61.mark-medicine { width:184px; overflow:hidden }
 main a.org61:is(.mark-jhu,.mark-cal)::before {
