@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hongrui Liu | When does a right angle help?</title>
+<style>
+:root{font:100%/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI","PingFang SC",Arial,sans-serif;color:#142238;background:#f7f8fa}
+*{box-sizing:border-box}body,h1,h2,p,figure{margin:0}.wrap{width:min(1160px,88%);margin:auto}header{background:#121419;color:#fff}header .wrap,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header .wrap{height:56px}header a{color:white;text-decoration:none;font-size:.9rem}header a:first-child{font-size:1.08rem;font-weight:600}main{background:radial-gradient(ellipse at 80% 45%,#b7e3eb99,transparent 56%),linear-gradient(125deg,#f8fbfd,#e7f1ff 80%,#f5f6fc)}
+main>.wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:5%;padding-block:clamp(52px,6.4vw,98px)}
+.k{font-size:1rem;font-weight:620;color:#006884;margin:0 0 14px}h1{font-size:clamp(2.4rem,4vw,3.75rem);letter-spacing:-.04em;line-height:1.06;font-weight:665;text-wrap:balance}p{font-size:1.06rem;line-height:1.62;margin-top:16px}article p{max-width:42ch}b{font-weight:630}.controls{margin-top:24px;display:grid;gap:10px}.control{display:grid;grid-template-columns:108px minmax(76px,1fr) 52px;gap:8px;align-items:center;font-size:.94rem}.control output{text-align:right;font-variant-numeric:tabular-nums}input{accent-color:#006884;width:100%}button,select{font:inherit;border:1px solid #94acbc;border-radius:10px;background:#ffffffbc;color:#142238;cursor:pointer;padding:7px 12px}.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button[aria-pressed=true]{background:#006884;color:white;border-color:#006884}
+figure{background:#ffffffef;box-shadow:0 16px 44px #355d7e16;border-radius:24px;padding:clamp(14px,2.1vw,30px);border:1px solid white}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}h2{font-size:clamp(1.1rem,1.6vw,1.4rem);letter-spacing:-.02em;font-weight:620}svg{display:block;width:100%;margin:12px 0 0}.n{font-size:clamp(1.55rem,3.5vw,2.7rem);line-height:1.2;letter-spacing:-.04em;font-weight:655;color:#006884}.n span{font-size:1rem;color:#58697b;font-weight:400;letter-spacing:0}.track{height:6px;overflow:hidden;background:#dde7ed;border-radius:8px;margin-top:10px}.track i{display:block;height:100%;background:#007ba0;border-radius:8px}.small{font-size:.9rem;line-height:1.5;color:#475d70;margin-top:10px}.status{display:block;min-height:1.6em;color:#075e66;font-weight:600}.bad{color:#ab3f1c}.key{padding-top:16px;margin-top:18px;border-top:1px solid #d4e2ec}.small a,footer a{color:#0066c5}footer{padding:38px 0 52px}footer p{max-width:78ch;font-size:1rem}footer .row{justify-content:flex-start;gap:22px;margin-top:16px;flex-wrap:wrap}footer a{font-size:.95rem}
+@media(max-width:830px){main>.wrap{display:flex;flex-direction:column;gap:26px;padding-block:36px}.wrap{width:min(600px,90%)}figure,article{width:100%}article p{max-width:none}.control{grid-template-columns:92px 1fr 52px}.n span{font-size:.88rem}.small{font-size:.87rem}h1{font-size:2.45rem}.quick{gap:6px}button{padding:6px 9px}.status{font-size:.91rem}}
+</style></head>
+<body><header><div class="wrap"><a href="../../index.html">Hongrui Liu</a><a href="../../code.html#orientation-control">Code &amp; Tools</a></div></header>
+<main><div class="wrap">
+<article><div class="k">A geometric control</div>
+<h1>When does a right angle help?</h1>
+<p>Place an ellipse at each corner of a repeating square and one at its center. Turn the center ellipse by 90°. Does that make it easier to fit?</p>
+<p>Try a spacing of <b>3.50</b>, then <b>3.60</b>. A change of less than 3% reverses the result. The ellipses keep exactly the same shape.</p>
+<div class="quick"><button data-p="350">3.50</button><button data-p="360">3.60</button><button data-p="430">4.30</button></div>
+<div class="controls">
+<label class="control">Spacing<input type="range" min="270" max="580" step="5" value="360" id="pitch"><output id="pv"></output></label>
+<label class="control">Shape<select id="shape"><option value="1">Circle</option><option value="1.25">1.25 to 1</option><option value="1.5" selected>1.5 to 1</option><option value="1.75">1.75 to 1</option><option value="2">2 to 1</option></select><output id="sv"></output></label>
+</div></article>
+<figure>
+<div class="compare">
+<section><h2>Parallel</h2><div id="a"></div><span class="status" id="sa"></span><div class="n" id="na"></div><div class="track"><i id="ba"></i></div></section>
+<section><h2>Right angle</h2><div id="b"></div><span class="status" id="sb"></span><div class="n" id="nb"></div><div class="track"><i id="bb"></i></div></section>
+</div>
+<p class="small" id="total" aria-live="polite"></p>
+<div class="key"><label class="control">View angle<input type="range" min="0" max="179.5" step=".5" id="angle" value="45"><output id="av"></output></label>
+<p class="small">Rotate all five shapes together. The label describes this view. Each count covers the full sweep.</p></div>
+</figure></div></main>
+<footer class="wrap"><h2>What the comparison measures</h2>
+<p>Each ellipse has a short radius of one unit. Spacing is the side length of the square. For each arrangement, the calculation tests 360 starting angles in half-degree steps. Touching is allowed. A fit requires every neighboring pair to avoid overlap, including neighbors across a cell boundary.</p>
+<p>This synthetic example isolates a geometric effect. Counting available orientations alone cannot tell us which arrangement a physical system will adopt.</p>
+<div class="row"><a href="https://github.com/rayliulhr/rayliulhr.github.io/tree/main/projects/orientation-control/README.md" target="_blank" rel="noopener noreferrer">Read the derivation</a><a href="https://github.com/rayliulhr/rayliulhr.github.io/tree/main/projects/orientation-control/geometry.py" target="_blank" rel="noopener noreferrer">Python source</a><a href="https://github.com/rayliulhr/rayliulhr.github.io/tree/main/projects/orientation-control/examples.csv" target="_blank" rel="noopener noreferrer">315 comparisons</a><a href="https://github.com/rayliulhr/rayliulhr.github.io/tree/main/projects/orientation-control/test_geometry.py" target="_blank" rel="noopener noreferrer">Tests</a></div></footer>
+<script>
+const el=id=>document.getElementById(id),rad=d=>d*Math.PI/180;
+function contact(r,t,cross){
+ const x=Math.abs(Math.cos(rad(t))),y=Math.abs(Math.sin(rad(t)));
+ if(!cross)return 2/Math.hypot(x/r,y);
+ let lo=0,hi=Math.PI/2,u,v;
+ for(let i=0;i<45;i++){
+  let mid=(lo+hi)/2,c=Math.cos(mid),s=Math.sin(mid),h=Math.hypot(r*c,s),k=Math.hypot(c,r*s);
+  u=c*(r*r/h+1/k);v=s*(1/h+r*r/k);
+  if(v*x<u*y)lo=mid;else hi=mid;
+ }
+ return Math.hypot(u,v);
+}
+function limit(r,t,b){return Math.max(contact(r,t,false),contact(r,t+90,false),Math.SQRT2*contact(r,t+45,b),Math.SQRT2*contact(r,t+135,b))}
+const bins={};
+function counts(r,p){if(!bins[r])bins[r]=[false,true].map(b=>Array.from({length:360},(_,i)=>limit(r,i/2,b)));
+ return bins[r].map(v=>v.filter(x=>x<=p+1e-10).length)}
+function show(){
+ let r=+el("shape").value,p=+el("pitch").value/100,t=+el("angle").value,vals=counts(r,p);
+ el("pv").textContent=p.toFixed(2);el("sv").textContent=r.toFixed(2);el("av").textContent=t+"°";
+ document.querySelectorAll("button").forEach(e=>e.setAttribute("aria-pressed",+e.dataset.p===p*100&&r===1.5));
+ ["a","b"].forEach((id,i)=>{
+ let a=24*p/2,ok=limit(r,t,!!i)<=p+1e-10,U='<svg viewBox="-121 -121 242 242" role="img" aria-label="Square cell with five ellipses"><rect x="'+(-a)+'" y="'+(-a)+'" width="'+(2*a)+'" height="'+(2*a)+'" fill="#f2f8ff" stroke="#718ca4" stroke-dasharray="3 3"/>';
+ for(let [x,y] of [[a,a],[a,-a],[-a,-a],[-a,a],[0,0]]){
+ let mid=x===0,color=mid?(ok?"#008787":"#d7532d"):"#3564ad";
+ U+='<g transform="translate('+x+' '+y+') rotate('+(t+(mid?90*i:0))+')"><ellipse rx="'+(r*24)+'" ry="24" fill="'+color+'" fill-opacity=".25" stroke="'+color+'" stroke-width="1.7"/>'+(r>1?'<path d="M-'+(r*16)+' 0H'+(r*16)+'" stroke="'+color+'" stroke-width="1.6"/>':'')+'</g>';
+ }
+ el(id).innerHTML=U+'</svg>';el('s'+id).textContent=ok?'Fits':'Overlap';el('s'+id).className='status'+(ok?'':' bad');
+ el('n'+id).innerHTML=vals[i]+'<span> / 360</span>';el('b'+id).style.width=100*vals[i]/360+"%";
+ });
+ el('total').textContent=vals[0]===vals[1]?'Both arrangements fit equally often.':(vals[0]>vals[1]?'Parallel ellipses fit at ':'The right-angle pair fits at ')+Math.abs(vals[1]-vals[0])+' more starting angles.';
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{el("pitch").value=b.dataset.p;el("shape").value=1.5;show()});
+document.querySelectorAll('select,input').forEach(e=>e.oninput=show);show()
+</script></body></html>
