@@ -108,4 +108,4 @@
 #pca57 .ex57{display:grid;font-size:1rem;line-height:1.45}
 #pca57 .ex57 span{grid-area:1/1}
 @media(prefers-reduced-motion:no-preference){#pca57 circle{transition:fill .33s}}
-#wizard,#halloween,#screen,#interactome,#peptide,#rna{scroll-margin-top:22px}
+#wizard,#halloween,#interactome,#peptide,#rna{scroll-margin-top:22px}

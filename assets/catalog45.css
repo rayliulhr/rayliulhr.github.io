@@ -16,7 +16,6 @@
 #tags45:checked~.marks45 span{left:calc(30% + var(--j)*20%)}
 #tags45:checked~.marks45 .copy45{opacity:0}
 .bc45 figure figcaption{color:#e1edf9;text-align:center;font-size:1rem;line-height:1.5}
-.mp30Copy .bcLink45{display:block;margin-top:14px}
 @media(max-width:800px){.bc45{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.marks45 span{transition:none}}
 

@@ -121,7 +121,7 @@
 // incoming fragment, once the layout settles and only before the reader moves.
 (()=>{
  const hash=location.hash;
- if(!['#screen','#interactome','#rna','#peptide','#halloween','#wizard','#training','#brightcheck','#glasgow','#pitch'].includes(hash))return;
+ if(!['#interactome','#rna','#peptide','#halloween','#wizard','#training','#brightcheck','#glasgow','#pitch'].includes(hash))return;
  const target=document.getElementById(hash.slice(1));
  if(!target||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;
  const inputs=['wheel','pointerdown','touchstart','keydown','hashchange'];
