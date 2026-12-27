@@ -1,0 +1,37 @@
+name: Year by Year 2026
+on:
+  push:
+    paths: ['.github/workflows/annual-2026.yml']
+  schedule:
+    - cron: '30,49 14 31 12 *'
+permissions:
+  contents: write
+  pages: write
+concurrency: annual-2026
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify the reviewed pages and release on December 31
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          release=b39ede2a3758f8da243f3a81bef844987726dea2
+          git fetch --depth=2 --no-tags origin "$release"
+          test "$(git rev-parse "$release^{tree}")" = 9d4af7bddb4053502bd90cd7254b8b03d93ae1d1
+          if ! test -f 2026-zh.html; then
+            git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com cherry-pick "$release"
+            test -f 2026.html && test -f 2026-zh.html
+            if [[ "$GITHUB_EVENT_NAME" != schedule || $(date -u +%F) != 2026-12-31 ]]; then exit 0; fi
+            git push origin HEAD:main
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == schedule && $(date -u +%F) == 2026-12-31 ]]; then
+            if ! curl -fsS https://hongruiliu.org/2026-zh.html | grep '这一年，我有幸' >/dev/null; then
+              gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+            fi
+          fi
