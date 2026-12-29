@@ -52,3 +52,17 @@ main .panorama35 .albumOpen{z-index:1;padding:22px;border-radius:0}
  .panorama35>.wrap{background:var(--night);box-shadow:0 0 0 100vmax var(--night);clip-path:inset(0 -100vmax)}
  main .aboutTop.panorama35 figure:has(img) img{object-position:40% 0}
 }
+
+/* Personal questions, paired with work and conversations */
+.panorama35 .questions65{margin-block:22px 25px;display:grid;grid-template-columns:auto 1fr auto;column-gap:1.15em;font-size:clamp(.95rem,1.08vw,1.08rem);line-height:1.4}
+.panorama35 .questions65 a{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:baseline;border-top:1px solid #b7e8e435;padding-block:.72em;color:#edf6f7}
+.panorama35 .questions65 a:last-child{border-bottom:1px solid #b7e8e435}
+.panorama35 .questions65 strong,.panorama35 .questions65 svg{color:#a9e1db;font-weight:600}
+.panorama35 .questions65 svg{align-self:center}
+.panorama35 .questions65 a:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:.23em}
+[dir=rtl] .questions65 svg{transform:scaleX(-1)}
+@media(max-width:1150px){
+.panorama35 .questions65 a{grid-template-columns:1fr auto;gap:.18em .7em}
+.panorama35 .questions65 svg{grid-area:1/2/3/3}
+.panorama35 .questions65 span{grid-column:1}
+}
