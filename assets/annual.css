@@ -1,0 +1,34 @@
+.annualCover{background:linear-gradient(114deg,#11121a,#1d3444);color:white}
+.annualCover .wrap{display:grid;grid-template-columns:44fr 56fr;align-items:center;gap:5%;padding-block:clamp(112px,9vw,146px) clamp(36px,5vw,72px)}
+.annualCover h1{font-size:clamp(2.65rem,5.3vw,5rem);line-height:1.12;letter-spacing:-.045em;text-wrap:balance;margin:22px 0}
+.annualCover:lang(zh) h1{line-height:1.22;letter-spacing:-.02em}
+.annualCover .k{color:#bce6e9;font-weight:600}
+.annualCover small,.annualCover p{font-size:1.13rem;color:#e4e8ee}
+.annualCover .pill{margin-top:28px;background:white;color:#1d1d1f}
+.annualCover img,.annualText img{height:auto;border-radius:24px}
+.annual figcaption{font-size:.96rem;line-height:1.6;margin-top:12px;text-align:center;color:var(--grey)}
+.annualCover figcaption{color:#d8dfe9}
+.annualText{max-width:740px;padding-block:clamp(32px,5vw,72px) 74px;font-size:1.19rem;line-height:1.75;color:var(--ink);overflow-wrap:anywhere}
+.annualText:lang(zh){line-height:1.95}
+.annualText p{margin-block:1.15em}
+.annualText h2{font-size:clamp(1.65rem,3.2vw,2.5rem);line-height:1.26;margin:1.7em 0 .7em;text-wrap:balance}
+.annualText h2:first-child{margin-top:0}
+.annualText figure{margin:2em min(0px,max(-74px,calc(50% - 43vw)))}
+.annualText a{color:var(--blue)}
+.annualText p a,.annual a:hover{text-decoration:underline;text-underline-offset:.16em}
+.annualText .toc,.annualEnd{border-block:1px solid color-mix(in srgb,var(--grey) 27%,transparent);font-size:1.02rem;font-weight:550;padding-block:14px}
+.annualText summary{cursor:pointer}
+.annualText .toc a{display:block;padding-top:10px}
+.annualEnd{margin-top:3rem;display:flex;justify-content:space-between}
+@media(max-width:780px){
+ .annualCover .wrap{grid-template-columns:100%;gap:26px;padding-block:108px 30px}
+ .annualCover h1{font-size:clamp(2rem,9vw,3.6rem);margin:12px 0}
+ .annualCover small,.annualCover p{font-size:1rem}
+ .annualText{font-size:1.09rem}
+ .annualCover img,.annualText img{border-radius:16px}
+ .annual figcaption{font-size:.88rem}
+}
+@media(min-width:1150px){
+ body.index .hero .actions.shortcuts{display:flex;gap:8px 17px;flex-wrap:wrap}
+ body.index .hero .actions.shortcuts a{font-size:1rem}
+}
