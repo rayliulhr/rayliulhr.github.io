@@ -2,6 +2,8 @@
 
 [Interactive figure](https://hongruiliu.org/ai.html#light-histories) · [Results](results.json) · [Reproduce](study.py)
 
+**[Try the interactive demo on Hugging Face](https://huggingface.co/spaces/rayliulhr/microscopy-and-light?project=light-histories).** Choose which frames to show a classifier and see when it can distinguish two simulated light histories.
+
 A protein can have more than one optical behavior. [EosFP](https://pmc.ncbi.nlm.nih.gov/articles/PMC528746/) can change color. [Dronpa](https://pmc.ncbi.nlm.nih.gov/articles/PMC1941826/) can switch reversibly between bright and dark states. The structures help interpret these observations. [Engineered IrisFP](https://pubmed.ncbi.nlm.nih.gov/19017808/) already combines switching and conversion. A label that records just one property can miss another.
 
 ## What could an observer miss?

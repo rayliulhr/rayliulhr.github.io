@@ -2,6 +2,8 @@
 
 [Explore the comparison](https://hongruiliu.org/ai.html#protein-design) · [中文](https://hongruiliu.org/ai-zh.html#protein-design) · [Measurements](measurements.csv) · [Results](results.csv)
 
+**[Try the interactive demo on Hugging Face](https://huggingface.co/spaces/rayliulhr/microscopy-and-light?project=fold-to-fluorescence).** Select a fluorescent protein variant to see how extinction coefficient and quantum yield combine to determine brightness.
+
 When I worked on CoPIC, fluorescence was how we saw protein interactions. That experience led me to a question about AI protein design. When a redesigned fluorescent protein keeps its brightness, what else has stayed the same?
 
 ## One number hides two changes

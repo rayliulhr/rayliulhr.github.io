@@ -2,6 +2,8 @@
 
 [Try the three selection rules](https://hongruiliu.org/code.html#structure-search) · [中文互动图](https://hongruiliu.org/code-zh.html#structure-search) · [Counts](counts.csv) · [Python check](check.py)
 
+**[Try the interactive demo on Hugging Face](https://huggingface.co/spaces/rayliulhr/protein-evidence?project=structure-search).** Change the shortlist size and see which of three known examples each search recovers.
+
 I wanted to know whether changing the structure used to start a search would change which proteins I would choose to study. I proposed two alternatives to the starting point in a [published plant study by Li and colleagues](https://doi.org/10.15302/vita.2026.10.0078). The three proteins that the authors tested experimentally gave me a small reference set.
 
 The same **110,382 plant protein models** were searched three times. The longest list contained 55 hits and missed every reference protein. Another list contained 52 hits and recovered all three.

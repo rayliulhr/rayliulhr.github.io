@@ -1,8 +1,10 @@
 # Hongrui Liu | 刘泓睿
 
-[Website](https://hongruiliu.org/) &emsp; [中文](https://hongruiliu.org/index-zh.html) &emsp; [GitHub profile](https://github.com/rayliulhr)
+[Website](https://hongruiliu.org/) &emsp; [Hugging Face](https://huggingface.co/rayliulhr) &emsp; [中文](https://hongruiliu.org/index-zh.html) &emsp; [GitHub profile](https://github.com/rayliulhr)
 
 My website brings together my research, scientific software, [AI projects](https://hongruiliu.org/ai.html), interviews and [career notes](https://hongruiliu.org/notes.html). Use the globe in the navigation bar to switch among 16 language versions. Project names and paper links retain their original English labels.
+
+Explore the [protein structure demos](https://huggingface.co/spaces/rayliulhr/protein-evidence) and [microscopy and light demos](https://huggingface.co/spaces/rayliulhr/microscopy-and-light) on Hugging Face.
 
 The site runs on GitHub Pages. To preview a local copy, run `python3 -m http.server 8000` in this directory and open http://localhost:8000/.
 

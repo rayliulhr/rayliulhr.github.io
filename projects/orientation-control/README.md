@@ -1,5 +1,7 @@
 # When does a right angle help?
 
+**[Try the interactive demo on Hugging Face](https://huggingface.co/spaces/rayliulhr/microscopy-and-light?project=orientation-control).** Change the spacing and shape of two ellipses to see when a right angle reduces overlap.
+
 A numerical demonstration of how changing the spacing can reverse a comparison, even when the shape stays fixed. Open the [interactive example](https://hongruiliu.org/code.html#orientation-control) or the [full version](https://hongruiliu.org/projects/orientation-control/). To run it locally, open index.html. It works offline. The illustration uses synthetic ellipses and arbitrary units.
 
 | Square side length | Parallel | Center turned 90° |
