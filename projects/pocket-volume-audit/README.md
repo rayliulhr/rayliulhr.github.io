@@ -1,6 +1,6 @@
 # Can pocket size identify a lipid?
 
-**[Try the interactive demo on Hugging Face](https://huggingface.co/spaces/rayliulhr/protein-evidence?project=pocket-volume-audit).** Compare observed and shuffled lipid volumes as you change the evidence required per protein.
+**[Try the interactive demo on Hugging Face](https://huggingface.co/spaces/rayliulhr/protein-evidence?project=pocket-volume-audit).** Compare observed and shuffled lipid volumes as you change the evidence required per protein. [Project entry on my website](https://hongruiliu.org/code.html#project-pocket-volume-audit)
 
 A lipid can be small enough to fit many different proteins. How often would a simple size check still pass if we shuffled the lipid volumes?
 

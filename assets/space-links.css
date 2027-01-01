@@ -35,3 +35,6 @@
  #main #list .plate32{width:78px;grid-row:span 2;align-self:center}
  #main #list .repoJump{grid-column:2}
 }
+/* A shared project URL should bring its own row into view in any language. */
+#main #list [data-group]:target{background:#e7f5f3;outline:2px solid #21857e;outline-offset:4px;border-radius:12px;scroll-margin-block-start:14px}
+#main .settings .sourceRepo{margin-block-start:12px;min-height:40px;display:flex;align-items:center}
