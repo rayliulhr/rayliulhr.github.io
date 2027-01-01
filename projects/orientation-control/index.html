@@ -10,7 +10,7 @@ main>.wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);ali
 figure{background:#ffffffef;box-shadow:0 16px 44px #355d7e16;border-radius:24px;padding:clamp(14px,2.1vw,30px);border:1px solid white}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}h2{font-size:clamp(1.1rem,1.6vw,1.4rem);letter-spacing:-.02em;font-weight:620}svg{display:block;width:100%;margin:12px 0 0}.n{font-size:clamp(1.55rem,3.5vw,2.7rem);line-height:1.2;letter-spacing:-.04em;font-weight:655;color:#006884}.n span{font-size:1rem;color:#58697b;font-weight:400;letter-spacing:0}.track{height:6px;overflow:hidden;background:#dde7ed;border-radius:8px;margin-top:10px}.track i{display:block;height:100%;background:#007ba0;border-radius:8px}.small{font-size:.9rem;line-height:1.5;color:#475d70;margin-top:10px}.status{display:block;min-height:1.6em;color:#075e66;font-weight:600}.bad{color:#ab3f1c}.key{padding-top:16px;margin-top:18px;border-top:1px solid #d4e2ec}.small a,footer a{color:#0066c5}footer{padding:38px 0 52px}footer p{max-width:78ch;font-size:1rem}footer .row{justify-content:flex-start;gap:22px;margin-top:16px;flex-wrap:wrap}footer a{font-size:.95rem}
 @media(max-width:830px){main>.wrap{display:flex;flex-direction:column;gap:26px;padding-block:36px}.wrap{width:min(600px,90%)}figure,article{width:100%}article p{max-width:none}.control{grid-template-columns:92px 1fr 52px}.n span{font-size:.88rem}.small{font-size:.87rem}h1{font-size:2.45rem}.quick{gap:6px}button{padding:6px 9px}.status{font-size:.91rem}}
-</style></head>
+.spaceDemo{display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;border:1px solid #abdcd5;border-radius:22px;background:#e1f6f2;color:#065f68;font-size:.96rem;font-weight:600;text-decoration:none}.spaceDemo:is(:hover,:focus-visible){color:white;background:#065f68}</style></head>
 <body><header><div class="wrap"><a href="../../index.html">Hongrui Liu</a><a href="../../code.html#orientation-control">Code &amp; Tools</a></div></header>
 <main><div class="wrap">
 <article><div class="k">A geometric control</div>
@@ -21,7 +21,7 @@ figure{background:#ffffffef;box-shadow:0 16px 44px #355d7e16;border-radius:24px;
 <div class="controls">
 <label class="control">Spacing<input type="range" min="270" max="580" step="5" value="360" id="pitch"><output id="pv"></output></label>
 <label class="control">Shape<select id="shape"><option value="1">Circle</option><option value="1.25">1.25 to 1</option><option value="1.5" selected>1.5 to 1</option><option value="1.75">1.75 to 1</option><option value="2">2 to 1</option></select><output id="sv"></output></label>
-</div></article>
+</div><p><a class="spaceDemo" href="https://huggingface.co/spaces/rayliulhr/microscopy-and-light?project=orientation-control" target="_blank" rel="noopener noreferrer">Try on Hugging Face ↗</a></p></article>
 <figure>
 <div class="compare">
 <section><h2>Parallel</h2><div id="a"></div><span class="status" id="sa"></span><div class="n" id="na"></div><div class="track"><i id="ba"></i></div></section>
