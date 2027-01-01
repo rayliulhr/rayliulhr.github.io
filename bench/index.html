@@ -66,7 +66,8 @@ small{color:#bbd0cc;font-size:.92rem;letter-spacing:.015em}
 .local small{font-size:.84rem}
 .local strong:lang(zh),.zh{letter-spacing:.02em}
 footer{grid-area:foot;display:flex;align-items:center;flex-wrap:wrap;gap:0 clamp(21px,2.5vw,48px);margin-top:clamp(30px,5.5vh,95px);font-size:.95rem;color:#c1d5d1}
-footer a{min-height:44px;display:flex;align-items:center}
+footer a{min-height:44px;min-width:44px;display:flex;align-items:center}
+footer .twitter{justify-content:center;margin-inline:-12px}
 footer .rss{margin-left:auto;letter-spacing:.035em}
 #toast{position:fixed;bottom:max(25px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2;font-size:.96rem;font-weight:550;color:#032622;background:var(--mint);border-radius:9px}
 #toast:not(:empty){padding:.7em 1.05em}
@@ -103,16 +104,18 @@ input{display:block;width:100%;margin:18px 0 12px;font:inherit;background:#051d1
  .intro .zh p{font-size:clamp(1.07rem,5.1vw,1.54rem)}
  .stories{margin-top:11px}
  footer{order:4;font-size:.9rem;margin-top:28px;border-top:1px solid var(--rule);padding-top:10px;gap:0 20px}
- footer{display:grid;grid-template-columns:repeat(3,auto);gap:0 16px;justify-content:space-between}
+ footer{display:grid;grid-template-columns:repeat(4,auto);gap:0 8px;justify-content:space-between}
  footer a{justify-content:flex-start}
  footer .rss{margin-left:0}
- footer a:first-child{grid-column:1;grid-row:1}
+ footer .twitter{margin-inline:0}
+ footer a:first-child{grid-column:1 / span 2;grid-row:1}
  footer a:nth-child(2){grid-column:1;grid-row:2}
  footer a:nth-child(3){grid-column:2;grid-row:2}
- footer a:nth-child(4){grid-column:3;grid-row:2;justify-content:flex-end}
- footer a:nth-child(5){grid-column:2;grid-row:1}
- footer a:last-child{grid-column:3;grid-row:1;justify-content:flex-end}
- footer a{white-space:nowrap}
+ footer a:nth-child(4){grid-column:3;grid-row:2;justify-content:center}
+ footer a:nth-child(5){grid-column:4;grid-row:2;justify-content:flex-end}
+ footer a:nth-child(6){grid-column:3;grid-row:1;justify-content:center}
+ footer a:last-child{grid-column:4;grid-row:1;justify-content:flex-end}
+ footer a{white-space:nowrap;min-width:44px}
 }
 @media(max-width:370px){
  .links a{gap:.65rem}
@@ -199,6 +202,7 @@ input{display:block;width:100%;margin:18px 0 12px;font:inherit;background:#051d1
     <a href="https://hongruiliu.org/"><span class="en">Hongrui's website</span><span class="zh">泓睿的主页</span></a>
     <a href="https://www.instagram.com/hongrui_ray/">Instagram</a>
     <a href="https://www.linkedin.com/in/hiddenstoriesatthebench/">LinkedIn</a>
+    <a class="twitter" href="https://x.com/hongruistories">X <span class="sr">(Twitter)</span></a>
     <a lang="zh-Hans" href="https://www.rednote.com/user/profile/5faa82ad0000000001007c7f">小红书</a>
     <a href="mailto:rayliulhr@gmail.com"><span class="en">Email</span><span class="zh">邮件</span></a>
     <a class="rss" href="https://anchor.fm/s/10d56e100/podcast/rss">RSS</a>
